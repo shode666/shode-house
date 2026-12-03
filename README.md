@@ -1,29 +1,36 @@
-# shode-house
+# Shode House 4.3.0
 
-> **Software house ทั้งทีมบน Claude Code**: router หนึ่งตัวคุม main session, agent 6 type ที่แบ่ง ownership ชัด,
-> gate ที่ต้องมีหลักฐานทุกขั้น และ CI ที่ตรวจ invariant ของ plugin ด้วย mutation test
+> **รุ่นเตรียมเผยแพร่ 4.3.0** · รุ่นที่เผยแพร่แล้วคือ **4.2.2** · [ประวัติรุ่น](CHANGELOG.md)
 
-[![Version](https://img.shields.io/badge/version-4.2.2-blue.svg)](CHANGELOG.md)
+Shode House จัดทีมพัฒนาซอฟต์แวร์ผ่าน `/shode-house:cook` ซึ่งเป็นทางเข้าหลักทางเดียวของแพ็กเกจ marketplace
+บน Claude Code และ Codex ตัวประสานงานเลือก workflow และส่งงานให้บทบาทที่รับผิดชอบ
+
+ทีมประกอบด้วย 6 บทบาท แต่ละบทบาทมีชื่อเล่นแบบออฟฟิศไว้เรียกกันง่าย ๆ
+
+| ชื่อเล่น | Role ID | หน้าที่ |
+|---|---|---|
+| Sara | `plan` | วางแผนและออกแบบสถาปัตยกรรม |
+| Uma | `design` | ออกแบบประสบการณ์ผู้ใช้ |
+| Sentinel | `secure` | ดูแลความปลอดภัย |
+| Dave | `build` | ลงมือพัฒนา |
+| Quinn | `verify` | ตรวจงาน |
+| Aaron | `operate` | ดูแลการนำขึ้นระบบและความน่าเชื่อถือ |
+
+ชื่อเล่นใช้เรียกตัวละครประจำบทบาทในเอกสารเท่านั้น การติดตั้งและการเรียก agent อ้างอิง Role ID ทั้งหก
+ส่วนผู้ใช้เริ่มงานผ่าน `/shode-house:cook` เพียงทางเดียว
+
+![ภาพทีม Shode House ในออฟฟิศซอฟต์แวร์ มี Sara, Uma, Sentinel, Dave, Quinn และ Aaron แทนหกบทบาทของทีม](docs/assets/shode-house-4.3-team.png)
+
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/shode666/shode-house/actions/workflows/ci.yml/badge.svg)](https://github.com/shode666/shode-house/actions/workflows/ci.yml)
 
-release ล่าสุด **v4.2.2** · local candidate **v4.3.0** รอ qualification · [CHANGELOG.md](CHANGELOG.md) · [host notes](docs/team-candidate-hosts.md)
-[![Local candidate](https://img.shields.io/badge/candidate-4.3.0-orange.svg)](CHANGELOG.md)
+## 4.3.0 มีอะไรใหม่
 
-ครอบคลุมงาน ERP, Booking, Trading, Fintech, Insurance, E-commerce, SAP และ UX/UI · `build` รองรับ 14 ภาษา · ทีมตอบภาษาเดียวกับผู้ใช้
+- ย่อ `cook` ในแพ็กเกจ marketplace ให้พอดีกับเพดานที่พบใน Codex โดยเก็บกติกาการเลือก workflow การมอบหมายงาน และความปลอดภัยไว้ที่ทางเข้า ส่วนคำแนะนำละเอียดจะเปิดอ่านเมื่อจำเป็น
+- เพิ่มบันทึกหลักฐานการเลือก workflow แบบเปิดใช้เอง และชุดตรวจ Evaluation Protocol V2 แบบออฟไลน์
+- ตรวจการติดตั้งจาก marketplace ในเครื่องบน Claude Code และ Codex แล้ว การทดสอบ `cook` บนทั้งสองโฮสต์ยืนยันว่าในโจทย์ E03 ทีมถามให้ชัดว่า «ข้อมูลเก่า» หมายถึงอะไร ก่อนแก้ไฟล์ การรับรองพฤติกรรมครบชุดและการกระจาย 4.3.0 ผ่าน GitHub ยังรอตรวจ
 
----
-
-## 4.2.2 มีอะไรใหม่
-
-- 4.2.2 มีเนื้อหาเหมือน 4.2.1 ที่ publish ใหม่ทุกอย่าง แค่ขึ้นเลขเวอร์ชันใหม่ ให้คนที่ติดตั้ง 4.2.1 ตัวแรก (`a1b359b`) ไปแล้วได้รับ update อัตโนมัติ
-- **`cook` เป็น skill ตัวเดียวที่ host เห็น** ใน marketplace tree (`plugins/shode-house`) ส่วน skill อีก 19 ตัวอยู่ใต้
-  `knowledge/skills/` แล้ว router และ agent จะ Read เมื่อมีขั้นตอนไหนต้องใช้ agent อ่านไฟล์ skill ที่เคย preload เองก่อนเริ่มงาน
-  และ Codex ก็เห็นแค่ `cook` เหมือนกัน
-- ผล live routing probe (N=1 ต่อ workflow, ใช้ v4.2.0 เป็น control): `init`, `spec` และ `review` route ไปถูก workflow
-  ส่วน `implement` และ `consult` ทำงานแบบเดียวกับ v4.2.0 (รายละเอียดอยู่ใน CHANGELOG)
-- 4.2.0 (ก่อนหน้า): รวม entry ทั้งหมดเหลือ `cook` ตัวเดียว (**BREAKING** ตารางเทียบคำสั่งเก่า → ใหม่อยู่ใน CHANGELOG),
-  เพิ่ม UX critique แบบเข้าบริบทให้ `design`, ใช้ Playwright user-flow evidence และรองรับ Claude Code กับ Codex เท่ากัน
+[รายละเอียดและข้อจำกัดรายโฮสต์](docs/team-candidate-hosts.md)
 
 ---
 
@@ -53,7 +60,10 @@ user ──▶ /shode-house:cook <คำขอ>
 
 ---
 
-## ติดตั้ง
+## ติดตั้งและอัปเดตผ่าน GitHub
+
+คำสั่งด้านล่างใช้รุ่นที่ marketplace บน GitHub ให้บริการ ตรวจเลขรุ่นที่ติดตั้งก่อนเริ่มใช้งาน
+การติดตั้ง 4.3.0 ที่ตรวจแล้วใช้ marketplace ในเครื่อง ขั้นตอนติดตั้งและอัปเดต 4.3.0 จาก GitHub จะตรวจหลังเผยแพร่
 
 ### Claude Code
 
@@ -84,11 +94,29 @@ guard จะตัดสินเฉพาะ project ที่มี `.shode-ho
 `outputs/` กับ `design-system/` ถ้าจะปิด hook ใช้ `disableAllHooks: true` ใน settings หรือ uninstall plugin
 hook เป็น defence in depth ไม่ใช่การรับประกัน ข้อจำกัดทั้งหมดอยู่ที่ [docs/security-notes.md](docs/security-notes.md)
 
-### host อื่น
+### Codex
+
+ติดตั้งครั้งแรกจากเทอร์มินัล แล้วเปิด session ใหม่และเลือก skill `shode-house:cook`
+
+```bash
+codex plugin marketplace add shode666/shode-house
+codex plugin add shode-house@shode-house
+```
+
+อัปเดตโดยรีเฟรช Git marketplace แล้วติดตั้งปลั๊กอินจาก catalogue ที่รีเฟรช ตรวจเลขรุ่นในผลลัพธ์ก่อนเปิด session ใหม่
+
+```bash
+codex plugin marketplace upgrade shode-house
+codex plugin add shode-house@shode-house --json
+```
+
+บนเส้นทางติดตั้งแบบ marketplace tree ที่ทดสอบด้วย Codex 0.155.1 นั้น hook ของปลั๊กอินยังไม่ถูกโหลด
+ข้อจำกัด Bash, โมเดล, เครื่องมือ และขอบเขตต่อบทบาทมีสถานะ `ADVISORY-ONLY` รายละเอียดอยู่ใน [บันทึกรายโฮสต์](docs/team-candidate-hosts.md)
+
+### โฮสต์อื่น
 
 | Host | วิธีติดตั้ง | สถานะ |
 |---|---|---|
-| Codex | เพิ่ม repo นี้เป็น plugin marketplace (manifest `plugins/shode-house/plugin.json`, fallback `.codex-plugin/plugin.json`) แล้วเริ่มที่ `cook` | `cook` ทำหน้าที่ coordinator ที่ต้องใช้ worker แยกจริง การแยก Bash, model, tool และ scope ต่อ role เป็น ADVISORY-ONLY และบน tree install route (Codex 0.155.1) hook ยังไม่ถูกโหลด |
 | Cursor | `.cursor-plugin/marketplace.json` → `plugins/shode-house` แล้วเรียก skill `cook` | ยังไม่มี router ที่ยืนยันแล้ว ถ้าไม่มี delegation จริงจะรายงาน BLOCKED แทนการเล่นบทเอง |
 | Antigravity | `plugins/shode-house-antigravity` (สร้างด้วย `python3 scripts/pack-team.py --host antigravity --tree plugins/shode-house-antigravity`) | เป็น artifact แยก ไม่มี Codex manifest และไม่มี hook |
 | Cowork | ลากไฟล์ `.plugin` จากหน้า GitHub release ไปวาง หรือใช้ Settings → Plugins → Install from file | `.plugin` แพ็กจาก root ของ repo ทำให้มี skill ครบ 20 ตัวในรายการ |
@@ -121,7 +149,7 @@ router : triage → Phase 2 iter 2 → `build` เพิ่ม idempotency key �
 
 ---
 
-## Agents (6 type)
+## บทบาทของทีม (6 agent IDs)
 
 spawn ด้วยชื่อแบบ `shode-house:<id>` เท่านั้น หนึ่ง brief ต่อหนึ่ง mode หรือหนึ่งแกนรีวิว
 
