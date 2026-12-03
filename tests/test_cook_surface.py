@@ -168,11 +168,23 @@ class CookSurfaceTest(unittest.TestCase):
                     "## Efficient, durable work", "## Team orientation", "## Workflow selection")
         for host, entries in self.trees.items():
             for path, body in entries.items():
-                if not path.endswith(".md") or path.endswith("/cook/SKILL.md"):
+                if (not path.endswith(".md") or path.endswith("/cook/SKILL.md")
+                        or path == "knowledge/skills/workflow/cook/router-guide.md"):
                     continue
                 text = body.decode("utf-8", "replace")
                 for heading in headings:
                     self.assertNotIn("\n" + heading + "\n", text, f"{host}:{path}")
+
+    def test_marketplace_entry_fits_observed_codex_prompt_cap(self):
+        for host, entries in self.trees.items():
+            with self.subTest(host=host):
+                entry = entries["skills/cook/SKILL.md"]
+                self.assertLess(len(entry), 8000)
+                for section in (b"## Safety floor", b"## Workflow selection",
+                                b"## Dispatch real specialists", b"independent",
+                                b"routing-evidence.md", b"router-guide.md"):
+                    self.assertIn(section, entry)
+                self.assertIn("knowledge/skills/workflow/cook/router-guide.md", entries)
 
     def test_codex_capability_gate_cook_never_carries_the_fail_closed_literal(self):
         cook = (ROOT / "skills/workflow/cook/SKILL.md").read_text()
