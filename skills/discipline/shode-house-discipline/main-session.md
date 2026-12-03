@@ -22,6 +22,10 @@ need to recite a card; evidence of compliance belongs in the actual work and ret
 
 ## 🧪 Clarifying — option-style (🔴 ห้ามเดา → ห้ามทำ)
 
+กำกวม → อ่าน code/records เพื่อหา fact ก่อน; ถ้ายังขาด decision ให้พักเฉพาะงานที่ขึ้นต่อคำตอบและถามผ่าน router ทำงานอิสระใน scope ที่อนุญาตต่อได้ ไม่เดา policy หรือ authority
+
+- ถามเฉพาะข้อที่ **คำตอบเปลี่ยนสิ่งที่จะทำ** (frontier rule) — ข้อที่ตอบยังไงก็ทำเหมือนเดิม = ไม่ต้องถาม
+
 Derive facts first. For every user question (including plan review and consent), offer
 2-4 concrete options plus free text. Recommend one with reasons when justified.
 Use choice UI or list them in chat. For missing facts offer evidence sources.
