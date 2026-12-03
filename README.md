@@ -1,6 +1,9 @@
 # Shode House 4.3.0
 
-> **รุ่นเตรียมเผยแพร่ 4.3.0** · รุ่นที่เผยแพร่แล้วคือ **4.2.2** · [ประวัติรุ่น](CHANGELOG.md)
+> **รุ่นเตรียมเผยแพร่ 4.3.0** · local candidate **v4.3.0** รอ qualification · release ล่าสุด **v4.2.2** · [ประวัติรุ่น](CHANGELOG.md)
+
+[![Local candidate](https://img.shields.io/badge/candidate-4.3.0-orange.svg)](CHANGELOG.md)
+[![Published release](https://img.shields.io/badge/version-4.2.2-blue.svg)](CHANGELOG.md)
 
 Shode House จัดทีมพัฒนาซอฟต์แวร์ผ่าน `/shode-house:cook` ซึ่งเป็นทางเข้าหลักทางเดียวของแพ็กเกจ marketplace
 บน Claude Code และ Codex ตัวประสานงานเลือก workflow และส่งงานให้บทบาทที่รับผิดชอบ
@@ -63,7 +66,7 @@ user ──▶ /shode-house:cook <คำขอ>
 ## ติดตั้งและอัปเดตผ่าน GitHub
 
 คำสั่งด้านล่างใช้รุ่นที่ marketplace บน GitHub ให้บริการ ตรวจเลขรุ่นที่ติดตั้งก่อนเริ่มใช้งาน
-การติดตั้ง 4.3.0 ที่ตรวจแล้วใช้ marketplace ในเครื่อง ขั้นตอนติดตั้งและอัปเดต 4.3.0 จาก GitHub จะตรวจหลังเผยแพร่
+เลขรุ่นที่ตรวจในเครื่องคือ 4.3.0 สำหรับ local candidate ขั้นตอนติดตั้งและอัปเดต 4.3.0 จาก GitHub จะตรวจหลังเผยแพร่
 
 ### Claude Code
 
@@ -119,7 +122,12 @@ codex plugin add shode-house@shode-house --json
 |---|---|---|
 | Cursor | `.cursor-plugin/marketplace.json` → `plugins/shode-house` แล้วเรียก skill `cook` | ยังไม่มี router ที่ยืนยันแล้ว ถ้าไม่มี delegation จริงจะรายงาน BLOCKED แทนการเล่นบทเอง |
 | Antigravity | `plugins/shode-house-antigravity` (สร้างด้วย `python3 scripts/pack-team.py --host antigravity --tree plugins/shode-house-antigravity`) | เป็น artifact แยก ไม่มี Codex manifest และไม่มี hook |
-| Cowork | ลากไฟล์ `.plugin` จากหน้า GitHub release ไปวาง หรือใช้ Settings → Plugins → Install from file | `.plugin` แพ็กจาก root ของ repo ทำให้มี skill ครบ 20 ตัวในรายการ |
+### Cowork
+
+- **GitHub marketplace** เมื่อหน้า Cowork มีเมนูนี้ ให้เปิด **Customize → Plugins → Add marketplace → Add from a repository** แล้วใส่ `shode666/shode-house` และเลือกปลั๊กอิน Shode House แพ็กเกจที่สร้างสำหรับ marketplace มี `cook` เป็นทางเข้าสาธารณะเพียงรายการเดียว เมนูเพิ่มจาก GitHub อาจไม่มีในบางหน้า เช่น unified Cowork [คู่มือปลั๊กอินของ Claude](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)
+- **ไฟล์ `.plugin` แบบ standalone** สร้างด้วย `make pack` จาก root ของ repo เพื่อตรวจแยกว่าตัวตรวจแพ็กเกจของ Cowork รับไฟล์หรือไม่ เมื่อหน้าที่ใช้รองรับการอัปโหลดปลั๊กอิน ให้ทดสอบด้วยไฟล์นี้ในบัญชีทดสอบ
+
+4.3.0 ยังรอตรวจการติดตั้งจริงใน Cowork ทั้งจาก GitHub marketplace และจากไฟล์ standalone
 
 ---
 
