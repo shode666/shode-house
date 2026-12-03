@@ -7,7 +7,7 @@
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/shode666/shode-house/actions/workflows/ci.yml/badge.svg)](https://github.com/shode666/shode-house/actions/workflows/ci.yml)
 
-release ล่าสุด **v4.2.2** · ประวัติทุกเวอร์ชัน: [CHANGELOG.md](CHANGELOG.md) · host notes: [docs/team-candidate-hosts.md](docs/team-candidate-hosts.md)
+release ล่าสุด **v4.2.2** · local candidate **v4.3.0** รอ qualification · [CHANGELOG.md](CHANGELOG.md) · [host notes](docs/team-candidate-hosts.md)
 
 ครอบคลุมงาน ERP, Booking, Trading, Fintech, Insurance, E-commerce, SAP และ UX/UI · `build` รองรับ 14 ภาษา · ทีมตอบภาษาเดียวกับผู้ใช้
 
@@ -71,7 +71,7 @@ user ──▶ /shode-house:cook <คำขอ>
 /plugin update shode-house@shode-house      # ใช้ install อย่างเดียวจะได้เวอร์ชันเดิม
 ```
 
-ตรวจด้วย `/plugin list`: the version must read 4.2.2.
+ตรวจด้วย `/plugin list` ให้ version ตรงกับ marketplace ที่ติดตั้ง (4.2.2 สำหรับ release เดิม หรือ 4.3.0 สำหรับ local candidate)
 
 **สิ่งที่ต้องมี:** ต้องมี `jq` ไม่อย่างนั้น hook จะไม่บังคับใช้ (`brew install jq` / `apt install jq`) และบน macOS
 scope guard ใช้ `/usr/bin/perl` ที่มี `Unicode::Normalize` ทุก session จะขึ้นบรรทัดสถานะ `shode-house hooks:` ว่าเป็น
