@@ -1,9 +1,9 @@
-# Shode House 4.3.0
+# Shode House 4.3.1
 
-> **รุ่นเตรียมเผยแพร่ 4.3.0** · local candidate **v4.3.0** รอ qualification · release ล่าสุด **v4.2.2** · [ประวัติรุ่น](CHANGELOG.md)
+> **รุ่นเตรียมเผยแพร่ 4.3.1** · local candidate **v4.3.1** รอ qualification · release ล่าสุด **v4.3.0** · [ประวัติรุ่น](CHANGELOG.md)
 
-[![Local candidate](https://img.shields.io/badge/candidate-4.3.0-orange.svg)](CHANGELOG.md)
-[![Published release](https://img.shields.io/badge/version-4.2.2-blue.svg)](CHANGELOG.md)
+[![Local candidate](https://img.shields.io/badge/candidate-4.3.1-orange.svg)](CHANGELOG.md)
+[![Published release](https://img.shields.io/badge/version-4.3.0-blue.svg)](CHANGELOG.md)
 
 Shode House จัดทีมพัฒนาซอฟต์แวร์ผ่าน `/shode-house:cook` ซึ่งเป็นทางเข้าหลักทางเดียวของแพ็กเกจ marketplace
 บน Claude Code และ Codex ตัวประสานงานเลือก workflow และส่งงานให้บทบาทที่รับผิดชอบ
@@ -66,7 +66,7 @@ user ──▶ /shode-house:cook <คำขอ>
 ## ติดตั้งและอัปเดตผ่าน GitHub
 
 คำสั่งด้านล่างใช้รุ่นที่ marketplace บน GitHub ให้บริการ ตรวจเลขรุ่นที่ติดตั้งก่อนเริ่มใช้งาน
-เลขรุ่นที่ตรวจในเครื่องคือ 4.3.0 สำหรับ local candidate ขั้นตอนติดตั้งและอัปเดต 4.3.0 จาก GitHub จะตรวจหลังเผยแพร่
+เลขรุ่นที่ตรวจในเครื่องคือ 4.3.1 สำหรับ local candidate ขั้นตอนติดตั้งและอัปเดต 4.3.1 จาก GitHub จะตรวจหลังเผยแพร่
 
 ### Claude Code
 
@@ -85,7 +85,7 @@ user ──▶ /shode-house:cook <คำขอ>
 /plugin update shode-house@shode-house      # ใช้ install อย่างเดียวจะได้เวอร์ชันเดิม
 ```
 
-ตรวจด้วย `/plugin list` ให้ version ตรงกับ marketplace ที่ติดตั้ง (4.2.2 สำหรับ release เดิม หรือ 4.3.0 สำหรับ local candidate)
+ตรวจด้วย `/plugin list` ให้ version ตรงกับ marketplace ที่ติดตั้ง (4.3.0 สำหรับ release เดิม หรือ 4.3.1 สำหรับ local candidate)
 
 **สิ่งที่ต้องมี:** ต้องมี `jq` ไม่อย่างนั้น hook จะไม่บังคับใช้ (`brew install jq` / `apt install jq`) และบน macOS
 scope guard ใช้ `/usr/bin/perl` ที่มี `Unicode::Normalize` ทุก session จะขึ้นบรรทัดสถานะ `shode-house hooks:` ว่าเป็น

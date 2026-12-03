@@ -5,7 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) + [Semver](http
 
 ## [Unreleased]
 
-## [4.3.0] — Pending qualification
+## [4.3.1] — Pending qualification
+
+- Offer choices on user questions, reconcile dependent outcomes on resume and surface known unattended-run restrictions early.
+
+## [4.3.0] — 2026-12-03
 
 - Fit the marketplace `cook` entry within the observed Codex prompt limit while retaining safety, routing and delegation in the entry and shipping detailed guidance on demand.
 - Add an opt-in routing evidence receipt and offline Evaluation Protocol V2 checks. Native entry smoke is available; architecture selection and full qualification are pending.

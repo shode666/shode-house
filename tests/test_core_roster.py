@@ -33,7 +33,7 @@ import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-RELEASE_VERSION = "4.3.0"
+RELEASE_VERSION = "4.3.1"
 REPOSITORY_URL = "https://github.com/shode666/shode-house"
 APPROVED = ("build", "design", "operate", "plan", "secure", "verify")
 FABLE_PINNED = {"secure", "design"}
@@ -177,10 +177,10 @@ class RosterTest(unittest.TestCase):
         )
         self.assertIsNotNone(changelog_release)
         changelog_release = changelog_release.group(0)
-        published = "4.2.2"
+        published = "4.3.0"
         self.assertIn(f"version-{published}-blue.svg", readme_release)
         self.assertIn(f"release ล่าสุด **v{published}**", readme_release)
-        self.assertRegex(changelog, rf"(?m)^## \[{re.escape(published)}\] — 2026-11-26$")
+        self.assertRegex(changelog, rf"(?m)^## \[{re.escape(published)}\] — 2026-12-03$")
         self.assertIn(f"candidate-{RELEASE_VERSION}-orange.svg", readme_release)
         self.assertIn(f"local candidate **v{RELEASE_VERSION}** รอ qualification", readme_release)
         self.assertRegex(changelog_release,
