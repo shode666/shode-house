@@ -8,6 +8,7 @@
 [![CI](https://github.com/shode666/shode-house/actions/workflows/ci.yml/badge.svg)](https://github.com/shode666/shode-house/actions/workflows/ci.yml)
 
 release ล่าสุด **v4.2.2** · local candidate **v4.3.0** รอ qualification · [CHANGELOG.md](CHANGELOG.md) · [host notes](docs/team-candidate-hosts.md)
+[![Local candidate](https://img.shields.io/badge/candidate-4.3.0-orange.svg)](CHANGELOG.md)
 
 ครอบคลุมงาน ERP, Booking, Trading, Fintech, Insurance, E-commerce, SAP และ UX/UI · `build` รองรับ 14 ภาษา · ทีมตอบภาษาเดียวกับผู้ใช้
 

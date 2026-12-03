@@ -177,13 +177,15 @@ class RosterTest(unittest.TestCase):
         )
         self.assertIsNotNone(changelog_release)
         changelog_release = changelog_release.group(0)
-        self.assertIn(f"version-{RELEASE_VERSION}-blue.svg", readme_release)
-        self.assertIn(f"release ล่าสุด **v{RELEASE_VERSION}**", readme_release)
-        self.assertNotRegex(readme_release, rf"(?i)\b{re.escape(RELEASE_VERSION)}\s+candidate\b")
-        self.assertNotRegex(readme_release, rf"(?i){re.escape(RELEASE_VERSION)}[^\n]*รอ[^\n]*publish")
-        self.assertRegex(changelog_release, rf"(?m)^## \[{re.escape(RELEASE_VERSION)}\] — 2026-11-26$")
-        self.assertNotRegex(changelog_release, r"(?i)\b(candidate|not tagged|not published)\b")
-        self.assertIn(f"the version must read {RELEASE_VERSION}", readme)
+        published = "4.2.2"
+        self.assertIn(f"version-{published}-blue.svg", readme_release)
+        self.assertIn(f"release ล่าสุด **v{published}**", readme_release)
+        self.assertRegex(changelog, rf"(?m)^## \[{re.escape(published)}\] — 2026-11-26$")
+        self.assertIn(f"candidate-{RELEASE_VERSION}-orange.svg", readme_release)
+        self.assertIn(f"local candidate **v{RELEASE_VERSION}** รอ qualification", readme_release)
+        self.assertRegex(changelog_release,
+                         rf"(?m)^## \[{re.escape(RELEASE_VERSION)}\] — Pending qualification$")
+        self.assertIn(f"{RELEASE_VERSION} สำหรับ local candidate", readme)
         self.assertTrue(host_notes.startswith(f"# Shode House {RELEASE_VERSION} host notes\n"))
         self.assertNotIn("github.com/shode666/claude-skill-shode-house", readme)
 
