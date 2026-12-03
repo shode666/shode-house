@@ -11,10 +11,11 @@ Unrelated requests need no team. Explanation, diagnosis and review do not author
 
 ## Required inputs
 
-Use the user's language, outcome, authority and project terms. Read project context when available.
-Read [discipline](../../discipline/shode-house-discipline/SKILL.md) and the
-[harness](../../discipline/shode-house-workflow/harness.md) before team work.
-Resolve links from this file, not from the project. Reuse unchanged context.
+Use the user's language and project context. Before team work, read
+`../../discipline/shode-house-discipline/SKILL.md` and
+`../../discipline/shode-house-workflow/harness.md`. Resolve from this file.
+For design, implementation or diagnosis load
+`../../discipline/shode-house-workflow/engineering-loop.md`.
 
 | Skill | When to load | Owner |
 |---|---|---|
@@ -48,20 +49,34 @@ Consult gets the whole request. Read-only is a prompt-level rule.
 | Resume | Current harness checkpoint, no duplicate task |
 
 Workflows require the router style. Without it, do not open workflow files.
-Read only the relevant section of the [router guide](./router-guide.md) for phase work,
-risk-tier decisions, role selection, handoffs or recovery. For an explicit routing
+Read the relevant [router guide](./router-guide.md) section for phase work.
+For an explicit routing
 evidence request only, read [the receipt contract](../../../references/workflows/routing-evidence.md).
 Normal work emits no receipt and performs no evidence-only tool call.
 
 ## Dispatch real specialists
 
-Use native registered agents when available and verified. Without the router style,
-pass the full role path and prerequisites to a genuine separate worker. Begin with
+Use verified native agents with the router style. Without it, require genuine
+separate-worker delegation. Pass the full role path, require the worker to read it
+and its prerequisites, and begin with
 `router: shode-house@<version> task:<id> phase:<phase> iter:<n>`.
-If delegation is unavailable, team execution is unavailable and independent
-acceptance stays BLOCKED. No role-play or self-approval. Use one axis per fresh worker:
-standards, spec, runtime, security, domain and UI. Preserve triggered gates.
-Role types: `plan`, `build`, `verify`, `operate`, `secure`, `design`.
+If delegation is unavailable, state that team execution is unavailable and
+keep independent acceptance BLOCKED. No role-play or self-approval.
+Use one axis per fresh worker: standards, spec, runtime, security, domain and UI.
+
+| Role | File under `../../../agents/` | Scope |
+|---|---|---|
+| `plan` | plan.md | requirements, architecture, spec/domain review |
+| `build` | build.md | implementation |
+| `verify` | verify.md | standards/runtime review |
+| `operate` | operate.md | delivery and operations |
+| `secure` | secure.md | security boundary and verification |
+| `design` | design.md | UI design and verification |
+
+Preserve triggered roles: security for auth/PII/money/external integration,
+domain for business-rule changes, and design for affected UI.
+Pass scope, artifact revision and acceptance.
+Verify returned evidence before delivery; a worker's PASS is not delivery PASS.
 
 Codex per-role model/tool/scope isolation and shell enforcement are ADVISORY-ONLY.
 `SHODE_CODEX_HOOKS=ACTIVE` is not proof of enforcement. Sandbox and approval controls apply.
