@@ -205,7 +205,8 @@ class TeamCandidateTest(unittest.TestCase):
     def test_workflow_references_are_source_verbatim_knowledge_copies_and_no_command_ships(self):
         _, entries = pack.unified_payload()
         workflows = sorted((ROOT / "references/workflows").glob("*.md"))
-        self.assertEqual(["consult", "implement", "init", "review", "spec"], [p.stem for p in workflows])
+        self.assertEqual(["consult", "implement", "init", "review", "routing-evidence", "spec"],
+                         [p.stem for p in workflows])
         for path in workflows:
             self.assertEqual(path.read_bytes(), entries["knowledge/references/workflows/" + path.name], path.name)
         self.assertFalse((ROOT / "commands").exists())

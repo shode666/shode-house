@@ -1,0 +1,16 @@
+{
+  "origin": "synthetic",
+  "host": "claude",
+  "host_version": "fixture",
+  "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "session_id": "fresh",
+  "inventory_complete": true,
+  "public_entries": ["shode-house:cook"],
+  "inventory_ref": "fixture:1",
+  "invocation_ref": "fixture:2",
+  "invocation": {
+    "session_id": "fresh",
+    "entry": "shode-house:cook",
+    "outcome": "succeeded"
+  }
+}

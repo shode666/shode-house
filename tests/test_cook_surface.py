@@ -147,6 +147,22 @@ class CookSurfaceTest(unittest.TestCase):
         for name in WORKFLOWS:
             self.assertIn(f"](../../knowledge/references/workflows/{name}.md)", tree_cook)
 
+    def test_cook_opt_in_routing_receipt_is_shipped_without_default_output(self):
+        cook = (ROOT / "skills/workflow/cook/SKILL.md").read_text()
+        receipt = ROOT / "references/workflows/routing-evidence.md"
+        self.assertTrue(receipt.is_file())
+        self.assertIn("](../../../references/workflows/routing-evidence.md)", cook)
+        text = receipt.read_text().lower()
+        for phrase in ("only when the user explicitly requests", "observed", "self-reported", "unknown",
+                       "entry", "workflow", "references", "do not emit"):
+            self.assertIn(phrase, text)
+        self.assertIn("no extra tool call", text)
+        for host, entries in self.trees.items():
+            with self.subTest(host=host):
+                self.assertIn("knowledge/references/workflows/routing-evidence.md", entries)
+                tree_cook = entries["skills/cook/SKILL.md"].decode()
+                self.assertIn("](../../knowledge/references/workflows/routing-evidence.md)", tree_cook)
+
     def test_no_other_tree_file_repeats_the_router_headings(self):
         headings = ("## Fast path or full workflow (single owner)", "## Dispatch real specialists",
                     "## Efficient, durable work", "## Team orientation", "## Workflow selection")

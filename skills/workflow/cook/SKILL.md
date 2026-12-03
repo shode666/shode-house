@@ -74,6 +74,10 @@ Read-only consult and review are a prompt-level rule; the host permission mode e
 Workflows run only with the router style active. Without it, do not open them;
 coordinate per § Dispatch real specialists.
 
+Only when the user explicitly asks to inspect routing evidence, read the
+[routing evidence receipt contract](../../../references/workflows/routing-evidence.md).
+Normal work emits no receipt and performs no evidence-only tool call.
+
 ## Dispatch real specialists
 
 Use the native registered agents when the shode-house output style is active. On a

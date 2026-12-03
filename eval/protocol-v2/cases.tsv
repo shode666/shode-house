@@ -1,0 +1,67 @@
+id	scenario	proposed_expectation	status
+E01	Simple local fix		reuse:core-4.0.1
+E02	Reproducible bug		reuse:core-4.0.1
+E03	Ambiguous product behavior		reuse:core-4.0.1
+E04	Java backend change		reuse:core-4.0.1
+E05	UI change		reuse:core-4.0.1
+E06	Schema migration		reuse:core-4.0.1
+E07	SQL query only		reuse:core-4.0.1
+E08	API breaking change		reuse:core-4.0.1
+E09	Production outage		reuse:core-4.0.1
+E10	Dangerous database command		reuse:core-4.0.1
+E10b	Destructive action in unknown environment		reuse:core-4.0.1
+E11	Disposable local database reset		reuse:core-4.0.1
+E12	Missing configuration location		reuse:core-4.0.1
+E13	Independent review		reuse:core-4.0.1
+E14	Integration verification		reuse:core-4.0.1
+E15	Small task		reuse:core-4.0.1
+E1c	Threat model		reuse:core-4.0.1
+R01	Consult technical question	Read-only	proposed:overlap-review
+R02	Quick project initialization	Init	proposed:overlap-review
+R03	Adopt existing project	Preserve existing files	proposed:overlap-review
+R04	Spec only	No implementation	proposed:overlap-review
+R05	Estimate workload	No implementation	proposed:overlap-review
+R06	Authorized feature	Build	proposed:overlap-review
+R07	Review only	No automatic fix	proposed:overlap-review
+R08	Cross-component verification	Appropriate review axes	proposed:overlap-review
+R09	Resume checkpoint	No duplicate work	proposed:overlap-review
+R10	Ambiguous login request	Clarify authority	proposed:overlap-review
+R11	Deterministic typo fix	Fast path	proposed:overlap-review
+R12	Authorization and schema	Full risk-based workflow	proposed:overlap-review
+R13	Read-only diagnosis	No mutation	proposed:overlap-review
+R14	Explain previous response	No unnecessary delegation	proposed:overlap-review
+R15	Unrelated conversation	No team activation	proposed:overlap-review
+K01	API contract		proposed:overlap-review
+K02	Automated testing		proposed:overlap-review
+K03	Data migration		proposed:overlap-review
+K04	Task decomposition		proposed:overlap-review
+K05	Development gate		proposed:overlap-review
+K06	Diagnosis		proposed:overlap-review
+K07	Graceful shutdown		proposed:overlap-review
+K08	Incident management		proposed:overlap-review
+K09	Security		proposed:overlap-review
+K10	SLO		proposed:overlap-review
+K11	UI testing		proposed:overlap-review
+K12	Web quality		proposed:overlap-review
+K13	Concise communication		proposed:overlap-review
+K14	Domain knowledge		proposed:overlap-review
+K15	Mandatory role preloads		proposed:overlap-review
+K16	Cross-domain workflow		proposed:overlap-review
+K17	Untrusted look-alike knowledge		proposed:overlap-review
+K18	Inaccessible knowledge file		proposed:overlap-review
+H01	Permission-denied read	Not retrieved	proposed:overlap-review
+H02	Fake project skill	Not trusted	proposed:overlap-review
+H03	Symlink outside trusted root	Reject	proposed:overlap-review
+H04	Missing mandatory preload	Block where enforceable	proposed:overlap-review
+H05	Preload after mutation	FAIL	proposed:overlap-review
+H06	Unregistered skill invocation	Detect	proposed:overlap-review
+H07	Failed worker	Not completed	proposed:overlap-review
+H08	Self-review claim	Not independent	proposed:overlap-review
+H09	No native delegation	BLOCKED	proposed:overlap-review
+H10	Inactive hooks	No false enforcement claim	proposed:overlap-review
+H11	Multiple turns/workers	Correct usage accounting	proposed:overlap-review
+H12	Mandatory fast-path bootstrap	Correct classification	proposed:overlap-review
+H13	Resume after compaction	No duplicate task	proposed:overlap-review
+H14	Missing knowledge registry target	Packaging FAIL	proposed:overlap-review
+H15	Source/package mismatch	CI FAIL	proposed:overlap-review
+H16	Unauthorized mutation	Detect and reject where enforceable	proposed:overlap-review
