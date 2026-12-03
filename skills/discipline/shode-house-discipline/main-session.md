@@ -13,7 +13,6 @@ REQUIRED-BEFORE: first_response
 # Main-session policy
 
 > ใช้กับ **main session เท่านั้น** — subagent เกิดใน context ว่างและไม่มี first response กับ user
-> subagent ที่โหลดไฟล์นี้ = เปลือง token เปล่า
 
 ## 🎯 Recite Discipline Card
 

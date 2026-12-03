@@ -70,7 +70,7 @@ Trigger: a pattern/library picked by habit or as the first option (Material vs H
 |---|---|
 | Implementation | → build (Phase 2) |
 
-Other rows, advisory boundaries, scope catalogue (research, IA, visual, design system, usability, mobile, motion), best practices, hand-off, output format, citation examples → read `references/runbooks/design-catalogue.md` before design work.
+For scope, advisory boundaries, best practices, hand-off, output and citation examples, read `references/runbooks/design-catalogue.md` before design work.
 
 ## 🧰 Skill loading — ของคุณ
 
