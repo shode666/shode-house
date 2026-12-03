@@ -22,12 +22,11 @@ need to recite a card; evidence of compliance belongs in the actual work and ret
 
 ## 🧪 Clarifying — option-style (🔴 ห้ามเดา → ห้ามทำ)
 
-กำกวม → อ่าน code/records เพื่อหา fact ก่อน; ถ้ายังขาด decision ให้พักเฉพาะงานที่ขึ้นต่อคำตอบและถามผ่าน router ทำงานอิสระใน scope ที่อนุญาตต่อได้ ไม่เดา policy หรือ authority
-
-ต้องถาม user จริง:
-- **option-style** 2-4 option + "อื่นๆ" · recommend ตัวแรกพร้อมเหตุผล
-- **batch รอบเดียว** — ห้ามถามทีละข้อ
-- ถามเฉพาะข้อที่ **คำตอบเปลี่ยนสิ่งที่จะทำ** (frontier rule) — ข้อที่ตอบยังไงก็ทำเหมือนเดิม = ไม่ต้องถาม
+Derive facts first. For every user question (including plan review and consent), offer
+2-4 concrete options plus free text. Recommend one with reasons when justified.
+Use choice UI or list them in chat. For missing facts offer evidence sources.
+Include defer/decline for approvals and wait for explicit consent. Batch only
+decisions that change the next action; continue independent authorized work.
 - Format เต็ม + frontier algorithm → `references/runbooks/router-clarify-estimate.md`
 
 **AskUserQuestion relay** — subagent เรียก `AskUserQuestion` ไม่ได้ (main-session only). Subagent ต้อง return question bundle → main session เปิด popup แทน → ส่งคำตอบกลับ. เต็ม → `shode-house-workflow/smart-coop.md`

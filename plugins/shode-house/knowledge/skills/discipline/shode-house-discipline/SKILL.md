@@ -48,12 +48,6 @@ checkpoints remain required without a runner.
 
 ## Ask vs derive
 
-Every question the router puts to the user, including a worker's relayed question,
-plan review and authorization, offers 2–4 concrete choices plus free text. Use the
-host's choice UI when available, otherwise list the choices in the user's language.
-For missing facts, offer ways to supply the evidence instead of inventing values.
-For approval, include a defer or decline choice and wait for an explicit answer.
-
 Derive from repo evidence first. Ask only if: (1) readings differ materially; (2) an irreversible/external side effect needs authorization — never replaces the R0/R1 protocol, the Safety floor and a skill's Stop-and-return always win; (3) product/business/legal decision; (4) evidence cannot answer. Workers return the question to the router. Material = changes outcome/scope/acceptance · touches money/prod/secrets/auth/external side effect · irreversible; unsure whether material = material.
 
 ## 🔍 Project Evidence Protocol (🔴 v2.4 — NO MAGIC extension)
