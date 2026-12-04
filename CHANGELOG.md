@@ -5,7 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) + [Semver](http
 
 ## [Unreleased]
 
-## [4.3.1] — Pending qualification
+## [4.3.1] — 2026-12-04
 
 - Offer choices on user questions, reconcile dependent outcomes on resume and surface known unattended-run restrictions early.
 

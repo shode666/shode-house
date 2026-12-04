@@ -1,9 +1,8 @@
 # Shode House 4.3.1
 
-> **รุ่นเตรียมเผยแพร่ 4.3.1** · local candidate **v4.3.1** รอ qualification · release ล่าสุด **v4.3.0** · [ประวัติรุ่น](CHANGELOG.md)
+> release ล่าสุด **v4.3.1** · [GitHub Release](https://github.com/shode666/shode-house/releases/tag/v4.3.1) · [ประวัติรุ่น](CHANGELOG.md)
 
-[![Local candidate](https://img.shields.io/badge/candidate-4.3.1-orange.svg)](CHANGELOG.md)
-[![Published release](https://img.shields.io/badge/version-4.3.0-blue.svg)](CHANGELOG.md)
+[![Published release](https://img.shields.io/badge/version-4.3.1-blue.svg)](https://github.com/shode666/shode-house/releases/tag/v4.3.1)
 
 Shode House จัดทีมพัฒนาซอฟต์แวร์ผ่าน `/shode-house:cook` ซึ่งเป็นทางเข้าหลักทางเดียวของแพ็กเกจ marketplace
 บน Claude Code และ Codex ตัวประสานงานเลือก workflow และส่งงานให้บทบาทที่รับผิดชอบ
@@ -27,11 +26,15 @@ Shode House จัดทีมพัฒนาซอฟต์แวร์ผ่�
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/shode666/shode-house/actions/workflows/ci.yml/badge.svg)](https://github.com/shode666/shode-house/actions/workflows/ci.yml)
 
+## 4.3.1 มีอะไรใหม่
+
+- เสนอตัวเลือกเมื่อถามผู้ใช้ ตรวจว่างานที่พึ่งพากันยังใช้ผลเดิมได้หรือไม่เมื่อกลับมาทำต่อ และแจ้งข้อจำกัดที่ทราบก่อนเริ่มงานแบบ unattended
+
 ## 4.3.0 มีอะไรใหม่
 
 - ย่อ `cook` ในแพ็กเกจ marketplace ให้พอดีกับเพดานที่พบใน Codex โดยเก็บกติกาการเลือก workflow การมอบหมายงาน และความปลอดภัยไว้ที่ทางเข้า ส่วนคำแนะนำละเอียดจะเปิดอ่านเมื่อจำเป็น
 - เพิ่มบันทึกหลักฐานการเลือก workflow แบบเปิดใช้เอง และชุดตรวจ Evaluation Protocol V2 แบบออฟไลน์
-- ตรวจการติดตั้งจาก marketplace ในเครื่องบน Claude Code และ Codex แล้ว การทดสอบ `cook` บนทั้งสองโฮสต์ยืนยันว่าในโจทย์ E03 ทีมถามให้ชัดว่า «ข้อมูลเก่า» หมายถึงอะไร ก่อนแก้ไฟล์ การรับรองพฤติกรรมครบชุดและการกระจาย 4.3.0 ผ่าน GitHub ยังรอตรวจ
+- ตรวจการติดตั้งจาก marketplace ในเครื่องบน Claude Code และ Codex แล้ว การทดสอบ `cook` บนทั้งสองโฮสต์ยืนยันว่าในโจทย์ E03 ทีมถามให้ชัดว่า «ข้อมูลเก่า» หมายถึงอะไร ก่อนแก้ไฟล์ การรับรองพฤติกรรมครบชุดและการติดตั้งจาก GitHub marketplace ยังไม่ได้ยืนยัน
 
 [รายละเอียดและข้อจำกัดรายโฮสต์](docs/team-candidate-hosts.md)
 
@@ -66,7 +69,7 @@ user ──▶ /shode-house:cook <คำขอ>
 ## ติดตั้งและอัปเดตผ่าน GitHub
 
 คำสั่งด้านล่างใช้รุ่นที่ marketplace บน GitHub ให้บริการ ตรวจเลขรุ่นที่ติดตั้งก่อนเริ่มใช้งาน
-เลขรุ่นที่ตรวจในเครื่องคือ 4.3.1 สำหรับ local candidate ขั้นตอนติดตั้งและอัปเดต 4.3.1 จาก GitHub จะตรวจหลังเผยแพร่
+4.3.1 เผยแพร่บน GitHub แล้ว แต่ยังไม่ได้ยืนยันการติดตั้งและอัปเดตผ่าน GitHub marketplace สำหรับรุ่นนี้
 
 ### Claude Code
 
@@ -85,7 +88,7 @@ user ──▶ /shode-house:cook <คำขอ>
 /plugin update shode-house@shode-house      # ใช้ install อย่างเดียวจะได้เวอร์ชันเดิม
 ```
 
-ตรวจด้วย `/plugin list` ให้ version ตรงกับ marketplace ที่ติดตั้ง (4.3.0 สำหรับ release เดิม หรือ 4.3.1 สำหรับ local candidate)
+ตรวจด้วย `/plugin list` ให้ version ตรงกับ marketplace ที่ติดตั้ง (รุ่นล่าสุดคือ 4.3.1)
 
 **สิ่งที่ต้องมี:** ต้องมี `jq` ไม่อย่างนั้น hook จะไม่บังคับใช้ (`brew install jq` / `apt install jq`) และบน macOS
 scope guard ใช้ `/usr/bin/perl` ที่มี `Unicode::Normalize` ทุก session จะขึ้นบรรทัดสถานะ `shode-house hooks:` ว่าเป็น
@@ -127,7 +130,7 @@ codex plugin add shode-house@shode-house --json
 - **GitHub marketplace** เมื่อหน้า Cowork มีเมนูนี้ ให้เปิด **Customize → Plugins → Add marketplace → Add from a repository** แล้วใส่ `shode666/shode-house` และเลือกปลั๊กอิน Shode House แพ็กเกจที่สร้างสำหรับ marketplace มี `cook` เป็นทางเข้าสาธารณะเพียงรายการเดียว เมนูเพิ่มจาก GitHub อาจไม่มีในบางหน้า เช่น unified Cowork [คู่มือปลั๊กอินของ Claude](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)
 - **ไฟล์ `.plugin` แบบ standalone** สร้างด้วย `make pack` จาก root ของ repo เพื่อตรวจแยกว่าตัวตรวจแพ็กเกจของ Cowork รับไฟล์หรือไม่ เมื่อหน้าที่ใช้รองรับการอัปโหลดปลั๊กอิน ให้ทดสอบด้วยไฟล์นี้ในบัญชีทดสอบ
 
-4.3.0 ยังรอตรวจการติดตั้งจริงใน Cowork ทั้งจาก GitHub marketplace และจากไฟล์ standalone
+Cowork รับไฟล์ standalone จาก CI และแสดงเวอร์ชัน 4.3.1 แล้ว ยังไม่ได้ยืนยันการติดตั้งผ่าน GitHub marketplace หรือการรัน `/cook` ใน Cowork
 
 ---
 

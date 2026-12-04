@@ -177,15 +177,13 @@ class RosterTest(unittest.TestCase):
         )
         self.assertIsNotNone(changelog_release)
         changelog_release = changelog_release.group(0)
-        published = "4.3.0"
-        self.assertIn(f"version-{published}-blue.svg", readme_release)
-        self.assertIn(f"release ล่าสุด **v{published}**", readme_release)
-        self.assertRegex(changelog, rf"(?m)^## \[{re.escape(published)}\] — 2026-12-03$")
-        self.assertIn(f"candidate-{RELEASE_VERSION}-orange.svg", readme_release)
-        self.assertIn(f"local candidate **v{RELEASE_VERSION}** รอ qualification", readme_release)
+        release_url = f"{REPOSITORY_URL}/releases/tag/v{RELEASE_VERSION}"
+        self.assertIn(f"version-{RELEASE_VERSION}-blue.svg)]({release_url})", readme_release)
+        self.assertIn(f"release ล่าสุด **v{RELEASE_VERSION}**", readme_release)
+        self.assertNotIn("local candidate", readme)
+        self.assertNotIn(f"candidate-{RELEASE_VERSION}-orange.svg", readme_release)
         self.assertRegex(changelog_release,
-                         rf"(?m)^## \[{re.escape(RELEASE_VERSION)}\] — Pending qualification$")
-        self.assertIn(f"{RELEASE_VERSION} สำหรับ local candidate", readme)
+                         rf"(?m)^## \[{re.escape(RELEASE_VERSION)}\] — 2026-12-04$")
         self.assertTrue(host_notes.startswith(f"# Shode House {RELEASE_VERSION} host notes\n"))
         self.assertNotIn("github.com/shode666/claude-skill-shode-house", readme)
 
