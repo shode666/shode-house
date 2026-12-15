@@ -6,10 +6,8 @@
 # unclaimed-path handling (exit 4 NEEDS_AMENDMENT vs exit 1 DENY, split on the requesting
 # agent's own allowed_roots[]), atomic self-amend (--amend, owns-only, never
 # allowed_roots), and the 7 bind-on-claim rules (--bind-record / --bind / --main-check).
-# Reference schema/example files under references/scope/ are intentionally UNCHANGED by
-# this bd (outside its declared Files boundary -- see outputs/shode-house-5cs/25-dave-L2-implement.md
-# "Open questions") -- scope-check.sh never schema-validates against them at runtime
-# (`jq empty` for syntax only), so this is a doc-drift gap, not a functional one.
+# The reference schema documents the authoring contract. Test it alongside the
+# runtime, which reads manifest JSON without loading the schema.
 #
 # No framework dependency (same style as tests/test-workflow-state.sh + tests/test-registry.sh)
 # -- plain bash test functions + a tiny assert library. Each test runs inside a
@@ -169,6 +167,64 @@ for m in exclusive append-only merge-owner generated; do
 done
 coupled=$(jq -r '.shared_files["ci.yml", ".github/workflows/ci.yml"]?.coupled_with[]? // empty' "$EXAMPLE" 2>/dev/null | grep -c golden.json)
 [ "${coupled:-0}" -ge 1 ] && t_ok || t_fail "example should demonstrate coupled_with (ac632a3 incident: ci.yml <-> golden.json)"
+
+# ---------------------------------------------------------------------------
+t_start "scope manifest authoring contract: optional roots and bindings, with complete binding records"
+jq -e '
+  .properties.agents.items as $agent
+  | .properties.bindings as $bindings
+  | ($agent.required | index("allowed_roots") == null)
+    and ($agent.properties.allowed_roots
+      | .type == "array" and .items.type == "string" and .items.minLength == 1)
+    and (.required | index("bindings") == null)
+    and ($bindings.type == "object" and $bindings.propertyNames.minLength == 1)
+    and ($bindings.additionalProperties
+      | .type == "object" and .additionalProperties == false
+        and (.required | sort) == ["label", "platform", "role"]
+        and (.properties | keys) == ["label", "platform", "role"]
+        and all(.properties[]; .type == "string" and .minLength == 1))
+' "$SCHEMA" >/dev/null
+assert_true "$?" "v1 schema must retain earlier manifests without roots or bindings and reject incomplete records"
+
+t_start "scope manifest runtime contract: current example, earlier v1 without roots and bindings, malformed input"
+D=$(sandbox); export SCOPECHECK_ROOT="$D"
+example_id=$(jq -r '.bd_id' "$EXAMPLE")
+example_name=${example_id//\//--}
+write_manifest "$D" "$example_name" < "$EXAMPLE"
+out=$("$SCRIPT" "$example_id" instance-001 --resolve-binding 2>&1); rc=$?
+assert_rc "$rc" 0 "binding in the example resolves"
+assert_eq "$out" "BOUND: Dave#1" "binding resolves to the example's scope label"
+out=$("$SCRIPT" "$example_id" Dave#1 references/scope-lock.md 2>&1); rc=$?
+assert_rc "$rc" 4 "the example's unclaimed path within allowed_roots needs amendment"
+out=$("$SCRIPT" "$example_id" references/scope-lock.md --main-check 2>&1); rc=$?
+assert_rc "$rc" 1 "the same path collides for main session"
+
+jq 'del(.bindings)' "$EXAMPLE" | write_manifest "$D" "$example_name"
+out=$("$SCRIPT" "$example_id" instance-001 shode-house:build Dave#1 claude --bind-record 2>&1); rc=$?
+assert_rc "$rc" 0 "the adapter can create the example binding"
+recorded=$(jq -cS '.bindings' "$D/.shode-house/scope/$example_name.json")
+expected=$(jq -cS '.bindings' "$EXAMPLE")
+assert_eq "$recorded" "$expected" "the example binding matches what the runtime writes"
+
+jq 'del(.bindings, .agents[].allowed_roots)' "$EXAMPLE" | write_manifest "$D" "$example_name"
+out=$("$SCRIPT" "$example_id" Dave#1 scripts/scope-check.sh 2>&1); rc=$?
+assert_rc "$rc" 0 "an earlier manifest still grants explicitly owned paths"
+out=$("$SCRIPT" "$example_id" Dave#1 references/scope-lock.md 2>&1); rc=$?
+assert_rc "$rc" 1 "missing roots deny unclaimed paths, including self-amendment"
+out=$("$SCRIPT" "$example_id" instance-001 --resolve-binding 2>&1); rc=$?
+assert_rc "$rc" 1 "missing bindings are read as unbound"
+assert_contains "$out" "NOT_BOUND" "missing bindings are not a format error"
+
+jq '.bindings = {"instance-001": 42}' "$EXAMPLE" | write_manifest "$D" "$example_name"
+out=$("$SCRIPT" "$example_id" instance-001 --resolve-binding 2>&1); rc=$?
+assert_rc "$rc" 64 "a numeric binding record is malformed"
+assert_contains "$out" "unrecognised value shape" "malformed binding produces a format diagnostic"
+
+printf '{\n' | write_manifest "$D" "$example_name"
+out=$("$SCRIPT" "$example_id" Dave#1 scripts/scope-check.sh 2>&1); rc=$?
+assert_rc "$rc" 64 "invalid JSON must not become an ownership verdict"
+assert_contains "$out" "not valid JSON" "malformed JSON produces a format diagnostic"
+rm -rf "$D"
 
 # ---------------------------------------------------------------------------
 t_start "engagement guard: no .shode-house/ -> exit 0, silent, no side effect (check/snapshot/verify)"

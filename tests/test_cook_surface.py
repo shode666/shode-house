@@ -7,6 +7,7 @@ real host run is recorded.
 """
 import importlib.util
 import json
+import posixpath
 from pathlib import Path
 import re
 import subprocess
@@ -78,9 +79,9 @@ class CookSurfaceTest(unittest.TestCase):
                   for b in pack.BUCKETS for p in (ROOT / "skills" / b).glob("*/SKILL.md")}
         for host, entries in self.trees.items():
             cook = entries["skills/cook/SKILL.md"].decode()
+            contract = entries["knowledge/references/workflows/cook-contract.md"].decode()
             for name in WORKFLOWS:   # the router's table links each workflow to its shipped knowledge/ file
-                link = f"](../../knowledge/references/workflows/{name}.md)"
-                self.assertIn(link, cook, (host, name))
+                self.assertIn(f"](./{name}.md)", contract, (host, name))
                 self.assertIn(f"knowledge/references/workflows/{name}.md", entries, (host, name))
             for path in [p for p in entries if re.fullmatch(r"agents/[^/]+\.md|output-styles/[^/]+\.md", p)
                          ] + ["skills/cook/SKILL.md"] + [f"knowledge/references/workflows/{n}.md" for n in WORKFLOWS]:
@@ -105,6 +106,30 @@ class CookSurfaceTest(unittest.TestCase):
                 # 4.2.1: the authority line, then (after a blank line) the generated file-skills paragraph
                 self.assertTrue(text.endswith(pack.AUTHORITY_ENTRY + "\n" + pack.file_skills_line(pack.collect()[1])))
 
+    def test_project_evidence_links_resolve_for_each_worker_package(self):
+        discipline = "skills/discipline/shode-house-discipline/SKILL.md"
+        destinations = {
+            "UX": ("agents/design.md", "UX Evidence Protocol"),
+            "Domain": ("skills/discipline/domain-core/SKILL.md", "Citation contract"),
+            "Review": ("skills/discipline/review-checklist/report-format.md", None),
+        }
+        for host, entries in {"source": None, **self.trees}.items():
+            prefix = "" if host == "source" else "knowledge/"
+            source = prefix + discipline
+            text = (ROOT / source).read_text() if entries is None else entries[source].decode()
+            for label, (destination, heading) in destinations.items():
+                with self.subTest(host=host, label=label):
+                    link = re.search(rf"\[{label}\]\(([^)]+)\)", text)
+                    self.assertIsNotNone(link)
+                    resolved = posixpath.normpath(posixpath.join(posixpath.dirname(source), link[1]))
+                    self.assertEqual(prefix + destination, resolved)
+                    target = (ROOT / resolved).read_text() if entries is None else entries[resolved].decode()
+                    if heading:
+                        self.assertIn(f"§ {heading}", text)
+                        self.assertIsNotNone(re.search(rf"(?m)^#+ [^\n]*\b{heading}\b", target), resolved)
+                    else:
+                        self.assertIn("§ Project Evidence Protocol", target)
+
     def test_no_manifest_value_names_ask_and_no_manifest_registers_a_command(self):
         manifests = [ROOT / ".claude-plugin/plugin.json", ROOT / ".claude-plugin/marketplace.json"]
         for host, entries in self.trees.items():
@@ -118,9 +143,8 @@ class CookSurfaceTest(unittest.TestCase):
             data = json.loads(path.read_text())
             self.assertTrue(all(not re.search(r"(^|[^A-Za-z])ask([^A-Za-z]|$)", v) for v in strings(data)), str(path))
             self.assertNotIn("commands", data)
-        for name in (".codex-plugin/plugin.json", "plugin.json"):
-            onboarding = json.loads(self.trees["main"][name])["extensions"]["com.openai"]["onboardingSkill"]
-            self.assertEqual("./skills/cook/SKILL.md", onboarding)
+        onboarding = json.loads(self.trees["main"][".codex-plugin/plugin.json"])["extensions"]["com.openai"]["onboardingSkill"]
+        self.assertEqual("./skills/cook/SKILL.md", onboarding)
 
     def test_source_plugin_has_no_commands_dir_no_allowlist_entry_and_no_ask_skill(self):
         self.assertFalse((ROOT / "commands").exists())
@@ -132,20 +156,73 @@ class CookSurfaceTest(unittest.TestCase):
 
     def test_router_selects_each_workflow_by_a_markdown_link_that_exists_in_every_shape(self):
         cook = (ROOT / "skills/workflow/cook/SKILL.md").read_text()
+        contract = (ROOT / "references/workflows/cook-contract.md").read_text()
         self.assertIn("## Workflow selection", cook)
         for name in WORKFLOWS:
             with self.subTest(workflow=name):
-                self.assertIn(f"](../../../references/workflows/{name}.md)", cook)
+                self.assertIn(f"](./{name}.md)", contract)
                 self.assertTrue((ROOT / f"references/workflows/{name}.md").is_file())
                 for host, entries in self.trees.items():
                     self.assertIn(f"knowledge/references/workflows/{name}.md", entries, host)
         for token in ("--quick", "--stop", "--estimate", "--debt", "read-only", "brownfield", "interactive", "resume"):
             self.assertIn(token, cook.lower() + " ".join(
                 (ROOT / f"references/workflows/{n}.md").read_text().lower() for n in WORKFLOWS))
-        # the tree copy of the router links the same workflow files, resolved inside the tree
-        tree_cook = self.trees["main"]["skills/cook/SKILL.md"].decode()
+        # the tree contract links the same workflow files, resolved inside the tree
+        tree_contract = self.trees["main"]["knowledge/references/workflows/cook-contract.md"].decode()
         for name in WORKFLOWS:
-            self.assertIn(f"](../../knowledge/references/workflows/{name}.md)", tree_cook)
+            self.assertIn(f"](./{name}.md)", tree_contract)
+
+    def test_cross_host_contract_has_six_intents_review_parity_and_blocked_independence(self):
+        fixture = json.loads((ROOT / "tests/fixtures/cook_cross_host_contract.json").read_text())
+        self.assertEqual({"claude-code", "codex"}, set(fixture["hosts"]))
+        self.assertEqual(6, len(fixture["intents"]))
+        self.assertEqual({"standards", "spec", "runtime", "security", "domain", "ui"},
+                         set(fixture["review_axes"]))
+        self.assertEqual("BLOCKED", fixture["missing_independence"])
+
+        contract_path = ROOT / "references/workflows/cook-contract.md"
+        contract = contract_path.read_text()
+        cook = (ROOT / "skills/workflow/cook/SKILL.md").read_text()
+        self.assertIn("](../../../references/workflows/cook-contract.md)", cook)
+        self.assertNotIn("Without it, do not open workflow files", cook)
+        self.assertNotIn("Workflows require the router style", cook)
+        for name in ("consult", "spec", "implement", "review"):
+            workflow = (ROOT / f"references/workflows/{name}.md").read_text()
+            self.assertNotIn("Router style not active", workflow)
+
+        entries = self.trees["main"]
+        for host, manifest_path in fixture["hosts"].items():
+            with self.subTest(host=host):
+                manifest = json.loads(entries[manifest_path])
+                if host == "claude-code":
+                    entry_path = posixpath.join(manifest["skills"], "cook/SKILL.md")
+                else:
+                    entry_path = manifest["extensions"]["com.openai"]["onboardingSkill"]
+                entry_path = posixpath.normpath(entry_path)
+                entry = entries[entry_path].decode()
+                link = re.search(r"\[cook contract\]\(([^)]+)\)", entry).group(1)
+                packaged_path = posixpath.normpath(posixpath.join(posixpath.dirname(entry_path), link))
+                packaged = entries[packaged_path].decode()
+                self.assertEqual(contract, packaged)
+                route_section, review_section = packaged.split("## Review parity", 1)
+                routes = [line for line in route_section.splitlines() if line.startswith("| ")]
+                for case in fixture["intents"]:
+                    with self.subTest(intent=case["intent"]):
+                        row = next(line for line in routes if line.startswith(f"| {case['intent']} | "))
+                        _, route, authority = (cell.strip() for cell in row.strip("|").split("|"))
+                        self.assertTrue(authority.startswith(case["authority"]))
+                        if case["route"].endswith(".md"):
+                            self.assertIn(f"](./{case['route']})", route)
+                            self.assertIn(posixpath.join(posixpath.dirname(packaged_path), case["route"]), entries)
+                        else:
+                            self.assertEqual(case["route"], route)
+                for axis, rule in fixture["review_axes"].items():
+                    row = next(line for line in review_section.splitlines()
+                               if line.lower().startswith(f"| {axis} | "))
+                    self.assertIn(rule, row)
+                for phrase in ("Self-review", f'required independent verdict `{fixture["missing_independence"]}`',
+                               "never convert missing independence\nto PASS or SKIP"):
+                    self.assertIn(phrase, packaged)
 
     def test_cook_opt_in_routing_receipt_is_shipped_without_default_output(self):
         cook = (ROOT / "skills/workflow/cook/SKILL.md").read_text()
@@ -175,11 +252,110 @@ class CookSurfaceTest(unittest.TestCase):
                 for heading in headings:
                     self.assertNotIn("\n" + heading + "\n", text, f"{host}:{path}")
 
+    def test_router_loads_phase_guidance_and_reuses_only_matching_evidence(self):
+        for host, entries in self.trees.items():
+            with self.subTest(host=host):
+                cook = entries["skills/cook/SKILL.md"].decode()
+                handoff = entries["knowledge/skills/discipline/shode-house-discipline/handoff.md"].decode()
+                self.assertIn("Reuse already loaded, unchanged references in this context", cook)
+                self.assertIn("ask in the final response and end the turn", cook)
+                self.assertIn("dispatch one genuine `shode-house:build` for the scoped edit and targeted", cook)
+                self.assertIn("same diff, acceptance and environment", handoff)
+                self.assertIn("reviewers still open their required original sources", handoff)
+
+    def test_packaged_router_limits_coordination_without_skipping_gates(self):
+        for host, entries in self.trees.items():
+            with self.subTest(host=host):
+                contract = entries["knowledge/references/workflows/cook-contract.md"].decode()
+                handoff = entries["knowledge/skills/discipline/shode-house-discipline/handoff.md"].decode()
+                for rule in ("final question", "no async follow-up", "git diff <base>...HEAD",
+                             "one fresh worker per applicable axis", "Keep `--stop`"):
+                    self.assertIn(rule, contract)
+                for rule in ("completion events", "bounded blocking wait", "no status polling",
+                             "one terminal return", "timeout leaves required verdicts `BLOCKED`",
+                             "same diff, acceptance and environment", "Independent"):
+                    self.assertIn(rule, handoff)
+
+    def test_dispatch_limits_repeated_work_in_both_packages(self):
+        for host, entries in self.trees.items():
+            with self.subTest(host=host):
+                def body(path):
+                    return " ".join(entries["knowledge/" + path].decode().split())
+
+                self.assertIn(b"Avoid short polling loops", entries["skills/cook/SKILL.md"])
+                self.assertIn("Denied checks stay unverified", body("references/workflows/cook-capabilities.md"))
+                adapter = body("references/workflows/cook-contract.md").split("## Host dispatch adapter")[1]
+                for rule in ("completion events", "one long interruptible wait", "remaining deadline",
+                             "no status polling", "sandbox limits", "worker-only manuals by path",
+                             "full role and prerequisites", "missing or conflicting evidence"):
+                    self.assertIn(rule, adapter)
+                method = body("references/runbooks/build-method.md")
+                for rule in ("source and its tests together", "only missing ranges", "before and after"):
+                    self.assertIn(rule, method)
+                review = body("references/workflows/review.md")
+                for rule in ("changed ACs and their dependents", "recompute all axis triggers",
+                             "untracked", "original criteria", "transient and permanent"):
+                    self.assertIn(rule, review)
+                runtime = body("references/runbooks/verify-runtime.md")
+                for rule in ("transient and permanent", "last attempt", "duplicate effects"):
+                    self.assertIn(rule, runtime)
+
+    def test_review_binds_the_input_before_dispatch_in_both_packages(self):
+        for host, entries in self.trees.items():
+            with self.subTest(host=host):
+                def workflow(name):
+                    return " ".join(entries[f"knowledge/references/workflows/{name}.md"].decode().split())
+
+                contract = workflow("cook-contract").split("## Review parity")[1]
+                for rule in ("before the first reviewer", "including resume", "git diff <base>...HEAD",
+                             "git diff --binary HEAD", "SHA-256", "untracked", "recompute",
+                             "BLOCKED", "one fresh worker per applicable axis"):
+                    self.assertIn(rule, contract)
+                self.assertIn("SHA-256", workflow("implement").split("### 6. Code Review")[1])
+                scope = workflow("review").split("## Step 0.5")[1].split("## Step 1")[0]
+                for rule in ("three-dot", "before dispatch", "On resume", "one root cause"):
+                    self.assertIn(rule, scope)
+
+    def test_review_keeps_required_axes_under_capacity_pressure(self):
+        for host, entries in self.trees.items():
+            with self.subTest(host=host):
+                contract = " ".join(entries["knowledge/references/workflows/cook-contract.md"].decode().split())
+                review = " ".join(entries["knowledge/references/workflows/review.md"].decode().split())
+                for rule in ("reserve a slot", "Security", "close_agent", "completed",
+                             "capacity changes", "never close active workers", "gate `BLOCKED`",
+                             "one terminal return", "missing ranges", "no status polling"):
+                    self.assertIn(rule, contract)
+                for rule in ("Security first", "gate BLOCKED", "required scans", "one terminal return"):
+                    self.assertIn(rule, review)
+
+    def test_tracker_resolution_follows_confirmed_project_in_both_packages(self):
+        for host, entries in self.trees.items():
+            with self.subTest(host=host):
+                def workflow(name):
+                    return entries[f"knowledge/references/workflows/{name}.md"].decode()
+                review = workflow("review")
+                for provider in ("Jira", "Linear", "GitHub Issues", "Redmine"):
+                    self.assertIn(provider, workflow("init"))
+                    self.assertIn(provider, review)
+                self.assertIn("Never infer the provider from ID syntax", review)
+                self.assertIn("no tracker writes", review)
+                self.assertIn("pending sync", review)
+                self.assertIn("git diff <base>...HEAD", workflow("cook-contract"))
+                self.assertIn("record_ref", entries[
+                    "knowledge/skills/discipline/shode-house-discipline/handoff.md"].decode())
+                for name in ("spec", "implement", "review"):
+                    body = workflow(name)
+                    self.assertNotIn("bd-native primary", body)
+                    self.assertNotIn("bd-<id>", body)
+                    self.assertIn("confirmed tracker", body)
+                self.assertIn("read back <id>", workflow("implement"))
+                self.assertIn("BLOCKED: no-spec", workflow("implement"))
+
     def test_marketplace_entry_fits_observed_codex_prompt_cap(self):
         for host, entries in self.trees.items():
             with self.subTest(host=host):
                 entry = entries["skills/cook/SKILL.md"]
-                self.assertLess(len(entry), 8000)
+                self.assertLessEqual(len(entry), 7600)  # Reserve 210 B below the observed 7,810 B entry.
                 for section in (b"## Safety floor", b"## Workflow selection",
                                 b"## Dispatch real specialists", b"independent",
                                 b"routing-evidence.md", b"router-guide.md"):
@@ -193,9 +369,9 @@ class CookSurfaceTest(unittest.TestCase):
         for name in WORKFLOWS:
             text = (ROOT / f"references/workflows/{name}.md").read_text()
             self.assertLessEqual(len([l for l in text.splitlines() if l.startswith("Router style")]), 1, name)
-        for name in ("consult", "spec", "implement", "review"):   # init carries no style gate of its own
+        for name in ("consult", "spec", "implement", "review"):
             text = (ROOT / f"references/workflows/{name}.md").read_text()
-            self.assertEqual(1, len([l for l in text.splitlines() if l.startswith("Router style not active")]), name)
+            self.assertEqual(0, len([l for l in text.splitlines() if l.startswith("Router style not active")]), name)
 
     def test_codex_session_context_names_cook_only(self):
         for event in ("SessionStart", "SubagentStart"):
@@ -248,6 +424,20 @@ class CookSurfaceTest(unittest.TestCase):
             with self.subTest(arguments=args):
                 out = self.run_bash(f'ARGUMENTS=\'{args}\'\n{block}\necho "$MODE|$STACK"')
                 self.assertEqual(f"{mode}|{stack}", out)
+
+    def test_debt_scan_finds_mixed_tracker_ids_without_writing(self):
+        review = self.trees["main"]["knowledge/references/workflows/review.md"].decode()
+        scan = re.search(r"Scan existing markers with `(grep [^`]+)`", review).group(1)
+        with tempfile.TemporaryDirectory() as directory:
+            task = Path(directory) / "fixture.py"
+            refs = ["bd:42", "jira:APP-42", "linear:APP-42", "org/repo#42", "redmine:42"]
+            contents = "".join(f"# shortcut({ref}): deferred\n" for ref in refs)
+            task.write_text(contents)
+            output = self.run_bash(scan, cwd=directory)
+            for ref in refs:
+                self.assertIn(f"shortcut({ref}):", output)
+            self.assertEqual([task], list(Path(directory).iterdir()))
+            self.assertEqual(contents, task.read_text())
 
     def test_review_debt_and_target_checks_match_the_stripped_arguments(self):
         review = (ROOT / "references/workflows/review.md").read_text()

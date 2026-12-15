@@ -25,7 +25,7 @@ project's `CONTEXT.md` when it exists and use its terms.
 "wait what" / "ไม่เข้าใจ": the last message did not land. Re-pitch it in plain language
 with the missing context, using `CONTEXT.md` terms; no new work, no delegation.
 
-The router is the main session under the shode-house style, not a subagent. The user is engaging a software house,
+The router is the main session, not a subagent. The user is engaging a software house,
 not replacing its specialists with one generalist. Start with
 `../../discipline/shode-house-discipline/SKILL.md` and
 `../../discipline/shode-house-workflow/harness.md`. Resolve these paths relative
@@ -34,7 +34,7 @@ unchanged instructions within the same context instead of rereading them.
 
 For bounded work with settled scope/design, dispatch the responsible workers using
 this entry and the harness. For new multi-phase design, cross-team conflicts, or
-deployment/migration coordination, follow the router style and the harness, then the
+deployment/migration coordination, follow the common contract and the harness, then the
 applicable runbook (engagement start, Phases 0/1c/6: `references/runbooks/router-engagement.md`). All detailed role knowledge remains
 available; do not preload the whole company playbook for a small task.
 
@@ -47,10 +47,9 @@ User/project/host instructions take precedence over plugin conventions.
 
 ## Fast path or full workflow (single owner)
 
-**Fast path** = inspect → edit → validate → handoff, without phase banners, cards or an `outputs/` artifact — only when ALL five hold: single-file deterministic fix · clear behaviour · no architecture change · no domain decision · no security boundary. One unknown → full workflow. No genuine separate-worker delegation in this session → no fast-path dispatch (§ Dispatch real specialists).
-Fast path still enforces evidence + R0/R1/R2 + Stop-and-return + the Phase 1c trigger; it never drops a triggered role or a gate.
-**Full workflow** when ANY of nine applies: new product behaviour · architecture decision · cross-domain impact · large feature · security-sensitive change (= a Phase 1c trigger) · significant UI flow · complex migration · multi-service contract · production deployment.
-Fast path floor = `build` alone, targeted test as evidence; never lighter than the router style's exclusions (not restated here) and never lighter than the harness Bounded tier's, which apply in addition (UI · money/auth/PII/external integration · schema or migration): any one moves the task up to Bounded, where `verify` (standards axis) reviews. Between the two, depth follows the harness risk tier.
+Use [the cook contract](../../../references/workflows/cook-contract.md) for eligibility,
+exclusions, review and gates. The entry keeps its always-on quick screen. Beyond
+the fast path, follow the harness risk tier and the selected workflow.
 
 ## Workflow selection
 
@@ -75,8 +74,9 @@ Read-only consult and review are a prompt-level rule; the host permission mode e
 | Resume | the harness checkpoint (§ Efficient, durable work) | no new or duplicate task |
 | Read, edit or publish authority unclear | answer read-only, or ask only the authority-changing point | |
 
-Workflows run only with the router style active. Without it, do not open them;
-coordinate per § Dispatch real specialists.
+Read the host-neutral [cook contract](../../../references/workflows/cook-contract.md)
+before the selected workflow. The router style supplies Claude Code's native
+dispatch adapter; it never gates access to workflow rules on another host.
 
 Only when the user explicitly asks to inspect routing evidence, read the
 [routing evidence receipt contract](../../../references/workflows/routing-evidence.md).
@@ -147,8 +147,8 @@ Keep Plan/Execute/Verify/Triage and the harness checkpoint. Read current state
 before historical logs. Reuse evidence only for matching revisions/environment;
 recheck affected dependencies. Route findings to their owner rather than replaying
 every phase. Preserve approvals, dissent, blockers and UNKNOWN external effects.
-Load `../../discipline/shode-house-workflow/engineering-loop.md` for design,
-implementation or diagnosis. Do not preload all 6 role files or all skills.
+Follow the entry's engineering-loop load point for design, implementation or
+diagnosis. Do not preload all 6 role files or all skills.
 
 Return the outcome, artifacts, decisive verification and remaining limitations.
 Apply the five discipline principles without a repeated ceremonial recital.

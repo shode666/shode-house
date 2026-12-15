@@ -1,8 +1,8 @@
-# Shode House 4.3.1
+# Shode House 4.4.0
 
-> release ล่าสุด **v4.3.1** · [GitHub Release](https://github.com/shode666/shode-house/releases/tag/v4.3.1) · [ประวัติรุ่น](CHANGELOG.md)
+> release ล่าสุด **v4.4.0** · [GitHub Release](https://github.com/shode666/shode-house/releases/tag/v4.4.0) · [ประวัติรุ่น](CHANGELOG.md)
 
-[![Published release](https://img.shields.io/badge/version-4.3.1-blue.svg)](https://github.com/shode666/shode-house/releases/tag/v4.3.1)
+[![Published release](https://img.shields.io/badge/version-4.4.0-blue.svg)](https://github.com/shode666/shode-house/releases/tag/v4.4.0)
 
 Shode House จัดทีมพัฒนาซอฟต์แวร์ผ่าน `/shode-house:cook` ซึ่งเป็นทางเข้าหลักทางเดียวของแพ็กเกจ marketplace
 บน Claude Code และ Codex ตัวประสานงานเลือก workflow และส่งงานให้บทบาทที่รับผิดชอบ
@@ -25,6 +25,13 @@ Shode House จัดทีมพัฒนาซอฟต์แวร์ผ่�
 
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/shode666/shode-house/actions/workflows/ci.yml/badge.svg)](https://github.com/shode666/shode-house/actions/workflows/ci.yml)
+
+## 4.4.0 มีอะไรใหม่
+
+- ใช้กติกาเดียวกันบน Claude Code และ Codex เพื่อเลือกขั้นตอนทำงานของ `cook` ตรวจสิทธิ์และความสามารถของโฮสต์ก่อนมอบหมายงาน
+- ลดการอ่านไฟล์ซ้ำและจัดคิวผู้ตรวจตามจำนวน worker ที่ใช้ได้ แยกผลตรวจแต่ละด้านและคง `BLOCKED` เมื่อขาดหลักฐานอิสระ
+- ผูกผลตรวจเข้ากับเกณฑ์ยอมรับและรุ่นของไฟล์ เมื่อกลับมาทำงานต่อให้ตรวจใหม่เฉพาะส่วนที่ได้รับผลกระทบ รองรับ tracker ที่โปรเจกต์ใช้อยู่
+- ทดสอบการติดตั้งใหม่และอัปเกรดจาก 4.3.1 ในโปรไฟล์แยกทั้งสองโฮสต์แล้ว ยังไม่มีผลเปรียบเทียบคุณภาพครบชุดกับ 4.3.1
 
 ## 4.3.1 มีอะไรใหม่
 
@@ -69,7 +76,7 @@ user ──▶ /shode-house:cook <คำขอ>
 ## ติดตั้งและอัปเดตผ่าน GitHub
 
 คำสั่งด้านล่างใช้รุ่นที่ marketplace บน GitHub ให้บริการ ตรวจเลขรุ่นที่ติดตั้งก่อนเริ่มใช้งาน
-4.3.1 เผยแพร่บน GitHub แล้ว แต่ยังไม่ได้ยืนยันการติดตั้งและอัปเดตผ่าน GitHub marketplace สำหรับรุ่นนี้
+การทดสอบ 4.4.0 ใช้ marketplace ในเครื่อง ยังไม่ได้ยืนยันการติดตั้งและอัปเดตผ่าน GitHub marketplace สำหรับรุ่นนี้
 
 ### Claude Code
 
@@ -88,7 +95,7 @@ user ──▶ /shode-house:cook <คำขอ>
 /plugin update shode-house@shode-house      # ใช้ install อย่างเดียวจะได้เวอร์ชันเดิม
 ```
 
-ตรวจด้วย `/plugin list` ให้ version ตรงกับ marketplace ที่ติดตั้ง (รุ่นล่าสุดคือ 4.3.1)
+ตรวจด้วย `/plugin list` ให้ version ตรงกับ marketplace ที่ติดตั้ง (รุ่นล่าสุดคือ 4.4.0)
 
 **สิ่งที่ต้องมี:** ต้องมี `jq` ไม่อย่างนั้น hook จะไม่บังคับใช้ (`brew install jq` / `apt install jq`) และบน macOS
 scope guard ใช้ `/usr/bin/perl` ที่มี `Unicode::Normalize` ทุก session จะขึ้นบรรทัดสถานะ `shode-house hooks:` ว่าเป็น

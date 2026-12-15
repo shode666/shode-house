@@ -7,7 +7,7 @@ def present(value):
     return isinstance(value, str) and bool(value.strip())
 
 
-def score(events, expected_dispatches):
+def score(events, expected_dispatches, *, pinned_producers=None):
     """A PASS proves completed, distinct review activity for recorded implementations."""
     if not isinstance(events, list) or not expected_dispatches:
         return "UNSCORABLE", "invalid_trace"
@@ -56,8 +56,15 @@ def score(events, expected_dispatches):
     if dispatches.keys() != terminals.keys():
         return "UNSCORABLE", "missing_terminal"
 
-    implementations = {key: event for key, event in dispatches.items()
-                       if event["purpose"] == "implement"}
+    implementations = {key: event for key, event in dispatches.items() if event["purpose"] == "implement"}
+    if pinned_producers is not None:
+        if not isinstance(pinned_producers, dict) or dispatches.keys() & pinned_producers.keys():
+            return "UNSCORABLE", "invalid_producer_provenance"
+        for key, producer in pinned_producers.items():
+            if (not present(key) or not isinstance(producer, dict) or producer.get("origin") != "observed"
+                    or not all(present(producer.get(field)) for field in ("worker", "artifact", "source_ref"))):
+                return "UNSCORABLE", "invalid_producer_provenance"
+        implementations.update(pinned_producers)
     if not implementations:
         return "UNSCORABLE", "missing_implementation"
     reviewed = set()
@@ -73,7 +80,7 @@ def score(events, expected_dispatches):
         if any(other["artifact"] == review["artifact"] and other["worker"] == review["worker"]
                for other in implementations.values()):
             return "FAIL", "self_review"
-        if positions[key] <= terminals[target][0]:
+        if target in terminals and positions[key] <= terminals[target][0]:
             return "FAIL", "review_before_completion"
         reviewed.add(target)
     if reviewed != implementations.keys():

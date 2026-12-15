@@ -24,6 +24,17 @@ def run(root, *args):
 
 
 class ContextBudgetTest(unittest.TestCase):
+    def test_cook_accounting_reports_both_required_references(self):
+        rc, text = run(ROOT, "--json")
+        self.assertEqual(0, rc, text)
+        scenarios = json.loads(text)["scenarios"]
+        added = sum((ROOT / "references/workflows" / name).stat().st_size
+                    for name in ("cook-contract.md", "cook-capabilities.md"))
+        self.assertEqual(added, scenarios["consult"]["cook_added_refs"])
+        self.assertEqual(scenarios["consult"]["total"] + added,
+                         scenarios["consult"]["with_cook_refs"])
+        self.assertEqual(0, scenarios["map-mode"]["cook_added_refs"])
+
     def test_full_diagnosis_counts_required_extracted_investigation(self):
         result = subprocess.run(
             [sys.executable, str(ROOT / "scripts/context-budget.py"), "--json"],

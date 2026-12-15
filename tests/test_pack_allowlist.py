@@ -196,8 +196,6 @@ EXEMPT = (
     ("references/workflows/init.md", "docs/DEPLOY.md", "runbook + rollback", "file Aaron scaffolds in the TARGET project"),
     ("references/runbooks/operate-deploy.md", "CLAUDE.md", "CONTRIBUTING + CLAUDE.md",
      "file devops-engineer scaffolds in the TARGET project (v4 W5b: moved from agents/operate.md)"),
-    ("skills/discipline/shode-house-discipline/SKILL.md", "CLAUDE.md", "existing similar file",
-     "evidence source: the TARGET project's CLAUDE.md"),
     ("skills/discipline/shode-house-discipline/handoff.md", "CLAUDE.md", "target `CLAUDE.md`",
      "what a sub-agent sees: the TARGET project's CLAUDE.md"),
     ("skills/discipline/shode-house-routing/SKILL.md", "CLAUDE.md", "official ADR", "trust table: the TARGET project's CLAUDE.md"),

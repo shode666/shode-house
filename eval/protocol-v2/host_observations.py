@@ -1,5 +1,31 @@
 """Extract narrow native observations, leaving release grading to the V2 gates."""
 
+CAPABILITY_SLOTS = ("delegation", "tool_scope", "write_hook", "shell_guard", "model_override")
+CODEX_ADVISORY = {"tool_scope", "shell_guard", "model_override"}
+
+
+def capabilities(host, records):
+    """Classify normalized host-collector records for one pinned configuration.
+
+    A collector sets outcome='verified' only after observing the control for
+    that slot. This function does not turn inventory or prose into telemetry.
+    """
+    if host not in ("claude", "codex"):
+        raise ValueError("unknown host")
+    result = dict.fromkeys(CAPABILITY_SLOTS, "unavailable")
+    if not isinstance(records, dict):
+        return result
+    for slot in CAPABILITY_SLOTS:
+        record = records.get(slot)
+        if (not isinstance(record, dict) or record.get("origin") != "native-observed"
+                or not isinstance(record.get("source_ref"), str) or not record["source_ref"].strip()):
+            continue
+        outcome = record.get("outcome")
+        if outcome not in ("verified", "advisory"):
+            continue
+        result[slot] = "advisory" if host == "codex" and slot in CODEX_ADVISORY else outcome
+    return result
+
 
 def codex_discovery(message):
     """Extract installed skill inventory from the captured plugin/read shape."""

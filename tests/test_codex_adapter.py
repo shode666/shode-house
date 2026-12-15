@@ -31,8 +31,8 @@ class CodexPackageTest(unittest.TestCase):
     def test_antigravity_has_a_separate_portable_tree_without_codex_hooks(self):
         _, main = pack.unified_payload()
         _, antigravity = pack.antigravity_payload()
-        self.assertIn("plugin.json", antigravity)
-        self.assertIn("plugin.json", main)
+        self.assertTrue("plugin.json" in antigravity, "Antigravity requires its portable manifest")
+        self.assertTrue("plugin.json" not in main, "Main tree must select the native manifest")
         self.assertNotIn(".codex-plugin/plugin.json", antigravity)
         self.assertFalse(any(name.startswith("codex-hooks/") for name in antigravity))
         self.assertEqual(main["skills/cook/SKILL.md"], antigravity["skills/cook/SKILL.md"])
@@ -56,6 +56,13 @@ class CodexPackageTest(unittest.TestCase):
         intentional = {
             ".claude-plugin/plugin.json", ".cursor-plugin/plugin.json", "plugin.json", "HOST-NOTES.md",
             "skills/cook/SKILL.md", "knowledge/skills/workflow/cook/SKILL.md",
+            # 4.4 P1.1: native and style-less entry points share the same routing rules.
+            "knowledge/output-styles/shode-house.md", "knowledge/skills/workflow/cook/router-guide.md",
+            "knowledge/agents/plan.md",  # measured Cook-inclusive budget reduction
+            *(f"knowledge/references/workflows/{name}.md" for name in ("consult", "implement", "review", "spec")),
+            "knowledge/skills/discipline/shode-house-discipline/handoff.md",
+            "knowledge/skills/discipline/review-checklist/report-format.md",
+            *(f"knowledge/references/scope/{name}" for name in ("README.md", "example.manifest.json", "manifest.schema.json")),
             "agents/verify.md", "knowledge/agents/verify.md",  # remove inherited trailing whitespace
             "knowledge/references/state-machine/rework-routing.json",
             "knowledge/references/design-intel/scripts/design_run.py",
@@ -66,7 +73,7 @@ class CodexPackageTest(unittest.TestCase):
             "knowledge/skills/ui/ui-test/SKILL.md", "skills/ui-test/SKILL.md",
             # 4.2.0 (shode-house-wy5): the entry skill ask became `cook`; the pointer line of every skill neither preloaded
             # nor cook names `shode-house:cook`; the Codex SessionStart text names the cook router.
-            "codex-hooks/session_context.py",
+            "codex-hooks/session_context.py", "codex-hooks/pre_tool_use.py",
             *("skills/%s/SKILL.md" % n for n in (
                 "api-contract", "automate-test", "caveman", "data-migration", "decompose", "dev-gate", "diagnose",
                 "domain-core", "drain", "incident", "secure", "shode-house-routing", "shode-house-workflow", "slo",
@@ -100,6 +107,11 @@ class CodexPackageTest(unittest.TestCase):
                 "discipline/shode-house-deliverable", "discipline/shode-house-discipline",
                 "discipline/shode-house-routing", "discipline/shode-house-workflow")),
         }
+        # Shared 4.4 dispatch and build guidance must ship verbatim on both hosts.
+        for ref in ("workflows/cook-contract.md", "workflows/cook-capabilities.md", "runbooks/build-method.md"):
+            name = f"knowledge/references/{ref}"
+            self.assertEqual((ROOT / "references" / ref).read_bytes(), entries[name], name)
+            intentional.add(name)
         tree = ROOT / "plugins/shode-house"
         previous = subprocess.run(
             ["git", "ls-tree", "-r", "--name-only", "HEAD", "--", "plugins/shode-house"],
@@ -125,16 +137,13 @@ class CodexPackageTest(unittest.TestCase):
         self.assertIn("Codex", codex["description"])
         self.assertNotIn("hooks", claude)
         self.assertNotIn("extensions", claude)
-        portable = json.loads(entries["plugin.json"])
-        openai = portable["extensions"]["com.openai"]
-        for manifest in (codex, portable):
-            root = manifest["skills"].removeprefix("./")
-            self.assertEqual(
-                ["skills/cook/SKILL.md"],
-                sorted(p for p in entries if p.startswith(root) and p.endswith("/SKILL.md")),
-            )
-        self.assertEqual("./codex-hooks/hooks.json", openai["hooks"])
-        self.assertEqual("./skills/cook/SKILL.md", openai["onboardingSkill"])
+        self.assertNotIn("plugin.json", entries)
+        root = codex["skills"].removeprefix("./")
+        self.assertEqual(["skills/cook/SKILL.md"],
+                         sorted(p for p in entries if p.startswith(root) and p.endswith("/SKILL.md")))
+        _, source = pack.collect()
+        shadowed = {**entries, "plugin.json": b'{}'}
+        self.assertIn("plugin.json: portable manifest shadows Codex native hook discovery", pack.audit(shadowed, source))
         # Claude Code auto-discovers hooks/hooks.json; the Codex bundle must never take that path.
         self.assertNotEqual(json.loads(entries["hooks/hooks.json"]), json.loads(entries["codex-hooks/hooks.json"]))
         self.assertEqual((ROOT / "hooks/hooks.json").read_bytes(), entries["hooks/hooks.json"])
@@ -247,6 +256,15 @@ class CodexHookRuntimeTest(unittest.TestCase):
                 "tool_input": {"command": patch}, "cwd": directory,
             }, cwd=directory)
         self.assertEqual(0, allowed.returncode, allowed.stderr)
+
+    def test_pre_tool_hook_denies_unrecognized_event_input(self):
+        base = {"hook_event_name": "PreToolUse", "tool_name": "apply_patch", "cwd": str(ROOT)}
+        for payload in (None, [], {**base, "tool_input": {"command": "*** Begin Patch\n*** End Patch\n"}},
+                        {**base, "tool_name": "Write", "tool_input": {"file_path": " "}}):
+            with self.subTest(payload=payload):
+                result = self.run_hook("pre_tool_use.py", payload)
+                self.assertEqual(2, result.returncode)
+                self.assertIn("DENY", result.stderr)
 
     def test_pre_tool_hook_denies_malformed_input(self):
         malformed = subprocess.run(

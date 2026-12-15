@@ -1,0 +1,23 @@
+{
+  "hosts": {
+    "claude-code": ".claude-plugin/plugin.json",
+    "codex": ".codex-plugin/plugin.json"
+  },
+  "intents": [
+    {"intent": "Consult", "route": "consult.md", "authority": "Read-only"},
+    {"intent": "Init", "route": "init.md", "authority": "Explicit setup/adoption scope only"},
+    {"intent": "Spec", "route": "spec.md", "authority": "Design/estimate only"},
+    {"intent": "Implement", "route": "implement.md", "authority": "Only the already-authorized change scope"},
+    {"intent": "Review", "route": "review.md", "authority": "Read-only, no auto-fix"},
+    {"intent": "Resume", "route": "Harness checkpoint", "authority": "Continue the same task"}
+  ],
+  "review_axes": {
+    "standards": "Always dispatch fresh `shode-house:verify`",
+    "spec": "Always dispatch fresh `shode-house:plan`",
+    "runtime": "process, network or storage boundary, Standard-tier work, a full review, or a project requirement",
+    "security": "Phase 1c (including auth/session/PII/money/external integration) or when the security sentinel matches",
+    "domain": "affected business rules",
+    "ui": "affected UI"
+  },
+  "missing_independence": "BLOCKED"
+}

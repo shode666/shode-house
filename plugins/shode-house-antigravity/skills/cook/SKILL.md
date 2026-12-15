@@ -26,14 +26,12 @@ Unrelated requests need no team. Explanation, diagnosis and review do not author
 Use the user's language and project context. Before team work, read
 `../../knowledge/skills/discipline/shode-house-discipline/SKILL.md` and
 `../../knowledge/skills/discipline/shode-house-workflow/harness.md`. Resolve from this file.
-For design, implementation or diagnosis load
-`../../knowledge/skills/discipline/shode-house-workflow/engineering-loop.md`.
+After the authority and ambiguity screen, the actor doing design, implementation
+or diagnosis loads `../../knowledge/skills/discipline/shode-house-workflow/engineering-loop.md`.
+Use current code and directly related evidence. If a material decision needs
+the user's input, ask in the final response and end the turn.
 
-| Skill | When to load | Owner |
-|---|---|---|
-| **`shode-house-discipline`** § Project Evidence Protocol | เมื่อ claim "ระบบทำ X" หรือ "regulation บังคับ Y" หรือ "perf p95 = Z" | All claimers, Domain experts, `design`, `verify` (standards axis) |
-
-เพื่อ token saving: agent ยึด `shode-house-discipline` (mandatory) + § Project Evidence Protocol (when claiming); skill อื่นโหลดเฉพาะที่ใช้ — adopt iteratively
+Follow discipline's Project Evidence Protocol when making claims. Load other skills as needed.
 User/project/host instructions take precedence over plugin conventions.
 
 ## Fast path or full workflow (single owner)
@@ -46,22 +44,20 @@ Fast path still enforces evidence + R0/R1/R2 + Stop-and-return + the Phase 1c tr
 
 User request: $ARGUMENTS
 
+Read the host-neutral [cook contract](../../knowledge/references/workflows/cook-contract.md)
+first. On every host open the selected workflow when its phase is needed.
+Eligible fast-path work follows the contract and the steps below.
+The router style only selects the native dispatch adapter.
+
 `ARGUMENTS` (written with a leading dollar sign inside the workflow files) = the
 user's request with the leading intent word removed and every flag kept.
 `cook init --quick "x"` gives `--quick "x"`; `cook review KJERP-402` gives `KJERP-402`.
 Consult gets the whole request. Read-only is a prompt-level rule.
 
-| Intent | Workflow |
-|---|---|
-| Explain / advise | [consult](../../knowledge/references/workflows/consult.md), read-only |
-| Explicit setup/adoption | [init](../../knowledge/references/workflows/init.md) |
-| Spec/design only or estimate | [spec](../../knowledge/references/workflows/spec.md) |
-| Authorized change | [implement](../../knowledge/references/workflows/implement.md) |
-| Review only | [review](../../knowledge/references/workflows/review.md), no auto-fix |
-| Resume | Current harness checkpoint, no duplicate task |
+Routes: consult, init, spec, implement, review or resume per the contract.
 
-Workflows require the router style. Without it, do not open workflow files.
-Read the relevant [router guide](../../knowledge/skills/workflow/cook/router-guide.md) section for phase work.
+Use the [router guide](../../knowledge/skills/workflow/cook/router-guide.md) section for multi-phase work.
+Reuse already loaded, unchanged references in this context.
 For an explicit routing
 evidence request only, read [the receipt contract](../../knowledge/references/workflows/routing-evidence.md).
 Normal work emits no receipt and performs no evidence-only tool call.
@@ -76,19 +72,20 @@ If delegation is unavailable, state that team execution is unavailable and
 keep independent acceptance BLOCKED. No role-play or self-approval.
 Use one axis per fresh worker: standards, spec, runtime, security, domain and UI.
 
-| Role | File under `../../knowledge/agents/` | Scope |
-|---|---|---|
-| `plan` | plan.md | requirements, architecture, spec/domain review |
-| `build` | build.md | implementation |
-| `verify` | verify.md | standards/runtime review |
-| `operate` | operate.md | delivery and operations |
-| `secure` | secure.md | security boundary and verification |
-| `design` | design.md | UI design and verification |
+Resolve role files under `../../knowledge/agents/`.
+
+| `plan` | `build` | `verify` | `operate` | `secure` | `design` |
+|---|---|---|---|---|---|
+| plan.md | build.md | verify.md | operate.md | secure.md | design.md |
 
 Preserve triggered roles: security for auth/PII/money/external integration,
 domain for business-rule changes, and design for affected UI.
 Pass scope, artifact revision and acceptance.
-Verify returned evidence before delivery; a worker's PASS is not delivery PASS.
+Await worker events or block until a return or deadline. Avoid short polling loops and redundant status calls.
+Verify returned evidence before delivery; a worker's PASS is not delivery PASS. On
+the fast path, dispatch one genuine `shode-house:build` for the scoped edit and targeted
+test. After its return, check the diff and matching test evidence once,
+then deliver. Require a fresh check for missing or changed evidence.
 
 Codex per-role model/tool/scope isolation and shell enforcement are ADVISORY-ONLY.
 `SHODE_CODEX_HOOKS=ACTIVE` is not proof of enforcement. Sandbox and approval controls apply.

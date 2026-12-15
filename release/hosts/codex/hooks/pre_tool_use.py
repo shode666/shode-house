@@ -60,14 +60,14 @@ def main():
         payload = json.load(sys.stdin)
     except (json.JSONDecodeError, OSError):
         return deny("invalid PreToolUse JSON")
-    if payload.get("hook_event_name") != "PreToolUse":
+    if not isinstance(payload, dict) or payload.get("hook_event_name") != "PreToolUse":
         return deny("unexpected hook event")
     tool = payload.get("tool_name")
     tool_input = payload.get("tool_input")
     if not isinstance(tool, str) or not isinstance(tool_input, dict):
         return deny("missing tool identity or input")
     cwd = payload.get("cwd")
-    if not isinstance(cwd, str) or not cwd:
+    if not isinstance(cwd, str) or not os.path.isabs(cwd):
         return deny("missing working directory")
 
     candidates = []
@@ -76,9 +76,11 @@ def main():
         if not isinstance(command, str):
             return deny("apply_patch command is missing")
         candidates.extend(PATCH_PATH.findall(command))
+        if not candidates or not all(value.strip() for value in candidates):
+            return deny("apply_patch contains no recognized file paths")
     elif tool in {"Edit", "Write"}:
         path = tool_input.get("file_path", tool_input.get("path"))
-        if not isinstance(path, str):
+        if not isinstance(path, str) or not path.strip():
             return deny(f"{tool} path is missing")
         candidates.append(path)
     else:

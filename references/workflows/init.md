@@ -129,12 +129,14 @@ Q3: Domain focus?
   G) Trading (`plan` with the trading domain reference)
   H) E-commerce (`plan` with the ecommerce domain reference)
 
-Q4: Tracker?
-  A) beads (bd) (Recommended local)
+Q4: Tracker? Reuse the confirmed project choice.
+  A) Beads (local)
   B) GitHub Issues
   C) Linear
   D) Jira
   E) Asana
+  F) Redmine
+  G) Other tracker or Markdown
 
 Q5: Engagement mode default?
   A) Hybrid (Recommended) — AFK pre-deploy + Interactive deploy
@@ -173,7 +175,7 @@ if the project explicitly adopted the script runtime, its config may be:
 - `.shode-house/config.yaml`:
   ```yaml
   mode: hybrid
-  tracker: bd
+  tracker: "<confirmed tracker>"
   sandbox: docker
   domain: fintech
   stack: typescript

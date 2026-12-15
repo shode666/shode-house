@@ -146,6 +146,8 @@ SCENARIOS = {
     'full-fanout':        (None,                         sorted(os.path.basename(p)[:-3] for p in glob.glob('agents/*.md')), []),
 }
 OUTPUT_STYLE = required_size(forced_style())
+COOK_ROUTING = required_size('references/workflows/cook-contract.md')
+COOK_DISPATCH = required_size('references/workflows/cook-capabilities.md')
 
 
 def present(agents):
@@ -159,12 +161,18 @@ def scenario(cmd, agents, refs):
     a = [agent(n) for n in agents]          # one entry per spawn (a type listed twice is two spawns)
     command = required_size(cmd) if cmd else 0
     lazy = sum(required_size(r) for r in refs)
+    total = command + OUTPUT_STYLE + sum(v['total'] for v in a) + lazy
+    # The existing ratchet uses the legacy graph. Report mandatory 4.4 reads as
+    # explicit additions instead of hiding the higher static byte estimate.
+    cook_refs = COOK_ROUTING + (COOK_DISPATCH if agents else 0) if cmd else 0
     return {
         'command': command,
         'output_style': OUTPUT_STYLE,
         'agents': sum(v['total'] for v in a),
         'lazy_refs': lazy,
-        'total': command + OUTPUT_STYLE + sum(v['total'] for v in a) + lazy,
+        'total': total,
+        'cook_added_refs': cook_refs,
+        'with_cook_refs': total + cook_refs,
         'agent_count': len(agents),
     }
 
@@ -175,7 +183,8 @@ if '--json' in sys.argv:
           (os.path.basename(p)[:-3] for p in sorted(glob.glob('agents/*.md')))}}, indent=2))
     sys.exit(0)
 
-if '--check' in sys.argv:
+if '--check' in sys.argv or '--check-cook' in sys.argv:
+    metric = 'with_cook_refs' if '--check-cook' in sys.argv else 'total'
     budget, fail = {}, 0
     if os.path.exists('.workflow-scenario-budget'):
         for line in open('.workflow-scenario-budget', encoding='utf-8'):
@@ -186,9 +195,11 @@ if '--check' in sys.argv:
         cap = budget.get(k)
         if cap is None:
             print(f"  X {k}: ไม่มี budget ใน .workflow-scenario-budget"); fail = 1
-        elif v['total'] > cap:
-            print(f"  X {k}: {v['total']:,} B > budget {cap:,} B"); fail = 1
-    print("  ok scenario budgets" if not fail else "  scenario budget FAILED")
+        elif v[metric] > cap:
+            print(f"  X {k}: {v[metric]:,} B > budget {cap:,} B"); fail = 1
+    label = "Cook-inclusive" if metric == 'with_cook_refs' else "legacy"
+    print(f"  {label} scenario budget {'FAILED' if fail else 'OK'}")
+    print(f"  cook workflow paths add {COOK_ROUTING:,} B before dispatch and {COOK_DISPATCH:,} B for dispatch preflight")
     sys.exit(fail)
 
 print(f"{'scenario':22} {'total':>9} {'agents':>8} {'preload+body':>13} {'lazy':>7} {'n':>3}")

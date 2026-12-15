@@ -4,17 +4,27 @@
   "agents": [
     {
       "agent": "Dave#1",
-      "owns": ["references/scope/**", "scripts/scope-check.sh", "tests/test-scope-check.sh"]
+      "owns": ["references/scope/**", "scripts/scope-check.sh", "tests/test-scope-check.sh"],
+      "allowed_roots": ["references/scope/**", "references/scope-lock.md", "scripts/scope-check.sh", "tests/test-scope-check.sh"]
     },
     {
       "agent": "Dave#2",
-      "owns": ["scripts/eval-scorer.py", "tests/test_eval_scorer.py", "eval/**"]
+      "owns": ["scripts/eval-scorer.py", "tests/test_eval_scorer.py", "eval/**"],
+      "allowed_roots": ["scripts/eval-scorer.py", "tests/test_eval_scorer.py", "eval/**"]
     },
     {
       "agent": "Chris",
-      "owns": ["outputs/shode-roadmap/C/review-**"]
+      "owns": ["outputs/shode-roadmap/C/review-**"],
+      "allowed_roots": []
     }
   ],
+  "bindings": {
+    "instance-001": {
+      "platform": "claude",
+      "role": "shode-house:build",
+      "label": "Dave#1"
+    }
+  },
   "shared_files": {
     ".github/workflows/ci.yml": {
       "mode": "merge-owner",

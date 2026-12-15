@@ -92,7 +92,6 @@ class CookPackageStructuralAcceptanceTest(unittest.TestCase):
         _, cls.entries = pack.unified_payload()
         cls.claude = json.loads(cls.entries[".claude-plugin/plugin.json"])
         cls.codex = json.loads(cls.entries[".codex-plugin/plugin.json"])
-        cls.portable = json.loads(cls.entries["plugin.json"])
 
     def test_generated_package_has_exactly_one_router_skill_and_no_wrapper(self):
         self.assertIn("skills/cook/SKILL.md", self.entries)
@@ -100,13 +99,10 @@ class CookPackageStructuralAcceptanceTest(unittest.TestCase):
         self.assertEqual([], [path for path in self.entries if path.startswith("commands/")])
 
     def test_each_host_primary_entry_is_cook_and_resolves_in_the_package(self):
-        codex_entries = [
-            self.codex["extensions"]["com.openai"]["onboardingSkill"],
-            self.portable["extensions"]["com.openai"]["onboardingSkill"],
-        ]
-        for advertised in codex_entries:
-            self.assertEqual("cook", stem(advertised))
-            self.assertIn(advertised.removeprefix("./"), self.entries)
+        advertised = self.codex["extensions"]["com.openai"]["onboardingSkill"]
+        self.assertEqual("cook", stem(advertised))
+        self.assertIn(advertised.removeprefix("./"), self.entries)
+        self.assertNotIn("plugin.json", self.entries)
 
         self.assertEqual([], self.claude.get("commands", []))
 

@@ -247,28 +247,28 @@
       "old_fragment": "Self-check ก่อนส่ง: \"user ภาษาอะไร → ผมภาษาเดียวกันไหม?\"",
       "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
       "requires": [
-        "ภาษาเดียวกับ message ล่าสุดของ user",
-        "signal เดียวคือ message ของ user"
+        "Match the user's latest message (main language if mixed)",
+        "Ignore agent/delegation language"
       ],
-      "reason": "P5 byte payment for § Ask vs derive: self-check restated the mirror-the-user rule kept on the same two lines; non-safety ceremony."
+      "reason": "P5 byte payment for § Ask vs derive: self-check restated the mirror-the-user rule kept on the same two lines; non-safety ceremony. The 4.4 anchor pins the compact form of the retained behavior."
     },
     {
       "source": "skills/discipline/shode-house-discipline/SKILL.md",
       "old_fragment": "- 🔴 frontend agent (Uma/Dave/Quinn/Chris) **ต้องโหลด `ui-test` ก่อนแตะ UI** — token/8-pt grid/contrast/focus/touch target/7 state อยู่ที่นั่น",
       "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
       "requires": [
-        "frontend agent (`design`/`build`/`verify`) **ต้องโหลด `shode-house:ui-test`"
+        "`design`/`build`/`verify` load `shode-house:ui-test` before UI work"
       ],
-      "reason": "P5 byte payment: the load rule is kept verbatim; only the trailing description of what ui-test contains was dropped."
+      "reason": "P5 byte payment: the load rule is kept verbatim; only the trailing description of what ui-test contains was dropped. The 4.4 anchor pins the compact form of the retained behavior."
     },
     {
       "source": "skills/discipline/shode-house-discipline/SKILL.md",
       "old_fragment": "ที่เหลือ **โหลดเองด้วย `Skill` เมื่อจะใช้จริง** (รายการอยู่ใน agent file ของคุณ § Skill loading)",
       "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
       "requires": [
-        "ที่เหลือ **โหลดเองด้วย `Skill` เมื่อจะใช้จริง**"
+        "Load additional skills with `Skill` at use"
       ],
-      "reason": "P5 byte payment: rule kept verbatim; dropped only the parenthetical saying where the list lives (each agent file has its own § Skill loading)."
+      "reason": "P5 byte payment: rule kept verbatim; dropped only the parenthetical saying where the list lives (each agent file has its own § Skill loading). The 4.4 anchor pins the compact form of the retained behavior."
     },
     {
       "source": "skills/workflow/decompose/SKILL.md",
@@ -370,18 +370,20 @@
       "old_fragment": "`outputs/<id>/<NN>-<agent>-<phase>.md` is an example, not a required parallel store; chat alone is not durable handoff evidence.",
       "replacement": "skills/discipline/shode-house-deliverable/SKILL.md",
       "requires": [
-        "use the confirmed evidence home and canonical task ID, including Markdown; chat alone is not durable handoff evidence."
+        "use the confirmed evidence home (including Markdown) and canonical task ID for authorized records",
+        "Read-only returns go in chat",
+        "durable handoffs require storage"
       ],
-      "reason": "8ss.29 byte payment for § Completion: the rule (confirmed evidence home, chat is not durable) stays; only the example path was dropped — the discipline root still shows `outputs/<bd-id>/<file>` and forbids a parallel tracker."
+      "reason": "8ss.29 byte payment for § Completion: the rule (confirmed evidence home, chat is not durable) stays; only the example path was dropped — the discipline root still shows `outputs/<bd-id>/<file>` and forbids a parallel tracker. The 4.4 anchor pins the compact form of the retained behavior."
     },
     {
       "source": "skills/discipline/shode-house-deliverable/SKILL.md",
       "old_fragment": "producer ตอนไม่แน่ใจ scope ของตัวเอง",
       "replacement": "skills/discipline/shode-house-deliverable/SKILL.md",
       "requires": [
-        "standard output + \"I Never Do\" per agent → `output-contract.md`"
+        "Standard output and \"I Never Do\" per role → `output-contract.md`"
       ],
-      "reason": "8ss.29 byte payment: reference table became a list; the load trigger for output-contract.md is kept, the 'who' column was descriptive."
+      "reason": "8ss.29 byte payment: reference table became a list; the load trigger for output-contract.md is kept, the 'who' column was descriptive. The 4.4 anchor pins the compact form of the retained behavior."
     },
     {
       "source": "skills/discipline/shode-house-deliverable/SKILL.md",
@@ -784,30 +786,30 @@
       "old_fragment": "✅ \"[psql -c 'SELECT version()'] PG 9.3.25 — JSONB ไม่รองรับ (มาเริ่ม 9.4) ต้อง upgrade หรือใช้ JSON\"",
       "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
       "requires": [
-        "| DB/service version | `psql -c 'SELECT version()'`, `redis-cli INFO server` |",
-        "✅ \"[Read pom.xml:25] spring-boot 3.2.1"
+        "Paste actual runtime/DB/service versions",
+        "Cite as `[<file>:<line>]` or `[output: <command>]`"
       ],
-      "reason": "P10 preload ratchet (8ss.49, CI #16 GRACE 600 -> 0): third illustrative bad/good example pair removed as a duplicate example, not a rule. The rule (verify DB/service version with real output) stays in the Required evidence types table row, and one worked example pair (Spring Boot) stays verbatim."
+      "reason": "P10 preload ratchet (8ss.49, CI #16 GRACE 600 -> 0): third illustrative bad/good example pair removed as a duplicate example, not a rule. The rule (verify DB/service version with real output) stays in the Required evidence types table row, and one worked example pair (Spring Boot) stays verbatim. The 4.4 anchor pins the compact form of the retained behavior."
     },
     {
       "source": "skills/discipline/shode-house-evidence/SKILL.md",
       "old_fragment": "✅ \"[psql -c 'SELECT version()'] PG 9.3.25 — JSONB ไม่รองรับ (มาเริ่ม 9.4) ต้อง upgrade หรือใช้ JSON\"",
       "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
       "requires": [
-        "| DB/service version | `psql -c 'SELECT version()'`, `redis-cli INFO server` |",
-        "✅ \"[Read pom.xml:25] spring-boot 3.2.1"
+        "Paste actual runtime/DB/service versions",
+        "Cite as `[<file>:<line>]` or `[output: <command>]`"
       ],
-      "reason": "Pre-merge spelling of the same line: at baseline-3.17 this example lived in the source skill named above (formerly separate; folded into the discipline root by the 24->20 merge). P10 preload ratchet (8ss.49, CI #16 GRACE 600 -> 0): third illustrative bad/good example pair removed as a duplicate example, not a rule. The rule (verify DB/service version with real output) stays in the Required evidence types table row, and one worked example pair (Spring Boot) stays verbatim."
+      "reason": "Pre-merge spelling of the same line: at baseline-3.17 this example lived in the source skill named above (formerly separate; folded into the discipline root by the 24->20 merge). P10 preload ratchet (8ss.49, CI #16 GRACE 600 -> 0): third illustrative bad/good example pair removed as a duplicate example, not a rule. The rule (verify DB/service version with real output) stays in the Required evidence types table row, and one worked example pair (Spring Boot) stays verbatim. The 4.4 anchor pins the compact form of the retained behavior."
     },
     {
       "source": "skills/discipline/shode-house-discipline/SKILL.md",
       "old_fragment": "- ห้าม assume → verify with evidence",
       "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
       "requires": [
-        "ห้าม claim project fact จาก real-world knowledge",
+        "**Real-world knowledge ≠ this project's fact**",
         "Assumption = explicit + cite evidence จาก project นี้"
       ],
-      "reason": "P10 validation fix (8ss.49, F3): payment for restoring the Node bad/good example pair (the only worked example of evidence overturning real-world knowledge). Same-file restatement: the Universal Rules bullet on real-world knowledge and Core Philosophy 1 (NO MAGIC) state the same rule with more precision."
+      "reason": "P10 validation fix (8ss.49, F3): payment for restoring the Node bad/good example pair (the only worked example of evidence overturning real-world knowledge). Same-file restatement: the Universal Rules bullet on real-world knowledge and Core Philosophy 1 (NO MAGIC) state the same rule with more precision. The 4.4 anchor pins the compact form of the retained behavior."
     },
     {
       "source": "skills/discipline/shode-house-discipline/SKILL.md",
@@ -815,9 +817,9 @@
       "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
       "requires": [
         "Project Evidence: cite-before-claim บังคับทุก agent",
-        "ทุก claim ต้องมี evidence ตามมาทันที"
+        "cite evidence immediately"
       ],
-      "reason": "P10 validation fix (8ss.49, F3): payment for restoring the Node bad/good example pair (the only worked example of evidence overturning real-world knowledge). Line shortened, not deleted: the root-only anchor `cite-before-claim บังคับทุก agent` stays verbatim in the root; only the restating lead-in (extension of Project Evidence above) and the filler word were trimmed."
+      "reason": "P10 validation fix (8ss.49, F3): payment for restoring the Node bad/good example pair (the only worked example of evidence overturning real-world knowledge). Line shortened, not deleted: the root-only anchor `cite-before-claim บังคับทุก agent` stays verbatim in the root; only the restating lead-in (extension of Project Evidence above) and the filler word were trimmed. The 4.4 anchor pins the compact form of the retained behavior."
     },
     {
       "source": "skills/discipline/shode-house-evidence/SKILL.md",
@@ -825,9 +827,9 @@
       "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
       "requires": [
         "Project Evidence: cite-before-claim บังคับทุก agent",
-        "ทุก claim ต้องมี evidence ตามมาทันที"
+        "cite evidence immediately"
       ],
-      "reason": "Pre-merge spelling of the same line: at baseline-3.17 it lived in the source skill named above (folded into the discipline root by the 24->20 merge). P10 validation fix (8ss.49, F3): payment for restoring the Node bad/good example pair (the only worked example of evidence overturning real-world knowledge). Line shortened, not deleted: the root-only anchor `cite-before-claim บังคับทุก agent` stays verbatim in the root; only the restating lead-in (extension of Project Evidence above) and the filler word were trimmed."
+      "reason": "Pre-merge spelling of the same line: at baseline-3.17 it lived in the source skill named above (folded into the discipline root by the 24->20 merge). P10 validation fix (8ss.49, F3): payment for restoring the Node bad/good example pair (the only worked example of evidence overturning real-world knowledge). Line shortened, not deleted: the root-only anchor `cite-before-claim บังคับทุก agent` stays verbatim in the root; only the restating lead-in (extension of Project Evidence above) and the filler word were trimmed. The 4.4 anchor pins the compact form of the retained behavior."
     },
     {
       "source": "skills/discipline/shode-house-discipline/SKILL.md",
@@ -835,9 +837,9 @@
       "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
       "requires": [
         "**Real-world knowledge ≠ this project's fact**",
-        "ต้อง verify ด้วย artifact จริงของ project"
+        "Verify project facts from real artifacts before claiming"
       ],
-      "reason": "P10 validation fix (8ss.49, F3): payment for restoring the Node bad/good example pair (the only worked example of evidence overturning real-world knowledge). Same-file restatement: the identical sentence stays in Core Philosophy 1 (NO MAGIC) of the root, and the verify-with-project-artifact instruction it introduced stays verbatim."
+      "reason": "P10 validation fix (8ss.49, F3): payment for restoring the Node bad/good example pair (the only worked example of evidence overturning real-world knowledge). Same-file restatement: the identical sentence stays in Core Philosophy 1 (NO MAGIC) of the root, and the verify-with-project-artifact instruction it introduced stays verbatim. The 4.4 anchor pins the compact form of the retained behavior."
     },
     {
       "source": "skills/discipline/shode-house-evidence/SKILL.md",
@@ -845,17 +847,17 @@
       "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
       "requires": [
         "**Real-world knowledge ≠ this project's fact**",
-        "ต้อง verify ด้วย artifact จริงของ project"
+        "Verify project facts from real artifacts before claiming"
       ],
-      "reason": "Pre-merge spelling of the same line: at baseline-3.17 it lived in the source skill named above (folded into the discipline root by the 24->20 merge). P10 validation fix (8ss.49, F3): payment for restoring the Node bad/good example pair (the only worked example of evidence overturning real-world knowledge). Same-file restatement: the identical sentence stays in Core Philosophy 1 (NO MAGIC) of the root, and the verify-with-project-artifact instruction it introduced stays verbatim."
+      "reason": "Pre-merge spelling of the same line: at baseline-3.17 it lived in the source skill named above (folded into the discipline root by the 24->20 merge). P10 validation fix (8ss.49, F3): payment for restoring the Node bad/good example pair (the only worked example of evidence overturning real-world knowledge). Same-file restatement: the identical sentence stays in Core Philosophy 1 (NO MAGIC) of the root, and the verify-with-project-artifact instruction it introduced stays verbatim. The 4.4 anchor pins the compact form of the retained behavior."
     },
     {
       "source": "skills/workflow/ask/SKILL.md",
       "old_fragment": "schema or migration) move the task up, and the edit still gets independent review (Dave implements, Chris reviews)",
-      "replacement": "skills/workflow/cook/router-guide.md",
+      "replacement": "references/workflows/cook-contract.md",
       "requires": [
-        "Fast path floor = `build` alone, targeted test as evidence",
-        "any one moves the task up to Bounded, where `verify` (standards axis) reviews"
+        "Fast path is a single genuine `build` worker and a targeted test",
+        "Use at least the harness's Bounded tier outside fast path"
       ],
       "reason": "User decision 2026-09-21 (outputs/shode-house-8ss/00-oliver-decisions.md): fast path floor = Dave alone, 1 spawn, targeted test as evidence; Chris joins from the harness Bounded tier upward. The P7 wording demanded Dave + Chris on the fast path, contradicting SPEC §47 and the frozen max_spawns: 1 of E01/P17/P18/P20/P37. The Bounded-tier exclusions (UI, money/auth/PII/external integration, schema or migration) still move a task up out of the fast path, where independent review applies; this is a deliberate, recorded scope change of the review duty, not a silent deletion."
     },
@@ -985,9 +987,9 @@
       "old_fragment": "phase/gate name (`pre-implement-ui`, `Phase 3b`)",
       "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
       "requires": [
-        "bd field value · phase/gate name"
+        "bd field values and phase/gate names verbatim"
       ],
-      "reason": "pin-only historical fragment; the rule lives in the discipline root's verbatim list (unchanged by W4). The router style's language line lost 'phase/gate names' in the AD1 §5.4.2 tier-2 language cut (iter2); router gate names are backticked code there"
+      "reason": "pin-only historical fragment; the rule lives in the discipline root's verbatim list (unchanged by W4). The router style's language line lost 'phase/gate names' in the AD1 §5.4.2 tier-2 language cut (iter2); router gate names are backticked code there The 4.4 anchor pins the compact form of the retained behavior."
     },
     {
       "source": "skills/discipline/shode-house-drift/SKILL.md",
@@ -1085,20 +1087,19 @@
       "old_fragment": "AC (testable G/W/T) + AC amendment (Oliver route มา — Oliver ไม่แก้ AC เอง)",
       "replacement": "agents/plan.md",
       "requires": [
-        "AC (testable G/W/T) + AC amendments (routed by the router; the router does not edit AC itself)"
+        "G/W/T AC and amendments (router routes; never edits AC)"
       ],
-      "reason": "identity line reworded to English; persona name -> agent id (UD R9); the router still never edits AC (W1b §4.2 :16 BODY kept)"
+      "reason": "identity line reworded to English; persona name -> agent id (UD R9); the router still never edits AC (W1b §4.2 :16 BODY kept) The 4.4 anchor pins the compact form of the retained behavior."
     },
     {
       "source": "agents/business-analyst.md",
       "old_fragment": "- If preserved wording is not testable, explain the ambiguity and propose a testable interpretation through Oliver; do not override the user's wording preference",
       "replacement": "agents/plan.md",
       "requires": [
-        "requirements: AC copies the user's first phrasing",
-        "Preserve the user's requirement and already testable AC",
-        "add a G/W/T interpretation where needed without silently changing its meaning"
+        "copied first phrasing (requirements)",
+        "Preserve the user's requirement and already testable AC; add G/W/T when needed without changing meaning."
       ],
-      "reason": "W1b §4.2 :27 DROP: duplicate of :22 + :24, both kept in the body (v4 W5a)"
+      "reason": "W1b §4.2 :27 DROP: duplicate of :22 + :24, both kept in the body (v4 W5a) The 4.4 anchor pins the compact form of the retained behavior."
     },
     {
       "source": "agents/business-analyst.md",
@@ -1186,10 +1187,10 @@
       "old_fragment": "- Cite actual SME pain validation/evidence; preserve dissent",
       "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
       "requires": [
-        "ทุก factual claim เกี่ยว project นี้ cite",
-        "evidence · security finding · ตัวเลข · dissent"
+        "Cite as `[<file>:<line>]` or `[output: <command>]`",
+        "Retain evidence, security findings, numbers, dissent and failures"
       ],
-      "reason": "W1b §4.1 :23 DROP: duplicate of the discipline evidence rule and the never-cut-dissent rule (v4 W5a)"
+      "reason": "W1b §4.1 :23 DROP: duplicate of the discipline evidence rule and the never-cut-dissent rule (v4 W5a) The 4.4 anchor pins the compact form of the retained behavior."
     },
     {
       "source": "agents/product-manager.md",
@@ -1205,18 +1206,18 @@
       "old_fragment": "- \"Feature นี้ใหญ่ ต้องเลื่อน\" — refuse: agent ไม่ใช้ man-day เป็นเหตุผลต่อรองเวลา (§ No Man-Day ด้านล่าง)",
       "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
       "requires": [
-        "ห้ามประเมิน man-day / timeline โดย user ไม่ได้ขอ"
+        "Estimate effort or timing only when asked"
       ],
-      "reason": "W1b §4.1 :75 DROP: duplicate of the discipline no-man-day rule (v4 W5a)"
+      "reason": "W1b §4.1 :75 DROP: duplicate of the discipline no-man-day rule (v4 W5a) The 4.4 anchor pins the compact form of the retained behavior."
     },
     {
       "source": "agents/product-manager.md",
       "old_fragment": "Decompose feature → smaller bd issues แทน",
       "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
       "requires": [
-        "ห้ามประเมิน man-day / timeline โดย user ไม่ได้ขอ"
+        "Estimate effort or timing only when asked"
       ],
-      "reason": "W1b §4.1 :75 DROP (baseline-3.17 wording of the same line): duplicate of the discipline no-man-day rule (v4 W5a)"
+      "reason": "W1b §4.1 :75 DROP (baseline-3.17 wording of the same line): duplicate of the discipline no-man-day rule (v4 W5a) The 4.4 anchor pins the compact form of the retained behavior."
     },
     {
       "source": "agents/product-manager.md",
@@ -1232,9 +1233,9 @@
       "old_fragment": "- RICE recalibration — based on actual outcome vs projection (ห้ามอิง man-day effort)",
       "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
       "requires": [
-        "ห้ามประเมิน man-day / timeline โดย user ไม่ได้ขอ"
+        "Estimate effort or timing only when asked"
       ],
-      "reason": "W1b §4.1 :117 DROP: the man-day clause duplicates the discipline rule; the remainder \"RICE recalibration — based on actual outcome vs projection\" moved to references/runbooks/product-manager-discovery.md § Continuous review (v4 W5a)"
+      "reason": "W1b §4.1 :117 DROP: the man-day clause duplicates the discipline rule; the remainder \"RICE recalibration — based on actual outcome vs projection\" moved to references/runbooks/product-manager-discovery.md § Continuous review (v4 W5a) The 4.4 anchor pins the compact form of the retained behavior."
     },
     {
       "source": "agents/product-manager.md",
@@ -2208,9 +2209,9 @@
       "old_fragment": "- broadcast state transition = 1 บรรทัด; สั้นกว่านั้นอีก → โหลด `caveman`",
       "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
       "requires": [
-        "phase transition = 1 บรรทัด"
+        "Each phase transition: `<Agent A> ▸ <Agent B> : <what> (bd-id)`"
       ],
-      "reason": "v4 switch: oliver.md retires; the one-line transition rule stays in the discipline root (worker side); the router style's broadcast clause was removed by the AD1 §5.4.2 tier-2 brevity cut (iter2) — deliberate drop for the router; caveman pointer not carried"
+      "reason": "v4 switch: oliver.md retires; the one-line transition rule stays in the discipline root (worker side); the router style's broadcast clause was removed by the AD1 §5.4.2 tier-2 brevity cut (iter2) — deliberate drop for the router; caveman pointer not carried The 4.4 anchor pins the compact form of the retained behavior."
     },
     {
       "source": "output-styles/oliver.md",
@@ -2336,7 +2337,7 @@
       "old_fragment": "prerequisites, then the applicable runbook",
       "replacement": "skills/workflow/cook/router-guide.md",
       "requires": [
-        "follow the router style and the harness, then the applicable runbook",
+        "follow the common contract and the harness, then the applicable runbook",
         "references/runbooks/router-engagement.md"
       ],
       "reason": "v4 S3 (W7): agents/orchestrator.md is deleted (ADR §7 W10); multi-phase coordination follows the router style and the harness, then the engagement runbook renamed from the persona file"
@@ -3218,9 +3219,9 @@
       "old_fragment": "- ❌ ถ้า Domain SME unavailable / not dispatched → flag `PENDING domain validation` ใน Phase 0 output (ห้าม guess)",
       "replacement": "agents/plan.md",
       "requires": [
-        "not dispatched → flag `PENDING domain validation`"
+        "If absent, flag `PENDING domain validation`; never invent SME views"
       ],
-      "reason": "4.0.1 core-agent consolidation (18 types -> 6; shode-house-jni): identity/persona line of a retired agent type folded into its 4.0.1 type; the rule content stays at the replacement"
+      "reason": "4.0.1 core-agent consolidation (18 types -> 6; shode-house-jni): identity/persona line of a retired agent type folded into its 4.0.1 type; the rule content stays at the replacement The 4.4 anchor pins the compact form of the retained behavior."
     },
     {
       "source": "agents/security-engineer.md",
@@ -3421,6 +3422,654 @@
         "Do not install a runner, change hooks, or create"
       ],
       "reason": "Reversal of the 3.17.1 hook-free consent decision for the marketplace tree (task shode-house-ewk, user: ship the hooks): the old sentence denied that the plugin supplies hooks and scripts; the replacement states the true split and keeps the must-not-claim-enforcement and never-create-state intent."
+    },
+    {
+      "source": "skills/workflow/cook/SKILL.md",
+      "old_fragment": "Workflows require the router style",
+      "replacement": "references/workflows/cook-contract.md",
+      "requires": [
+        "Read this contract before the selected workflow on every host",
+        "an output/router style changes only how workers are dispatched",
+        "Keep every required independent verdict `BLOCKED`"
+      ],
+      "reason": "4.4 P1.1 removes a Claude-only workflow-loading gate while preserving genuine-worker independence and fail-closed acceptance across hosts."
+    },
+    {
+      "source": "skills/workflow/cook/SKILL.md",
+      "old_fragment": "Without it, do not open workflow files.",
+      "replacement": "references/workflows/cook-contract.md",
+      "requires": ["Read this contract before the selected workflow on every host", "cannot establish a genuine separate worker, apply the BLOCKED rule above"],
+      "reason": "4.4 P1.1 allows reading workflows on both hosts while keeping delegation fail-closed."
+    },
+    {
+      "source": "skills/workflow/cook/router-guide.md",
+      "old_fragment": "coordinate per § Dispatch real specialists.",
+      "replacement": "references/workflows/cook-contract.md",
+      "requires": ["genuine separate-worker delegation", "the main session remains coordinator"],
+      "reason": "4.4 P1.1 uses a single host-neutral source for coordination and delegation."
+    },
+    {
+      "source": "skills/workflow/cook/router-guide.md",
+      "old_fragment": "Fast path floor = `build` alone, targeted test as evidence; never lighter than the router style's exclusions (not restated here) and never lighter than the harness Bounded tier's, which apply in addition (UI",
+      "replacement": "references/workflows/cook-contract.md",
+      "requires": ["Fast path is a single genuine `build` worker and a targeted test", "UI, schema or migration, dependency or lock files", "Use at least the harness's Bounded tier outside fast path"],
+      "reason": "4.4 P1.1 moves fast-path exclusions into the common contract for both router dispatch methods."
+    },
+    {
+      "source": "skills/workflow/cook/router-guide.md",
+      "old_fragment": "schema or migration): any one moves the task up to Bounded, where `verify` (standards axis) reviews",
+      "replacement": "references/workflows/cook-contract.md",
+      "requires": ["Use at least the harness's Bounded tier outside fast path", "Bounded implementation requires a separate standards reviewer"],
+      "reason": "4.4 P1.1 preserves the stricter Bounded builder and standards review floor across hosts."
+    },
+    {
+      "source": "skills/discipline/review-checklist/intake.md",
+      "old_fragment": "- [ ] **Canonical task/evidence home available** — project-selected tracker or Markdown fallback; findings must survive the chat.",
+      "replacement": "skills/discipline/review-checklist/intake.md",
+      "requires": ["use the canonical task or Markdown evidence path for authorized storage", "Read-only findings return in the conversation"],
+      "reason": "4.4 preserves durable evidence when authorized and avoids a workspace or tracker write on a read-only request."
+    },
+    {
+      "source": "skills/discipline/review-checklist/report-format.md",
+      "old_fragment": "inline (task note / return message) ≤ **10 findings** เรียง severity — เกิน → นับรวมต่อ severity + full list ใน artifact/md แล้ว link path",
+      "replacement": "skills/discipline/review-checklist/report-format.md",
+      "requires": ["inline summary ≤ **10 findings** by severity", "put the full list in the linked artifact", "For read-only, return the full list in chat"],
+      "reason": "4.4 limits the inline summary when a full persistent report is authorized and keeps all findings available to read-only reviewers."
+    },
+    {
+      "source": "skills/discipline/review-checklist/report-format.md",
+      "old_fragment": "inline (bd note / return message) ≤ **10 findings** เรียง severity — เกิน → นับรวมต่อ severity + full list ใน artifact/md แล้ว link path",
+      "replacement": "skills/discipline/review-checklist/report-format.md",
+      "requires": ["inline summary ≤ **10 findings** by severity", "put the full list in the linked artifact", "For read-only, return the full list in chat"],
+      "reason": "Record the same read-only and durable report migration against the older pinned conservation baseline."
+    },
+    {
+      "source": "agents/plan.md",
+      "old_fragment": "AC (testable G/W/T) + AC amendments (routed by the router; the router does not edit AC itself)",
+      "replacement": "agents/plan.md",
+      "requires": [
+        "G/W/T AC and amendments (router routes; never edits AC)"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): State the same testable acceptance and edit authority in the shorter requirements row."
+    },
+    {
+      "source": "agents/plan.md",
+      "old_fragment": "Phase 3b: does the change do what the spec asked (diff vs spec)",
+      "replacement": "agents/plan.md",
+      "requires": [
+        "| spec axis | Phase 3b diff vs spec |"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Keep spec verification grounded in the Phase 3b change and specification."
+    },
+    {
+      "source": "agents/plan.md",
+      "old_fragment": "- Never invent SME voices: a domain claim comes from the domain spawn's own return (cite its path); not dispatched → flag `PENDING domain validation`, never guess.",
+      "replacement": "agents/plan.md",
+      "requires": [
+        "Domain claims require a cited domain worker return",
+        "If absent, flag `PENDING domain validation`; never invent SME views"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Keep domain provenance and the required pending verdict when it is unavailable."
+    },
+    {
+      "source": "agents/plan.md",
+      "old_fragment": "discover: a committed feature/OKR defended by past investment",
+      "replacement": "agents/plan.md",
+      "requires": [
+        "Watch for sunk cost (discovery)",
+        "recheck current data"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Name the same discovery bias and keep its evidence-based remedy."
+    },
+    {
+      "source": "skills/discipline/shode-house-deliverable/SKILL.md",
+      "old_fragment": "**Evidence path** — ทุก claim แนบ path/command/output ที่ตรวจซ้ำได้; claim ที่ไม่มี evidence = ยังไม่ทำ",
+      "replacement": "skills/discipline/shode-house-deliverable/SKILL.md",
+      "requires": [
+        "cite re-checkable path, command or output for every claim",
+        "Never claim PASS when work or evidence is missing"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Conserve re-checkable evidence and prohibit claiming unproven work."
+    },
+    {
+      "source": "skills/discipline/shode-house-deliverable/SKILL.md",
+      "old_fragment": "**No false done** — ทำไม่ได้ = พูดว่าทำไม่ได้ + เหตุผล (`PARTIAL` / `BLOCKED`) ห้าม claim PASS",
+      "replacement": "skills/discipline/shode-house-deliverable/SKILL.md",
+      "requires": [
+        "give the reason for PARTIAL/BLOCKED",
+        "Never claim PASS when work or evidence is missing"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Conserve honest incomplete-work reporting and its no-PASS rule."
+    },
+    {
+      "source": "skills/discipline/shode-house-deliverable/SKILL.md",
+      "old_fragment": "ห้าม claim \"เสร็จ / ผ่าน / deploy แล้ว / ปิด bd แล้ว\" **โดยไม่ paste output ของ tool ที่รันจริง**",
+      "replacement": "skills/discipline/shode-house-deliverable/SKILL.md",
+      "requires": [
+        "Done, PASS, deploy and closure claims need actual tool output",
+        "If unrun, say so and explain; never claim PASS"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Conserve the actual-output requirement for done, PASS, deploy and closure claims."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "ตอบ/เขียน artifact ด้วย **ภาษาเดียวกับ message ล่าสุดของ user**",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "Match the user's latest message (main language if mixed)",
+        "Artifacts follow user language"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Compact the user-language rule while retaining its application to artifacts."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "User สั่งชัด → override จนกว่าจะสั่งใหม่",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "Explicit preference persists"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Keep the user's explicit preference until changed."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "🔴 ภาษาของ **agent prompt (ไทย)** และ **delegation message** ไม่ใช่ signal — signal เดียวคือ message ของ user.",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "Match the user's latest message (main language if mixed)",
+        "Ignore agent/delegation language"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Keep the latest user's message as the source of response language."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "- ห้าม `// TODO` ที่ไม่มี ticket ref",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "Ticket reference for every `// TODO`"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Keep the ticket reference requirement for TODO comments."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "- ห้าม merge ถ้า UI changed แต่ไม่มี Playwright/visual/axe evidence",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "UI merge requires Playwright, visual and axe evidence"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Preserve every required UI evidence source before merge."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "- ห้าม start implement frontend โดยไม่มี `design` artifact (Figma/wireframe/tokens) — pre-implement-ui gate (🔴)",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "pre-implement-ui: get a `design` artifact (Figma/wireframe/tokens) first"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Keep the design-artifact gate before frontend changes."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "- **Zero overlap** — ทุก capability มี sole owner; agent อื่นห้ามผลิต deliverable นั้น (ตาราง → `shode-house-routing`)",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "Only the assigned owner produces each deliverable (`shode-house-routing`)"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Keep sole deliverable ownership with the routing owner table."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "ก่อน claim ใดๆ เกี่ยว stack/version/config/feature/convention ของ project นี้ — ต้อง verify ด้วย artifact จริงของ project",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "Verify project facts from real artifacts before claiming",
+        "cite evidence immediately"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Retain project verification before the claim and cite the evidence with it."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "`node -v`, `python --version`, `go version`, `java -version`",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "Paste actual runtime/DB/service versions"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Replace illustrative version commands with the same verified runtime evidence requirement."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "`Read package.json:N`, `Read pom.xml:N`, `Read pyproject.toml:N`",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "framework manifest:line"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Replace example manifest names with the same required real manifest citation."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "`pnpm list <pkg>`, `cat requirements.txt`, `go.mod`",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "dependency list/manifest"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Replace illustrative package commands with the same dependency evidence requirement."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "`Bash` รันคำสั่ง paste output",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "Paste actual runtime/DB/service versions",
+        "feature check"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Keep real feature-check output as evidence without requiring a named shell tool."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "`psql -c 'SELECT version()'`, `redis-cli INFO server`",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "Paste actual runtime/DB/service versions"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Replace illustrated queries with the same requirement for live version evidence."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "❌ \"Spring Boot รองรับ JPA filter ครับ\" (เดาจาก real-world)",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "**Real-world knowledge ≠ this project's fact**",
+        "Verify project facts from real artifacts before claiming"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Drop a worked bad example while retaining its evidence rule in the shared root."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "✅ \"[Read pom.xml:25] spring-boot 3.2.1 + spring-data-jpa 3.2.1; [Read SecurityConfig.java:42] custom filter chain มีอยู่ — รองรับ\"",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "framework manifest:line",
+        "Cite as `[<file>:<line>]` or `[output: <command>]`"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Replace a worked framework example with its evidence type and required citation."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "✅ \"[node -v] v16.20.0 — fetch ไม่รองรับ ต้องใช้ node-fetch หรือ axios\"",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "Paste actual runtime/DB/service versions",
+        "Verify project facts from real artifacts before claiming"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Replace a worked runtime example with the requirement to verify the actual environment."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "ทุก factual claim เกี่ยว project นี้ cite ฟอร์ม `[<file>:<line>]` หรือ `[output: <command>]`",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "Cite as `[<file>:<line>]` or `[output: <command>]`"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Keep both exact project citation formats."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "Read canonical task record; missing required ID/context → return to the router (not Beads-only).",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "Read canonical task. Missing context/ID → router",
+        "Use confirmed project tools/records; no parallel tracker"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Keep canonical ingress and report missing data to the router without assuming a tracker."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "route check → message type × state = valid? FAIL → **STOP** explicit reroute",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "{new-task|fix|spec-change|question|done-claim|cancel}`. Invalid → STOP and reroute"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Keep the state/message mismatch stop and reroute rule."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "Producer บันทึก artifact ในตำแหน่งที่ project ยืนยันก่อน hand-off",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "Store authorized artifacts in the confirmed location before handoff",
+        "For read-only work, report in chat"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Keep durable handoff before delegation while carrying 4.4's explicit no-write authority."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "Consumer `Read` ไฟล์เอง — ห้ามพึ่งสรุปใน delegation message",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "Consumer reads artifact; delegation summary is insufficient"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Keep the requirement to read the original artifact rather than relying on a summary."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "This return structure is for worker results, not every user-facing message.",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "## Worker return",
+        "Worker returns only"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Restrict the handoff format to worker returns."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "ที่เหลือ **โหลดเองด้วย `Skill` เมื่อจะใช้จริง**",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "Load additional skills with `Skill` at use"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Keep the on-demand skill load requirement."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "ตอบ/เขียน artifact ด้วย **ภาษาเดียวกับ message ล่าสุดของ user** — ไม่ fix ไทย ไม่ fix อังกฤษ",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "Match the user's latest message (main language if mixed)",
+        "Artifacts follow user language"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Compact the user-language rule while retaining its application to artifacts."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "🔴 ภาษาของ **agent prompt (ไทย)** และ **delegation message** ไม่ใช่ signal — signal เดียวคือ message ของ user",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "Match the user's latest message (main language if mixed)",
+        "Ignore agent/delegation language"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Keep the latest user's message as the source of response language."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "- ห้าม start implement frontend โดยไม่มี Uma artifact (Figma/wireframe/tokens) — pre-implement-ui gate (🔴)",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "pre-implement-ui: get a `design` artifact (Figma/wireframe/tokens) first"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Keep the design-artifact gate before frontend changes."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "Read canonical task record; missing required ID/context → return to Oliver (not Beads-only).",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "Read canonical task. Missing context/ID → router",
+        "Use confirmed project tools/records; no parallel tracker"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Keep canonical ingress and report missing data to the router without assuming a tracker."
+    },
+    {
+      "source": "skills/discipline/shode-house-evidence/SKILL.md",
+      "old_fragment": "**Real-world knowledge ≠ project-specific fact.** ก่อน claim ใดๆ เกี่ยว stack/version/config/feature/convention ของ project นี้ — ต้อง verify ด้วย artifact จริงของ project",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "**Real-world knowledge ≠ this project's fact**",
+        "Verify project facts from real artifacts before claiming"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Preserve this baseline spelling of the evidence rule in the consolidated root."
+    },
+    {
+      "source": "skills/discipline/shode-house-evidence/SKILL.md",
+      "old_fragment": "`node -v`, `python --version`, `go version`, `java -version`",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "Paste actual runtime/DB/service versions"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Replace illustrative version commands with the same verified runtime evidence requirement."
+    },
+    {
+      "source": "skills/discipline/shode-house-evidence/SKILL.md",
+      "old_fragment": "`Read package.json:N`, `Read pom.xml:N`, `Read pyproject.toml:N`",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "framework manifest:line"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Replace example manifest names with the same required real manifest citation."
+    },
+    {
+      "source": "skills/discipline/shode-house-evidence/SKILL.md",
+      "old_fragment": "`pnpm list <pkg>`, `cat requirements.txt`, `go.mod`",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "dependency list/manifest"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Replace illustrative package commands with the same dependency evidence requirement."
+    },
+    {
+      "source": "skills/discipline/shode-house-evidence/SKILL.md",
+      "old_fragment": "`Bash` รันคำสั่ง paste output",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "Paste actual runtime/DB/service versions",
+        "feature check"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Keep real feature-check output as evidence without requiring a named shell tool."
+    },
+    {
+      "source": "skills/discipline/shode-house-evidence/SKILL.md",
+      "old_fragment": "`psql -c 'SELECT version()'`, `redis-cli INFO server`",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "Paste actual runtime/DB/service versions"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Replace illustrated queries with the same requirement for live version evidence."
+    },
+    {
+      "source": "skills/discipline/shode-house-evidence/SKILL.md",
+      "old_fragment": "❌ \"Spring Boot รองรับ JPA filter ครับ\" (เดาจาก real-world)",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "**Real-world knowledge ≠ this project's fact**",
+        "Verify project facts from real artifacts before claiming"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Drop a worked bad example while retaining its evidence rule in the shared root."
+    },
+    {
+      "source": "skills/discipline/shode-house-evidence/SKILL.md",
+      "old_fragment": "✅ \"[Read pom.xml:25] spring-boot 3.2.1 + spring-data-jpa 3.2.1; [Read SecurityConfig.java:42] custom filter chain มีอยู่ — รองรับ\"",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "framework manifest:line",
+        "Cite as `[<file>:<line>]` or `[output: <command>]`"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Replace a worked framework example with its evidence type and required citation."
+    },
+    {
+      "source": "skills/discipline/shode-house-evidence/SKILL.md",
+      "old_fragment": "✅ \"[node -v] v16.20.0 — fetch ไม่รองรับ ต้องใช้ node-fetch หรือ axios\"",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "Paste actual runtime/DB/service versions",
+        "Verify project facts from real artifacts before claiming"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Replace a worked runtime example with the requirement to verify the actual environment."
+    },
+    {
+      "source": "skills/discipline/shode-house-evidence/SKILL.md",
+      "old_fragment": "ทุก factual claim เกี่ยว project นี้ cite ฟอร์ม `[<file>:<line>]` หรือ `[output: <command>]`",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "Cite as `[<file>:<line>]` or `[output: <command>]`"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Keep both exact project citation formats."
+    },
+    {
+      "source": "skills/discipline/shode-house-deliverable/SKILL.md",
+      "old_fragment": "**No placeholder** — ห้ามส่งงานที่มี `TBD` / `<fill this>` / example data ปลอม โดยไม่ mark เป็น **OPEN QUESTION** พร้อมชื่อคนตอบ",
+      "replacement": "skills/discipline/shode-house-deliverable/SKILL.md",
+      "requires": [
+        "mark `TBD`, `<fill this>` and mock data **OPEN QUESTION** with a named respondent"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Keep the placeholder rule and require a named respondent."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "- Remove debug `console.log`/`print` from prod.",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "No debug `console.log`/`print` in prod"
+      ],
+      "reason": "4.4 Cook evidence links (shode-house-d6k): Preserve the production debug output ban while keeping the measured preload byte count."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "- Establish root cause before fixing.",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "Find root cause before fixes"
+      ],
+      "reason": "4.4 Cook evidence links (shode-house-d6k): Preserve diagnosis as a prerequisite for fixes."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "list/manifest, config, verified path, feature check or CLAUDE.md/similar code.",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "feature check, project guides or similar code"
+      ],
+      "reason": "4.4 Cook evidence links (shode-house-d6k): Express project conventions evidence without a shorthand that the archive audit reads as a path."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "UX → `agents/design.md`; domain citations → `domain-core/SKILL.md`;",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "[UX](../../../agents/design.md) § UX Evidence Protocol",
+        "[Domain](../domain-core/SKILL.md) § Citation contract",
+        "[Review](../review-checklist/report-format.md)"
+      ],
+      "reason": "4.4 Cook evidence links (shode-house-d6k): Keep all evidence protocols accessible through explicit file-relative links in source and packaged skills."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "- Router only: `main-session.md` for Recite Card, clarification, AskUserQuestion, estimates.",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "`main-session.md` (main session only)",
+        "Recite Card, clarify, AskUserQuestion, estimates"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Keep the clarification relay in the main session and name its authority explicitly for tool reachability."
+    },
+    {
+      "source": "agents/plan.md",
+      "old_fragment": "`shode-house:domain-core`, `references/domain/<domain>.md` (fintech/erp/sap/trading/insurance/booking/ecommerce), `skills/discipline/domain-core/source-validation.md`",
+      "replacement": "agents/plan.md",
+      "requires": [
+        "`references/domain/<domain>.md` (fintech.md erp.md sap.md trading.md insurance.md booking.md ecommerce.md)",
+        "`skills/discipline/domain-core/source-validation.md`"
+      ],
+      "reason": "4.4 Cook context budget (shode-house-d6k): Restore all seven exact domain reference filenames in the plan owner's lazy-load closure."
+    },
+    {
+      "source": "skills/workflow/cook/SKILL.md",
+      "old_fragment": "For design, implementation or diagnosis load\n`../../discipline/shode-house-workflow/engineering-loop.md`.",
+      "replacement": "skills/workflow/cook/SKILL.md",
+      "requires": [
+        "the actor doing design, implementation\nor diagnosis loads",
+        "ask in the final response and end the turn"
+      ],
+      "reason": "Resolve the existing hold gate before loading execution procedures. Once material input is missing, more investigation cannot authorize the dependent action."
+    },
+    {
+      "source": "skills/workflow/cook/SKILL.md",
+      "old_fragment": "first, then open the selected workflow on every host. The router style selects the\nnative dispatch adapter; it is not a prerequisite for reading workflow rules.",
+      "replacement": "skills/workflow/cook/SKILL.md",
+      "requires": [
+        "On every host open the selected workflow",
+        "Eligible fast-path work follows the contract",
+        "The router style only selects the native dispatch adapter"
+      ],
+      "reason": "Use the cross-host contract as the fast-path procedure after every existing eligibility gate, and read the full workflows for their applicable phases."
+    },
+    {
+      "source": "skills/workflow/cook/SKILL.md",
+      "old_fragment": "Read the relevant [router guide](./router-guide.md) section for phase work.",
+      "replacement": "skills/workflow/cook/SKILL.md",
+      "requires": [
+        "router-guide.md",
+        "Reuse already loaded, unchanged references in this context"
+      ],
+      "reason": "Limit router guide loading to tasks that reach the applicable phases and preserve the reference for that work."
+    },
+    {
+      "source": "skills/workflow/cook/router-guide.md",
+      "old_fragment": "Load `../../discipline/shode-house-workflow/engineering-loop.md` for design,\nimplementation or diagnosis. Do not preload all 6 role files or all skills.",
+      "replacement": "skills/workflow/cook/router-guide.md",
+      "requires": [
+        "engineering-loop load point for design, implementation or\ndiagnosis",
+        "Do not preload all 6 role files or all skills"
+      ],
+      "reason": "Keep one owner for the phase-entry load rule and the existing role-preload limits."
+    },
+    {
+      "source": "skills/workflow/cook/SKILL.md",
+      "old_fragment": "| Skill | When to load | Owner |\n|---|---|---|\n| **`shode-house-discipline`** § Project Evidence Protocol | เมื่อ claim \"ระบบทำ X\" หรือ \"regulation บังคับ Y\" หรือ \"perf p95 = Z\" | All claimers, Domain experts, `design`, `verify` (standards axis) |\n\nเพื่อ token saving: agent ยึด `shode-house-discipline` (mandatory) + § Project Evidence Protocol (when claiming); skill อื่นโหลดเฉพาะที่ใช้ — adopt iteratively",
+      "replacement": "skills/workflow/cook/SKILL.md",
+      "requires": [
+        "Project Evidence Protocol when making claims",
+        "Load other skills as needed"
+      ],
+      "reason": "Keep the claim-evidence and conditional-loading rules in the entry in one line."
+    },
+    {
+      "source": "skills/workflow/cook/SKILL.md",
+      "old_fragment": "| Role | File under `../../../agents/` | Scope |\n|---|---|---|\n| `plan` | plan.md | requirements, architecture, spec/domain review |\n| `build` | build.md | implementation |\n| `verify` | verify.md | standards/runtime review |\n| `operate` | operate.md | delivery and operations |\n| `secure` | secure.md | security boundary and verification |\n| `design` | design.md | UI design and verification |",
+      "replacement": "skills/workflow/cook/router-guide.md",
+      "requires": [
+        "plan.md",
+        "build.md",
+        "verify.md",
+        "operate.md",
+        "secure.md",
+        "design.md"
+      ],
+      "reason": "The canonical guide already explains all six roles. The entry still resolves role paths and preserves the dispatch and review controls."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/handoff.md",
+      "old_fragment": "### Format มาตรฐาน\n```\n[<from>] ▸ [<to>] : <what> (bd-<id>)\n```\n\n### Agent-to-agent\n```\n`plan` (requirements mode) ▸ `build` : impl bd-42\n`build`        ▸ Verify    : CR + test + sec (bd-42)\nVerify           ▸ router    : 2 Major, 1 Minor\nrouter           ▸ `build` : fix M (bd-42, iter 2)\nrouter           ▸ Ops       : deploy bd-42\nOps    ▸ ✓      : prod stable, SLO green\n```\n\n### Team-level (whole team activates)\n```\nDesign  ▸ Dev    : spec done (bd-42)\nDev     ▸ Verify : impl done\nVerify  ▸ Lead   : triage\nLead    ▸ Ops    : ship it\n```",
+      "replacement": "skills/discipline/shode-house-discipline/handoff.md",
+      "requires": [
+        "Handoff broadcast",
+        "General flow / sequence / implication",
+        "<canonical task ID>",
+        "one terminal return",
+        "record_ref"
+      ],
+      "reason": "Replace repeated provider-specific broadcast examples with one canonical-ID example. Preserve formal transfer, flow and team semantics while binding the project record."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/handoff.md",
+      "old_fragment": "task    : <canonical task ID and record path/URL> (Beads/Jira/Redmine/Markdown ตาม project)\nphase   : <phase name>          เช่น phase-2, phase-3b\niter    : <n>                   รอบที่เท่าไรของ bd นี้\npaths   : outputs/<bd-id>/<NN>-<agent>-<phase>.md  (≥1 path)",
+      "replacement": "skills/discipline/shode-house-discipline/handoff.md",
+      "requires": [
+        "<canonical task ID>",
+        "confirmed project record URL/path when tracked",
+        "one or more accessible artifact paths",
+        "iteration for this task"
+      ],
+      "reason": "Keep phase, iteration and accessible paths while separating the canonical ID from the project-specific record."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/handoff.md",
+      "old_fragment": "[router|state:phase-3b|bd:42] router ▸ `verify` (standards axis) : review payment service (bd:42)\nbd      : 42\nphase   : phase-3b\niter    : 1\npaths   : outputs/42/03-build-phase-2.md, outputs/42/01-plan-spec.md\ntask    : review diff ตาม standards axis 7 มิติ + เขียน unit test ที่ขาด\ngate    : PASS/FAIL + severity table + artifact path",
+      "replacement": "skills/discipline/shode-house-discipline/handoff.md",
+      "requires": [
+        "task:APP-42 phase:phase-3b iter:1",
+        "standards only, read-only",
+        "seven dimensions",
+        "verdict and evidence paths"
+      ],
+      "reason": "Illustrate a revision-bound external record and read-only review without implying test write authority."
     }
   ]
 }

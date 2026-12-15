@@ -1,11 +1,9 @@
-Implement: **$ARGUMENTS** (bd-id หรือ feature description)
+Implement: **$ARGUMENTS** (task ID, record URL or feature description)
 
 Use the harness's confirmed record homes, available tools and verification tier.
 The full pipeline below applies when that tier requires it; retain triggered experts
 and their knowledge. Reuse approved design and implementation authority. Beads,
 shell and UI-tool examples are not prerequisites or permission to commit/deploy.
-
-Router style not active in this session → report `BLOCKED: team execution needs the router style (Claude Code)`; do not read the style file to act as the router.
 
 **Contents**
 
@@ -33,7 +31,7 @@ echo "$DEV_PLANNED_FILES" | grep -qE "\.(vue|tsx|jsx|svelte|html|css|scss|sass|l
 ```
 
 - ถ้า `FRONTEND_TRIGGER=1`:
-  - task มี SPEC-<bd-id>.md ที่ Phase 1b ส่งมาไหม?
+  - task มี approved spec ที่ Phase 1b ส่งมาไหม?
   - มี `design` artifact (Figma + tokens + a11y + baseline + `design`'s AC) ครบไหม?
   - ไม่มี = **STOP**, route to `cook spec` Phase 1b
   - **🔴 บังคับ ส่ง design POST (Phase 3a) ก่อน Phase 3b reviewers** — ห้าม router "decide skip เพราะ minor change"; auto-detected = auto-required
@@ -54,7 +52,7 @@ this task using its recorded scope; do not count unrelated user edits as `build`
 
 ### 1. Context (`build`)
 
-- Read the task in the confirmed tracker + `outputs/SPEC-<bd-id>.md`
+- Read the task in the confirmed tracker and its pinned original spec in the confirmed requirements home. Preserve the canonical ID and record URL/path.
 - ปรึกษา `plan` (architecture/requirements/domain reference) ถ้า spec ไม่ชัด — กลับ Phase 1a/1b
 
 ### 2. Plan (`build` present)
@@ -117,8 +115,11 @@ Verdict:
 
 ### 6. Code Review (Phase 3b — review axes, one fresh spawn each)
 
-> Method = `shode-house:review-checklist` (`Skill` tool). Axis plan = `output-styles/shode-house.md` § Review card:
+> Read `skills/discipline/review-checklist/SKILL.md` via the host's skill or file loader. Axis plan = [the cook contract](./cook-contract.md) § Review parity:
 > record it as the `[REVIEW DISPATCH CARD]`, then dispatch every DISPATCH axis only after `shode-house:build` has returned;
+> first bind pending work with the contract SHA-256 pin. Run `git diff --binary HEAD -- <paths>` with checked exit status,
+> hash its exact bytes, include untracked hashes separately and require each reviewer to confirm the digest in its return.
+> Reuse matching Build test output for coordination. Reviewers still run their required checks.
 > spec is always DISPATCH; runtime, security and domain rules → `references/workflows/review.md` § Step 1 (rules 1-2)
 
 Kickoff: pin fixed point ก่อน fan-out (`skills/discipline/review-checklist/intake.md`); method per axis = the 6 Kickoff lines of
@@ -127,20 +128,24 @@ Kickoff: pin fixed point ก่อน fan-out (`skills/discipline/review-checkli
 risk tier, process/network/storage boundary or project requirements; ui reuses the Phase 3a verdict when it covers the
 current revision and is dispatched again only if UI files changed after 3a.
 Spec axis (`shode-house:plan`) — sub-agent แยก ห้ามรวม context กับ standards: (a) requirement ที่ขาด/ทำครึ่ง (b) scope creep (c) implement ผิด
-— `skills/discipline/review-checklist/spec-axis.md`; input = diff range ที่ pin ไว้ + `outputs/SPEC-<bd-id>.md` (ส่ง path ไม่ส่งเนื้อหา);
+— `skills/discipline/review-checklist/spec-axis.md`; input = diff range ที่ pin ไว้ + pinned spec URL/path, revision and AC IDs (ส่ง path ไม่ส่งเนื้อหา);
 ไม่มี spec → `BLOCKED: no-spec` ("no spec available") พร้อม sources ที่ตรวจแล้ว = missing acceptance ที่ router relay ให้ user ห้าม pass เงียบ
 
 🔴 **aggregate ห้าม merge/rerank ข้ามแกน** — รายงานแยกหัวข้อ `## Standards` / `## Spec` + ปิดท้าย 1 บรรทัดบอกจำนวน finding และตัวแย่สุด **ในแต่ละแกน**
 
 **ทุกคน apply**:
 - Severity grading (🔴/🟠/🟡/🔵/💡) — see `review-checklist` § Severity Grading
-- bd-native primary, markdown fallback — see `skills/discipline/review-checklist/report-format.md`
+- confirmed evidence home, Markdown fallback — see `skills/discipline/review-checklist/report-format.md`
 - Loop routing recommendation — see `skills/discipline/review-checklist/report-format.md` § Loop Routing
 - Anti-Puppet gate (paste tool output, no "should be fine") — see `review-checklist` § Gate ที่ทุกแกนต้องผ่าน
 
-Output: task notes OR `outputs/REVIEW-<bd-id>.md` (consolidated)
+Return a summary with separate axis verdicts. Store only with write authority in the confirmed evidence home.
 
 ### 7. Triage (router — Phase 4)
+
+Use only authorized tracker operations. If unavailable, report proposed changes
+and pending sync. Reconcile the same record before retrying. Read back the actual
+terminal status from that tracker before reporting closure.
 
 ```bash
 # router decides loop routing:
@@ -163,15 +168,15 @@ else: # clean
 read back <id>   # ต้องอ่านได้ว่า CLOSED แล้ว paste output — ห้าม claim "ปิดแล้ว" ลอย ๆ
 
 if iter > 3:
-  STOP — broadcast "[router] bd-<id> exceeded iter 3 — escalating user"
+  STOP — broadcast "[router] <id> exceeded iter 3 — escalating user"
 ```
 
-⏸️ **Gate: pre-loop-exit** — clean + iter ≤ 3 → Phase 5 (continuous per-bd deploy or user manual batch — v3.3 no sprint)
+⏸️ **Gate: pre-loop-exit** — clean + iter ≤ 3 → Phase 5 (continuous per-task deploy or user manual batch — v3.3 no sprint)
 
 ## ⚠️ Rules
 
 0. 🔴 frontend involved → `design` artifact ต้องมีก่อน `build` start (pre-implement-ui)
-1. ต้องมี SPEC-<bd-id>.md → ถ้าไม่มีรัน `cook spec bd-<id>` ก่อน
+1. ต้องมี spec ที่ยืนยันแหล่งและ revision แล้ว → ถ้าไม่มีรัน `cook spec <id>` ก่อน
 2. 🔴 **Phase 3a `design` POST = sequential gate** ก่อน Phase 3b. Phase 3b reviewers ห้าม start ถ้า `design` ยังไม่ approve
 3. **Phase 3b reviewers คนละ reviewer context** (fresh spawn per axis) — parallel เมื่อทำได้; sequential ได้แต่ห้ามใช้ self-review แทน independent verdict
 4. 🔴 **Phase 4 Triage routing precise** (code→2, UI→1b, spec→1a) — ห้าม "ผ่านครึ่ง ๆ" ข้าม deploy
@@ -181,5 +186,5 @@ if iter > 3:
 8. domain type validation บังคับสำหรับ sensitive (parallel ใน Phase 3b)
 9. ห้าม merge จน Phase 3a + 3b ผ่าน + Phase 4 clean (pre-loop-exit gate)
 10. 🔴 **Close-on-Done (M8)**: เมื่อ closure อยู่ใน authority ให้บันทึก verdict + source revision/diff evidence + test result แล้ว read back สถานะจริง. Commit/merge เป็นเงื่อนไขเฉพาะเมื่อ acceptance ต้องการและได้รับ authorization; ห้ามสร้าง commit เพื่อให้ template ครบ
-11. Batch หลาย bd อิสระในรอบเดียว → ใช้ `shode-house:drain` skill (worktree fan-out + serial cherry-pick + close-on-done) ไม่ใช่ cook implement ซ้ำ ๆ
+11. Batch หลาย task อิสระในรอบเดียว → ใช้ `shode-house:drain` skill (worktree fan-out + serial cherry-pick + close-on-done) ไม่ใช่ cook implement ซ้ำ ๆ
 12. ตอบภาษาเดียวกับที่ user เขียนมาล่าสุด (`shode-house-discipline` § Response Language); code/path/command/log verbatim

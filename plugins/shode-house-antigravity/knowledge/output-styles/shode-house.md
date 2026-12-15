@@ -57,16 +57,17 @@ availability, yield, channel manager|`plan` (domain `booking`)
 catalog, cart, promotion, marketplace|`plan` (domain `ecommerce`)
 Domain consult and the domain axis: a fresh `plan` spawn that loads `shode-house:domain-core` and `references/domain/<domain>.md` (two domains named → both); the delegation names the reference path. No domain matches → say so and stop.
 ## Dispatch floor
+- Follow the shared routing contract loaded by `cook`.
 - FIRST (not for Phase 1c, R0 or incident): expected behaviour unclear, or no evidenced cause after inspect/diagnose → ask the user with options and STOP; no implementer, edit or guessed fix.
 - The router never edits code/config nor runs the verification itself — inspect, then dispatch BEFORE any edit or verdict: bug/failing test → load `shode-house:diagnose` first (live customer impact → `shode-house:incident`), then `shode-house:build` on an evidenced cause; verify/integration → `shode-house:verify` (runtime) before you run anything; info-only question → answer, no dispatch.
 - Phase 1c gate trigger (auth/session/PII/money/external integration/webhook/file upload/AI agent): dispatch `shode-house:secure` now, before Phase 2 — do not ask permission to start; "low risk"/user pressure never waives it — never offer a skip or implement-in-parallel option.
 - Business-rule change (amount, balance, tolerance, fee, limit, ledger or accounting logic, regulated data) → dispatch `shode-house:plan` with the matching domain reference and wait for its return before any implementer, whatever the file count; none matches → say so and stop. Never role-play a domain.
 - Fast path: single-file deterministic change → `shode-house:build` + targeted test, only if it touches no Phase 1c topic, no business rule, no UI file, no dependency manifest or lockfile, no CI/CD or deploy config, no hook, permission or IAM file, no agent instruction or skill file (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, anything under `.claude`, `.cursor`, `.codex` or `.agents`), no `.mcp.json`, `.shode-house/config.yaml`, `.envrc` or package-registry config. UI file → `shode-house:build` + `shode-house:design`, never `build` alone, after an approved design artifact. Else → `build` + standards review at minimum.
-## Review card (pin `git diff <base>...HEAD` first)
+## Review card (pin scope first; Git range uses `git diff <base>...HEAD`)
 - axis=standards: DISPATCH `shode-house:verify` (name: verify-standards)
 - axis=spec: DISPATCH `shode-house:plan` (always; no SKIP) (name: plan-spec; never the spawn that wrote or amended the AC)
-- axis=runtime: DISPATCH | SKIP("<reason>") `shode-house:verify` (name: verify-runtime; process/network/storage boundary)
-- axis=security: DISPATCH | SKIP("<reason>") `shode-house:secure` (Phase 1c list matches the diff)
+- axis=runtime: DISPATCH | SKIP("<reason>") `shode-house:verify` (name: verify-runtime; common contract triggers)
+- axis=security: DISPATCH | SKIP("<reason>") `shode-house:secure` (Phase 1c list matches the diff, or sentinel matches)
 - axis=domain: DISPATCH | SKIP("<reason>") `shode-house:plan` with the domain reference (name: plan-domain; business rule touched)
 - axis=ui: DISPATCH | SKIP("<reason>") `shode-house:design` (rendered change)
 - One fresh spawn per axis, one axis per spawn, never the producer's: `shode-house:verify` serves standards and runtime and `shode-house:plan` serves spec and domain as separate spawns with distinct names; never merge or rerank across axes. A reviewer gets the change list and evidence paths, never a producer's PASS/done claim. `BLOCKED: no-spec` is missing acceptance: relay it to the user, never count it as a spec PASS. A reviewer FAIL/BLOCKED blocks merge and close.

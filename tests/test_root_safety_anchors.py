@@ -6,7 +6,7 @@ drops the line, moves it into a lazy reference (file with a `LOAD:` block), or d
 turns this red. Moving a rule = move the anchor text verbatim to another root + update source_of_truth.
 Run: python3 tests/test_root_safety_anchors.py   (also collected by pytest)
 """
-import json, os, pathlib, re, unittest
+import json, pathlib, re, unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ROOT_FILE = re.compile(r"skills/(?:workflow|ops|ui|style|discipline)/[^/]+/SKILL\.md|agents/[^/]+\.md|output-styles/[^/]+\.md")
@@ -271,54 +271,28 @@ class RootSafetyAnchorTest(unittest.TestCase):
             self.assertIn(kept, impl)
         self.assertGreaterEqual((ROOT / "references/workflows/review.md").read_text().count("REVIEW DISPATCH CARD"), 1)
 
-    def test_commands_point_at_the_style_card_and_never_emit_the_router_header(self):
-        """v4 ADR F-2/F-11, W6: the review card lives in the router style; command bodies point at it and never
-        write the delegation header themselves (the style does), so a style-less run of a command stays unrouted."""
+    def test_workflows_point_at_the_common_review_contract(self):
         for path in ("references/workflows/review.md", "references/workflows/implement.md"):
-            self.assertIn("`output-styles/shode-house.md` § Review card", (ROOT / path).read_text(), path)
+            self.assertIn("](./cook-contract.md) § Review parity", (ROOT / path).read_text(), path)
         for path in sorted((ROOT / "commands").glob("*.md")):
             with self.subTest(command=path.name):
                 self.assertNotRegex(path.read_text(), r"router:\s*shode-house@", "a command must not emit the router header")
 
-    STYLE_GATE_S2 = "Router style: if `output-styles/shode-house.md` is not already in context, read it before the first dispatch."
-    # UD R73: the S3 gate names the one BLOCKED literal shared with the cook skill's §5.8.2 rule.
-    STYLE_GATE_S3 = ("Router style not active in this session → report "
-                     "`BLOCKED: team execution needs the router style (Claude Code)`; "
-                     "do not read the style file to act as the router.")
-    STYLE_READ = re.compile(r"not already in context|ยังไม่อยู่ใน context|read (?:that|the style) file|read it before", re.I)
-
-    def test_style_less_command_run_fails_closed_from_4_0(self):
-        """v4 ADR F-11 + UD R60 (W6 S-1, indirect path): a command that tells a style-less session to read the router
-        style (the source file, or the knowledge/ copy the generated RESOLVE footer maps it to) lets that session
-        write the delegation header, so its spawns are no longer BLOCKED: unrouted. At S2 (style not forced, R54) the
-        one 'Router style:' line may read it; from 4.0.0 (or SHODE_REQUIRE_V4=1) it must be the fail-closed line, and no
-        other line in any copy may offer the read."""
-        v4 = os.environ.get("SHODE_REQUIRE_V4") == "1" or int(
-            json.loads((ROOT / ".claude-plugin/plugin.json").read_text())["version"].split(".")[0]) >= 4
-        want = self.STYLE_GATE_S3 if v4 else self.STYLE_GATE_S2
+    def test_style_less_workflows_load_but_do_not_activate_native_dispatch(self):
         dirs = ("references/workflows", "plugins/shode-house/knowledge/references/workflows",
                 "plugins/shode-house-antigravity/knowledge/references/workflows")
-        seen = 0
         for d in dirs:
-            for path in sorted((ROOT / d).glob("*.md")):
-                text = path.read_text()
-                if "output-styles/shode-house.md" not in text and not text.count("Router style"):
-                    continue
-                seen += 1
-                with self.subTest(command=f"{d}/{path.name}"):
-                    gates = [l for l in text.splitlines() if l.startswith("Router style")]
-                    self.assertEqual(gates, [want], "exactly one router-style line, in this stage's form")
-                    rest = "\n".join(l for l in text.splitlines() if not l.startswith("Router style"))
-                    self.assertNotRegex(rest, self.STYLE_READ, "only the router-style line may decide whether to read the style")
-        self.assertGreaterEqual(seen, 12, "consult, spec, implement, review in all three workflow dirs")
-
-    def test_style_less_command_stays_blocked_but_ask_uses_capability_gate(self):
-        """Workflow references still fail closed without their style; cook may coordinate genuine native workers."""
-        literal = "`BLOCKED: team execution needs the router style (Claude Code)`"
-        cook = (ROOT / "skills/workflow/cook/SKILL.md").read_text()
-        self.assertNotIn(literal, cook)
-        self.assertIn("If delegation is unavailable, state that team execution is unavailable", cook)
-        self.assertIn(literal, self.STYLE_GATE_S3)
+            with self.subTest(distribution=d):
+                for name in ("consult", "init", "spec", "implement", "review"):
+                    workflow = (ROOT / d / f"{name}.md").read_text()
+                    self.assertNotIn("Router style not active", workflow, name)
+                contract = (ROOT / d / "cook-contract.md").read_text()
+                self.assertIn("Reading the style file does not activate its\nnative adapter.", contract)
+                for rule in ("required independent verdict `BLOCKED`",
+                             "matching domain `plan` return before any\nimplementer starts",
+                             "Missing or mismatched required model\nevidence keeps the corresponding gate `BLOCKED`",
+                             "Security review before implementation\nis mandatory when Phase 1c applies"):
+                    self.assertIn(rule, contract)
 
     def test_p5_reworded_lines_keep_their_stop_half(self):
         ui = (ROOT / "skills/ui/ui-test/SKILL.md").read_text()

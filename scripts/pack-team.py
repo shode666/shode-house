@@ -130,23 +130,22 @@ POINTER = ("No shode-house safety floor in this context (a main session without 
 # erratum 1 §5.8.2 (UD R37 option A). ASCII, <= 200 chars (Cowork).
 TREE_DESCRIPTION = "Shode House: full expert team on Claude Code; skills-only, single session on Cursor."
 ANTIGRAVITY_DESCRIPTION = "Shode House: portable six-role software-house team for Antigravity."
-CODEX_DESCRIPTION = ("Shode House for Codex: coordinator, six role contracts and fresh review workers. "
-                     "Codex 0.155.1 did not load plugin hooks on the marketplace tree route.")
+CODEX_DESCRIPTION = "Shode House for Codex: coordinator, six role contracts and fresh review workers."
 # erratum 1 §5.8.1 "HOST-NOTES" bullets, persona-free; Antigravity per W0 P4 (agy 1.2.2 validate).
 HOST_BULLETS = (
     "- Claude Code: `.claude-plugin` manifest, one registered skill (`cook`; the other 19 are read from "
     "knowledge/), agents; no commands (`/shode-house:cook` is the entry), the guard hooks (`hooks/hooks.json` with the scripts it calls). The router style delegates to "
     "native registered agents.\n"
     "- Codex: the `cook` skill coordinates genuine separate workers using the six generated role contracts. "
-    "Codex 0.155.1 selected the root portable manifest on the marketplace tree route and loaded no plugin hooks. "
+    "Codex 0.155.1 discovered the hook bundle with the Codex-specific manifest in an isolated local marketplace. "
     "On a route that loads the bundle, lifecycle hooks require trust and Python 3. Hook text is not "
     "authentication; shell commands and per-role model, tool and scope isolation stay ADVISORY-ONLY.\n"
     "- Cursor: skills run in one session; there is no verified router. Never replace "
     "delegation with role-play or claim independent review without a genuine separate worker.\n"
     "- On hosts without the router style the safety floor is in the `cook` skill (other shode-house skills "
     "point to it). Keep the host's own command approval and sandbox enabled for shell and MCP actions.\n"
-    "- Main-tree manifests: root portable `plugin.json`, `.codex-plugin` compatibility fallback and `.cursor-plugin`. "
-    "The portable manifest carries the OpenAI hook extension; Antigravity uses the separate "
+    "- Main-tree manifests: `.claude-plugin`, `.codex-plugin` and `.cursor-plugin`. "
+    "Antigravity uses the separate "
     "`plugins/shode-house-antigravity` host artifact without that extension.\n"
 )
 ANTIGRAVITY_HOST_BULLETS = (
@@ -591,22 +590,9 @@ def payload(root=ROOT):
         "defaultPrompt": ["Work with the Shode House team on this project."],
     })
     entries[".codex-plugin/plugin.json"] = (json.dumps(codex, indent=2) + "\n").encode()
-    # Portable Agent Plugins manifest is canonical for current Codex. Keep the compatibility overlay above
-    # for older loaders; the root OpenAI extension is complete because it replaces, rather than merges with,
-    # the overlay's OpenAI-specific settings.
-    portable = {
-        "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-        "name": manifest["name"],
-        "version": manifest["version"],
-        "description": CODEX_DESCRIPTION,
-        "skills": codex_skill_root,
-        "extensions": {"com.openai": {
-            "hooks": "./codex-hooks/hooks.json",
-            "onboardingSkill": "./skills/cook/SKILL.md",
-            "interface": codex["interface"],
-        }},
-    }
-    entries["plugin.json"] = (json.dumps(portable, indent=2) + "\n").encode()
+    # Codex 0.155.1 suppresses hooks for the portable AgentPlugin format, even if
+    # the OpenAI extension supplied a path. The main tree uses native manifests;
+    # Antigravity keeps its portable root manifest in its separate tree.
     return manifest["version"], entries
 
 
@@ -640,9 +626,14 @@ def unified_payload(root=ROOT):
         "Skill discovery does not prove separate workers are available. If delegation is "
         "unavailable, report team execution BLOCKED; never replace it with role-play.\n"
         "No MCP startup is included. Claude Code loads the guard hooks from `hooks/hooks.json` (the scripts "
-        "they call ship in `hooks/scripts/` and `scripts/`). Observed on Codex 0.155.1 (tree install): it "
-        "picks the root portable `plugin.json`, Claude hooks are not loaded and Codex's own guards are currently inert "
-        "(bd shode-house-on5); `codex-hooks/` ships but is not loaded. The Cursor manifest points its `hooks` field at an empty "
+        "they call ship in `hooks/scripts/` and `scripts/`). The 4.3.1 portable path yielded no hooks on Codex 0.155.1. "
+        "The native manifest exposed only the three Codex hooks during local discovery. Trusted SessionStart "
+        "completed and PreToolUse allowed an ordinary edit and denied a protected write in a disposable workspace "
+        "with a synthetic provider. Authenticated routing and GitHub upgrade qualification remain pending. "
+        "On Codex 0.155.1 the native-entry receipt "
+        "for dfffe2f recorded a successful invocation with a 7,810-byte entry (the same entry blob as 4.3.1). "
+        "CI caps the packaged entry at 7,600 bytes, 210 bytes under that observed sample. The precise host limit "
+        "is unmeasured. The Cursor manifest points its `hooks` field at an empty "
         "`cursor-hooks/hooks.json`, so the Claude hooks are not meant to load there (unconfirmed on a live Cursor; "
         "its \"Include Third-Party Plugins\" path may load hooks from a user's Claude Code install, bd shode-house-wda).\n"
     ).encode()
@@ -830,6 +821,8 @@ def audit(entries, source_entries):
             found.append(f"{path}: a tree path named ask (the entry is `cook`; no alias, wrapper or adapter)")
     if "commands" in json.loads(entries.get(".claude-plugin/plugin.json", b"{}")):
         found.append(".claude-plugin/plugin.json: a `commands` list (cook is the single entry; no commands)")
+    if ".codex-plugin/plugin.json" in entries and "plugin.json" in entries:
+        found.append("plugin.json: portable manifest shadows Codex native hook discovery")
     # Host statements (§5.8.2) where the tree has them.
     descriptions = {
         ".claude-plugin/plugin.json": TREE_DESCRIPTION,

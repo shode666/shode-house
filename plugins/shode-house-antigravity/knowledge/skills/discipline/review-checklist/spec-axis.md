@@ -32,6 +32,6 @@ REQUIRED-BEFORE: spec_axis_verdict
 
 **Routing**: approved spec ถูกแต่ implementation ขาด/ผิด/เกิน scope → Phase 2 (`build`); spec/AC เองผิดหรือขาด decision → Phase 1a (`plan`). ห้ามเปลี่ยน spec เพื่อให้ incomplete implementation ผ่าน
 
-**🛑 Stop condition** (objective-based ตาม `review-checklist` § Stop condition): (a)(b)(c) ไล่ครบทุก AC ใน scope + report เขียนแล้ว + ไม่มี blocking question → return verdict ทันที ห้ามวน re-read เพิ่ม
+**🛑 Stop condition** (objective-based ตาม `review-checklist` § Stop condition): (a)(b)(c) ไล่ครบทุก AC ใน scope + report returned or stored with authority + ไม่มี blocking question → return verdict ทันที ห้ามวน re-read เพิ่ม
 
 ---

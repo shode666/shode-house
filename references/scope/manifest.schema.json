@@ -1,15 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "shode-house/references/scope/manifest.schema.json",
-  "title": "shode-house scope manifest (Milestone E -- ROADMAP-runtime-10.md SS7.1-7.3, bd: shode-roadmap/C-E1)",
-  "description": "Per-bd concurrency scope lock. `agents[].owns` = SS7.1 scope manifest. `shared_files` = SS7.2 shared-file strategy (exclusive/append-only/merge-owner/generated -- data-driven, no filename is hardcoded in scripts/scope-check.sh). `base_sha` = SS7.3 optimistic-conflict snapshot store, written only by `scope-check.sh ... --snapshot`, never hand-edited. This file is a REFERENCE (schema + example) only -- the live manifest that scripts/scope-check.sh actually reads lives at .shode-house/scope/<bd-id with / -> -->.json inside a project that opted into shode-house (same convention as .shode-house/state/*.json for scripts/workflow-state.sh). Read by script/CI only -- never preloaded into an agent context.",
+  "title": "Shode House scope manifest",
+  "description": "Authoring schema for a project's .shode-house/scope/<encoded-bd-id>.json. Describes agent ownership, self-amendment boundaries, adapter-recorded bindings, shared-file strategies and optimistic conflict snapshots. scripts/scope-check.sh reads the live manifest without loading this schema.",
   "type": "object",
   "required": ["schema_version", "bd_id", "agents"],
   "additionalProperties": false,
   "properties": {
     "schema_version": {
       "const": 1,
-      "description": "bump when the shape below changes; scripts/scope-check.sh may refuse to read an unknown version rather than guess (NO MAGIC)."
+      "description": "Version of this authoring contract. The scope checker does not validate this field at runtime."
     },
     "bd_id": {
       "type": "string",
@@ -28,12 +28,44 @@
           "agent": {
             "type": "string",
             "minLength": 1,
-            "description": "free-form agent identity string, matched byte-for-byte against scope-check.sh's <agent> argument -- same identity the Scope Contract (references/scope-lock.md) was posted under."
+            "description": "Scope Contract label, matched byte-for-byte against scope-check.sh's <agent> argument and stored as the label in each binding."
           },
           "owns": {
             "type": "array",
             "description": "shell case-pattern strings (same glob dialect as the Scope Contract's 'Files:' field, e.g. 'src/orders/**'). `*` already matches across '/' in this dialect -- there is no filesystem-globstar distinction to configure.",
             "items": { "type": "string", "minLength": 1 }
+          },
+          "allowed_roots": {
+            "type": "array",
+            "description": "Plan-approved shell case patterns in the same dialect as owns. An unclaimed match is eligible for self-amendment via --amend, which adds the exact path to owns and leaves these patterns intact. Main-session checks treat these patterns as active scope. Omitting the field or supplying an empty array gives the agent no self-amendment boundary.",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "bindings": {
+      "type": "object",
+      "description": "Adapter-managed map keyed by opaque harness instance ID. May be omitted before the first bind. An adapter records one existing Scope Contract label per instance, unique within this manifest. The runtime uses role and platform as recorded metadata.",
+      "propertyNames": { "minLength": 1 },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["platform", "role", "label"],
+        "additionalProperties": false,
+        "properties": {
+          "platform": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Opaque adapter platform name."
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Opaque harness agent type, recorded verbatim."
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Scope Contract label that already appears in agents[].agent."
           }
         }
       }

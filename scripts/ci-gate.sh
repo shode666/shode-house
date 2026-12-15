@@ -323,7 +323,7 @@ else err "review-checklist lost spec-axis.md"; fi
 RC=references/workflows/review.md; ST=output-styles/shode-house.md
 grep -qF '[REVIEW DISPATCH CARD]' "$RC" || err "$RC: missing literal '[REVIEW DISPATCH CARD]' header"
 for c in "$RC" references/workflows/implement.md; do
-  grep -qF '`output-styles/shode-house.md` § Review card' "$c" || err "$c: missing pointer to the router style § Review card"
+  grep -qF '](./cook-contract.md) § Review parity' "$c" || err "$c: missing pointer to the common review contract"
 done
 for axis in standards spec runtime security domain ui; do
   grep -q "^- axis=$axis: DISPATCH" "$ST" || err "$ST: Review card missing axis line 'axis=$axis'"
@@ -416,7 +416,7 @@ else ok "no .enforcement-map.json (skipped)"; fi
 sec "22. context budget จาก dispatch graph จริง (v3.13 WS9)"
 # #16/#20 ดู agent เดี่ยว ๆ; อันนี้ดูทั้ง scenario: command + output style + agents + preload + lazy refs
 if [ -f scripts/context-budget.py ] && command -v python3 >/dev/null; then
-  python3 scripts/context-budget.py --check || fail=1
+  python3 scripts/context-budget.py --check-cook || fail=1
   # v3.17 FR-G-4/G-5: frontmatter = byte ใต้ LC_ALL=C ของ shipped skill เท่านั้น; __total__ = ผลรวมจริงทุกไฟล์
   # (เดิม awk `c==2{exit}` จบที่ไฟล์แรก = 403 B ตลอดกาล) ; key set == shipped dir สองทาง (key กำพร้าเคยถูกข้ามเงียบ)
   fm_bytes(){ LC_ALL=C awk '/^---$/{c++;next} c==1{n+=length($0)+1} c>1{exit} END{print n+0}' "$1"; }
@@ -583,6 +583,9 @@ python3 -m unittest tests.test_codex_adapter || fail=1
 # 25b retired (v4 R42/R48, S2 integration v7u.4.12): generated entries are source verbatim + a resolution footer,
 #   no longer thin adapters; the parity audit above (--check) is the gate for the generated tree
 python3 tests/test_team_entry.py || fail=1
+python3 -m unittest tests.test_cook_surface tests.test_cook_acceptance || fail=1
+python3 -m unittest discover -s eval/protocol-v2 || fail=1
+python3 tests/test_team_hosts_links.py || fail=1
 python3 tests/test_team_candidate.py || fail=1
 python3 tests/test_team_run_check.py || fail=1
 python3 tests/test_context_budget.py || fail=1

@@ -13,7 +13,7 @@ REQUIRED-BEFORE: review_report_post
 # REVIEW Report Format + Loop Routing (reference)
 
 > แยกจาก `SKILL.md` เป็น output template ที่ใช้ตอนท้ายของ review เท่านั้น ไม่ต้องอยู่ใน preload
-> `shode-house-discipline` § Extension protocols ชี้มาที่นี่ (single source of truth ของ REVIEW format)
+> `shode-house-discipline` § Project Evidence Protocol ชี้มาที่นี่ (single source of truth ของ REVIEW format)
 
 ## REVIEW Report Format (confirmed evidence home, Markdown fallback)
 
@@ -35,15 +35,17 @@ Full template per finding (file:line · why it matters · evidence path · sugge
 One file per axis, named for it: `outputs/<bd-id>/<NN>-review-<axis>-iter<n>.md` (or the same name in the confirmed evidence home), `<axis>` = `standards` · `runtime` · `spec` · `security` · `domain` · `ui`. Never a combined multi-axis file; never write into another axis's file.
 
 ### Output budget (§5.13 — bd:shode-roadmap/C-G1)
-inline (task note / return message) ≤ **10 findings** เรียง severity — เกิน → นับรวมต่อ severity + full list ใน artifact/md แล้ว link path
+For authorized storage, inline summary ≤ **10 findings** by severity; put the full list in the linked artifact. For read-only, return the full list in chat.
 return ต่อ orchestrator = status + artifact/revision + checks performed + decisive findings/dissent + questions/next owner ตาม harness; compact summary ต้องเก็บ evidence และ blockers ห้ามจำกัดเหลือ verdict/path จนตรวจ acceptance ไม่ได้
 
 ### Storage rule (ห้ามเขียนซ้ำ 2 ที่)
 
-Store one canonical report in the confirmed evidence home, including Markdown when
-selected alongside Jira, Beads or another task tracker. Other records link to it;
+Store one canonical report in the confirmed evidence home when storage is authorized,
+including Markdown when selected alongside Jira, Beads or another task tracker. Other records link to it;
 do not copy the report into competing sources of truth. Keep full findings and
 evidence in the artifact; compact summaries must not discard dissent or blockers.
+For strictly read-only review, return the full report to the router without writing
+a file, tracker update or external comment. The conversation carries the report.
 
 ### External tracker or PR updates
 An identifier or URL is not permission to post. Use actual available tools only

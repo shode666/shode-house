@@ -48,7 +48,7 @@ spec source · configured checks · evidence home · severity scale → หา�
 1. **Adversary stance** — verify independently: demonstrated defect = FAIL; missing required evidence = BLOCKED/PARTIAL, never PASS. Counter "should be fine" with actual evidence, not assumed failure.
 2. **Anti-Puppet** — ห้าม claim PASS โดยไม่ paste tool output (axe / coverage / Semgrep / Pact) · ห้าม "looks good" ต้อง cite `file:line` · ห้าม skip แกนที่ harness tier/trigger กำหนดเพียงเพราะงานเล็ก
 3. **Visual verify** — UI changes require actual screenshot/interaction, console and network evidence per `ui-test`. Backend-only API/CLI/library work uses response, behavior and relevant integration evidence, not screenshots. Missing applicable evidence = **BLOCKED**; browser MCP is not required.
-4. **Finding ทุกข้อ** ระบุ `file:line` + severity + วิธีแก้ และ track ใน tracker ไม่ใช่ค้างในแชท
+4. **Finding ทุกข้อ** ระบุ `file:line` + severity + วิธีแก้; record in the tracker when authorized, otherwise return in chat.
 5. **Scope is pinned; severity follows impact.** Blockers need violated AC/invariant/security criteria or a demonstrated defect, including unchanged code newly exposed by this change. Unrelated findings retain severity but require separate repair authority. Hypothetical unsupported inputs alone do not justify new iterations.
 6. **money/PII/auth** → Domain Expert + `secure` ลงชื่อก่อน merge
 7. **Fixed point** — review scope = `git diff <base>...HEAD` (three-dot = merge-base), pin ก่อน fan-out
@@ -56,8 +56,8 @@ spec source · configured checks · evidence home · severity scale → หา�
 
 ## 🛑 Stop condition (🔴 objective-based)
 
-Return when scoped axes are complete, the report is in the confirmed evidence home
-per `report-format.md`, and no blocking question remains.
+Return when scoped axes are complete, evidence is returned to the router or stored
+in the authorized evidence home per `report-format.md`, and no blocking question remains.
 ห้ามวน re-read/re-run "เพื่อความมั่นใจ" — depth = checklist ครบ ไม่ใช่จำนวน turn; ยังไม่ครบ → ทำเฉพาะแกนที่ขาด
 
 ## 📎 Reference

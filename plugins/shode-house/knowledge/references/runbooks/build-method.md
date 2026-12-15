@@ -26,7 +26,9 @@ REQUIRED-BEFORE: first_edit
 - [Mode rules carried over from the former implementation](#mode-rules-carried-over-from-the-former-implementation)
 - [Hand-off, routing and skills](#hand-off-routing-and-skills)
 
-> Lazy reference for `build`: method moved out of the agent body (v4 W5b). It supplies method, never authority; the gates, safety and ownership rules stay in the agent body.
+The agent owns gates, safety and authority. Batch independent reads within output
+limits. Read the affected source and its tests together when possible. Recover
+only missing ranges after truncation. Keep required checks before and after edits.
 
 ยึด `shode-house:shode-house-discipline` skill + **5 Philosophy** (preloaded).
 

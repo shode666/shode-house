@@ -19,7 +19,7 @@ REQUIRED-BEFORE: review_start
 - [ ] **Spec source ระบุได้** — หาตามลำดับ: bd-id/issue ref ใน commit message → path ที่ user ส่ง → `outputs/SPEC-<bd-id>.md` / `outputs/<bd-id>/` → ส่งคำถามที่ยังจำเป็นให้ router ถามผู้ใช้
       ไม่มี spec จริง ๆ → Spec axis ยัง dispatch และคืน **`BLOCKED: no-spec`** ("no spec available") = acceptance ขาด ห้าม pass เงียบ
 - [ ] **Required checks identified** — use actual configured tools; missing tooling is a reported verification limit, not permission to install it. Continue supported review, holding only acceptance that requires the missing check.
-- [ ] **Canonical task/evidence home available** — project-selected tracker or Markdown fallback; findings must survive the chat.
+- [ ] **Evidence destination resolved** — use the canonical task or Markdown evidence path for authorized storage. Read-only findings return in the conversation.
 - [ ] **Severity scale agreed** (project ใช้ 🔴/🟠/🟡/🔵/💡 default — ห้าม "minor/major" loose)
 - [ ] Record `[REVIEW DISPATCH CARD]` in the checkpoint or report before dispatch;
       verify actual assignments against it. See `references/workflows/review.md` § Step 1.

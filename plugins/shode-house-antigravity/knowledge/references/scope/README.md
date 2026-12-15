@@ -1,60 +1,60 @@
-# references/scope/ -- machine-checkable scope lock (Milestone E)
+# Scope manifest
 
-Applicability: Claude Code installs ship the hooks and these scripts; the guards judge a project
-only once it has `.shode-house/state`, which the plugin never creates implicitly (SessionStart reports
-`ENFORCED` or not). Codex and Cursor installs do not rely on them. Without enforcement, use scoped
-ownership and serialized writes under the harness; do not claim script enforcement from this reference alone.
+Claude Code installs ship the scope hooks and checker. The hooks judge a project
+only once it has `.shode-house/state`, which the plugin never creates implicitly.
+See the enforcement ceiling in [`references/scope-lock.md`](../scope-lock.md).
+For Codex and Cursor, use scoped ownership and serialized writes under the harness;
+do not claim script enforcement from this reference alone.
 
-> bd: shode-roadmap/C-E1 · maintainer runtime roadmap SS7 (Concurrency Safety) 7.1-7.3 (that document does not ship)
-> Read by `scripts/scope-check.sh` and humans only -- never preloaded into an agent
-> context (no `agents/**` file and no preloaded skill points at this directory).
+## Writing the manifest
 
-## Relationship to `references/scope-lock.md` (do not confuse the two)
+The router translates the Scope Contract's `Files` field into `agents[].owns` and
+records any plan-approved self-amendment boundary in `agents[].allowed_roots`. Save
+the live manifest under `.shode-house/scope/<encoded-bd-id>.json`. Replace slashes
+with `--` in the filename and keep the original ID in `bd_id`.
 
-`references/scope-lock.md` is the existing **text protocol**: an implementing agent
-posts a "Scope Contract" chat message (`IN/OUT/Files/Stop/Echo`) and the router enforces
-overlap by reading that message. It works, but it is only as strong as every agent
-remembering to post it and the router remembering to scan for overlap -- nothing stops a
-write if either step is skipped (exactly what happened in this session: three agents
-were told to scope-lock by brief text alone, no script backed it up).
+- [`manifest.schema.json`](manifest.schema.json) defines the version 1 authoring
+  shape. The checker performs JSON syntax checks and some command-specific checks.
+  Schema validation is a separate authoring step.
+- [`example.manifest.json`](example.manifest.json) shows a claimed path, an unclaimed
+  path within an approved boundary (`references/scope-lock.md`), an adapter-recorded
+  binding, and shared-file strategies. The `ci.yml` / `golden.json` example uses
+  `coupled_with` so both files are checked for drift, based on commit `ac632a3`.
 
-This directory is the **script-checkable layer underneath that same discipline**:
+An agent can write paths claimed by its `owns` patterns, subject to shared-file
+strategies. An unclaimed path inside its `allowed_roots` returns
+`NEEDS_AMENDMENT` (4). The eligible `--amend` operation adds the exact path to
+`owns` and preserves the boundary. An unclaimed path outside the boundary
+returns `DENY` (1). The main-session check considers `owns`, `allowed_roots`,
+and shared-file keys of active scopes.
 
-| | `scope-lock.md` | `references/scope/` (this dir) |
-|---|---|---|
-| What it is | prose protocol + template | JSON Schema + example + `scripts/scope-check.sh` |
-| Enforced by | agent/router reading a chat message | a script any agent, hook, or CI step can call |
-| Source of truth for "Files:" | the posted Scope Contract text | a manifest translated from that same text |
-| Adds | IN/OUT/Echo (human-facing scope discipline) | shared-file strategy + optimistic conflict check (7.2/7.3, not covered by scope-lock.md at all) |
+## Bindings and earlier manifests
 
-They are meant to compose, not duplicate: an agent still posts the Scope Contract
-(scope-lock.md, unchanged), and whoever owns the manifest for a bd (the router, or an
-`cook init`-time bootstrap step -- out of this milestone's scope) mirrors the `Files:`
-field into a manifest under `.shode-house/scope/<bd-id>.json` so it becomes checkable
-by script instead of by re-reading chat history.
+The current binding map is keyed by harness instance ID. Each entry records
+`platform`, `role`, and `label`. Its label must already exist in `agents[].agent`.
+The adapter records the binding with `--bind-record`. The agent-facing `--bind`
+invocation itself reports status, and the hook observes that invocation to record
+the binding. See [the Scope Contract protocol](../scope-lock.md) for the bind command
+on Claude Code. The same instance and label can bind again idempotently. Another
+instance cannot bind that label, and the bound instance cannot switch labels.
 
-## Files here
+Earlier manifests that omit `allowed_roots` retain explicit ownership and have
+no self-amendment boundary. An omitted or empty `bindings` map represents a
+manifest before binding. The older flat map (instance ID to label string) is
+invalid under the current schema. Binding commands reject that flat shape with
+exit 64. Ownership commands still read the owned paths. Recover binding by asking
+the router for a fresh Scope Contract and recording fresh adapter bindings.
 
-- `manifest.schema.json` -- JSON Schema for the manifest `scripts/scope-check.sh` reads
-  (`.shode-house/scope/<bd-id with / -> -->.json` inside a project, NOT this directory).
-- `example.manifest.json` -- a worked example, deliberately modeled on this very
-  session's three parallel agents plus the real `ci.yml` / `golden.json`
-  incident (commit `ac632a3`) via `shared_files["...ci.yml"].coupled_with`.
-
-## Using the script
+## Running the checker
 
 ```bash
-scripts/scope-check.sh <bd-id> <agent> <path>              # 7.1+7.2 ownership check
-scripts/scope-check.sh <bd-id> <agent> <path> --snapshot    # 7.3 record base sha
-scripts/scope-check.sh <bd-id> <agent> <path> --verify      # 7.3 optimistic conflict check
+scripts/scope-check.sh <bd-id> <agent> <path>
+scripts/scope-check.sh <bd-id> <agent> <path> --amend
+scripts/scope-check.sh <bd-id> <agent> <path> --snapshot
+scripts/scope-check.sh <bd-id> <agent> <path> --verify
+scripts/scope-check.sh <bd-id> <path> --main-check
 ```
 
-Exit codes: `0` ALLOW · `1` DENY · `2` NO_MANIFEST · `3` CONFLICT (`--verify` only) ·
-`64` usage/dependency error. If `.shode-house/` does not exist at all, every command
-exits `0` with **no stdout** (engagement guard, same convention as
-`scripts/workflow-state.sh`) -- this repo/session never opted in, so the script must
-never block a plain `git status`-clean checkout.
-
-Full exit-code contract + shared-file mode semantics are documented as comments in
-`scripts/scope-check.sh` itself (single source of truth for behavior; this file is the
-narrative index only).
+The direct checker uses `.shode-house/` as its engagement marker and returns
+0 with no output when that directory is absent. When engaged, the command determines
+the verdict. See the usage and exit code table in `scripts/scope-check.sh`.

@@ -205,7 +205,7 @@ class TeamCandidateTest(unittest.TestCase):
     def test_workflow_references_are_source_verbatim_knowledge_copies_and_no_command_ships(self):
         _, entries = pack.unified_payload()
         workflows = sorted((ROOT / "references/workflows").glob("*.md"))
-        self.assertEqual(["consult", "implement", "init", "review", "routing-evidence", "spec"],
+        self.assertEqual(["consult", "cook-capabilities", "cook-contract", "implement", "init", "review", "routing-evidence", "spec"],
                          [p.stem for p in workflows])
         for path in workflows:
             self.assertEqual(path.read_bytes(), entries["knowledge/references/workflows/" + path.name], path.name)
@@ -313,13 +313,10 @@ class TeamCandidateTest(unittest.TestCase):
         # hooks/hooks.json is a host fact, checked live by `verify`, never asserted here.
         def violations(entries):
             found = []
-            for name, key_path in ((".codex-plugin/plugin.json", ("hooks",)),
-                                   ("plugin.json", ("extensions", "com.openai", "hooks"))):
-                value = json.loads(entries[name])
-                for key in key_path:
-                    value = value.get(key) if isinstance(value, dict) else None
-                if value != "./codex-hooks/hooks.json" or value.removeprefix("./") not in entries:
-                    found.append(name)
+            codex = json.loads(entries[".codex-plugin/plugin.json"])
+            value = codex.get("hooks")
+            if value != "./codex-hooks/hooks.json" or value.removeprefix("./") not in entries:
+                found.append(".codex-plugin/plugin.json")
             if "hooks" in json.loads(entries[".claude-plugin/plugin.json"]):
                 found.append(".claude-plugin/plugin.json")
             # Cursor (C3): `hooks` replaces default discovery (docs; unconfirmed live), pointing at an empty file.
@@ -332,10 +329,10 @@ class TeamCandidateTest(unittest.TestCase):
             return found
         _, entries = pack.unified_payload()
         self.assertEqual([], violations(entries))
-        for name in (".codex-plugin/plugin.json", "plugin.json"):      # mutation: point Codex at the Claude file
-            mutated = dict(entries)
-            mutated[name] = entries[name].replace(b"./codex-hooks/hooks.json", b"./hooks/hooks.json")
-            self.assertIn(name, violations(mutated))
+        name = ".codex-plugin/plugin.json"
+        mutated = dict(entries)                                         # mutation: Codex points at the Claude file
+        mutated[name] = entries[name].replace(b"./codex-hooks/hooks.json", b"./hooks/hooks.json")
+        self.assertIn(name, violations(mutated))
         cursor = json.loads(entries[".cursor-plugin/plugin.json"])
         mutated = dict(entries)                                         # mutation: Cursor points at the Claude file
         mutated[".cursor-plugin/plugin.json"] = json.dumps({**cursor, "hooks": "./hooks/hooks.json"}).encode()
@@ -797,9 +794,9 @@ class TeamCandidateTest(unittest.TestCase):
     def test_tree_manifest_descriptions_state_host_qualification_within_cowork_limits(self):
         _, entries = pack.unified_payload()
         for name in (".claude-plugin/plugin.json", ".codex-plugin/plugin.json",
-                     ".cursor-plugin/plugin.json", "plugin.json"):
+                     ".cursor-plugin/plugin.json"):
             description = json.loads(entries[name])["description"]
-            expected = pack.CODEX_DESCRIPTION if name in {".codex-plugin/plugin.json", "plugin.json"} else pack.TREE_DESCRIPTION
+            expected = pack.CODEX_DESCRIPTION if name == ".codex-plugin/plugin.json" else pack.TREE_DESCRIPTION
             self.assertEqual(expected, description, name)
             self.assertLessEqual(len(description), 200)
             self.assertTrue(description.isascii())
@@ -1078,7 +1075,7 @@ class PackagingContractMutationTest(unittest.TestCase):
     def test_style_block_copied_into_the_discipline_skill_is_red(self):
         block = pack.style_floor_block(self.source)
         path = "knowledge/skills/discipline/shode-house-discipline/SKILL.md"
-        entries = self.edit(path, "\n# ", "\n" + block + "\n# ")
+        entries = self.edit(path, "\n---\n\n", "\n---\n\n" + block + "\n")
         self.red(entries, f"{path}: carries a floor block outside")
 
     def test_ask_without_or_with_a_changed_block_is_red(self):

@@ -121,6 +121,9 @@ Penetration testing (OWASP ASVS, SAST/DAST/SCA, secret scan) is `secure`'s; `ver
 
 ## Process
 
+- For retries, inject transient and permanent failures separately at an isolated boundary.
+  Record attempts, delays through the last attempt and duplicate effects after a lost acknowledgement.
+
 1. Plan: critical path → coverage target ต่อ layer
 2. Design: G-W-T + fixture + mock boundary
 3. Implement: integration → E2E (bottom-up); coordinate SAST/SCA and pen test evidence with `secure` through the router

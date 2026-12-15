@@ -2,13 +2,11 @@
 
 📝 **Spec phase** สำหรับ: **$ARGUMENTS**
 
-Router style not active in this session → report `BLOCKED: team execution needs the router style (Claude Code)`; do not read the style file to act as the router.
-
 **Contents**
 
 - [Flag parsing (router step 0)](#flag-parsing-router-step-0)
 - [Step 0 — Triage (router)](#step-0--triage-router)
-- [Step 1 — Phase 1a Foundation (`plan` (requirements mode) ∥ `plan` (architecture mode) — TRUE parallel)](#step-1--phase-1a-foundation-plan-requirements-mode--plan-architecture-mode--true-parallel)
+- [Step 1 — Phase 1a Foundation (independent plans)](#step-1--phase-1a-foundation-independent-plans)
 - [Step 2 — Phase 1b Conditional Expand (Sequential — read 1a baseline)](#step-2--phase-1b-conditional-expand-sequential--read-1a-baseline)
 - [Step 3 — Phase Est (router + `plan` (architecture mode) — ถ้า `--estimate`)](#step-3--phase-est-router--plan-architecture-mode--ถ้า---estimate)
 - [Step 3.5 — Decompose (router + `plan` (requirements mode) — 🆕 v3.12, conditional)](#step-35--decompose-router--plan-requirements-mode---v312-conditional)
@@ -38,20 +36,24 @@ ARGS=$(echo "$ARGUMENTS" | sed -E 's/--stop|--estimate//g' | xargs)
 
 ## Step 0 — Triage (router)
 
-- Pick task in the confirmed tracker (read `<id>` ถ้ามี argument) หรือ create ใหม่ (feature, high priority) — harness contract; Markdown fallback
+- Resolve the supplied ID in the confirmed tracker and project. Keep its canonical ID
+  and record URL/path. Create or update records only with authority, including
+  decomposition and Markdown fallback. Otherwise propose changes in chat.
+- Use the confirmed evidence home for the bundle. Markdown filenames below use a
+  project-safe local key, never a raw URL or untrusted task ID.
 - Trigger detection:
   - **frontend trigger**? (touch UI/component/page/view/email/dashboard) → `design` เข้า Phase 1b
   - **business-rule trigger**? (money/policy/matching/booking/inventory/regulation) → `plan` with the matching domain reference เข้า Phase 1b
   - Pure infra/CLI/library? → skip 1b ทั้งคู่
 - Present relevant roster; reuse existing scope authorization. Ask only for unresolved scope/authority; report effort only when requested.
 
-## Step 1 — Phase 1a Foundation (`plan` (requirements mode) ∥ `plan` (architecture mode) — TRUE parallel)
+## Step 1 — Phase 1a Foundation (independent plans)
 
 Record the Phase 1a plan in the checkpoint (flags `stop=$STOP estimate=$ESTIMATE`; roster two fresh `shode-house:plan` spawns
-(requirements, architecture), parallel, independent scope; light cross-read at end, no mid-checkpoint), then dispatch
-each per `output-styles/shode-house.md` § Delegation
+(requirements, architecture), independent scope; light cross-read at end, no mid-checkpoint), then dispatch
+each via the common contract's host adapter. Run in parallel when capacity allows, otherwise serialize fresh workers.
 
-### `plan` (requirements mode) draft (parallel กับ `plan` (architecture mode))
+### `plan` (requirements mode) draft
 - BRD: objective, scope, stakeholder + RACI
 - User Stories + AC (Given-When-Then)
 - As-is / To-be process (Mermaid)
@@ -59,7 +61,7 @@ each per `output-styles/shode-house.md` § Delegation
 - RTM (BR → FR → test)
 - Assumption + open questions
 
-### `plan` (architecture mode) draft (parallel กับ `plan` (requirements mode))
+### `plan` (architecture mode) draft
 - C4 Context + Container
 - Tech stack + เหตุผล
 - NFR table
@@ -74,7 +76,7 @@ each per `output-styles/shode-house.md` § Delegation
 - (1 pass สั้น ๆ, ไม่ใช่ multi-round Coop)
 
 ### Sign-off + task note (compact)
-Post as a task note in the confirmed tracker:
+Prepare the task note. Post only with tracker write authority.
 ```
 ## Phase 1a — Foundation (`plan` (requirements mode) + `plan` (architecture mode))
 
@@ -118,9 +120,9 @@ The domain type reads the task (Phase 1a notes) → produces:
 - Compliance note **with Domain Evidence Protocol citation** (e.g., "PCI-DSS v4.0 Req 3.5.1")
 - ถ้า rule ขัด BRD ของ `plan` (requirements mode) → ping resolve ก่อน sign-off
 
-### Bundle → outputs/SPEC-<bd-id>.md
+### Bundle → outputs/SPEC-<local-key>.md
 ```markdown
-# SPEC: bd-<id> — [feature]
+# SPEC: <id> — [feature]
 
 ## 1. Business (`plan` (requirements mode), from 1a)
 [FR + Stories + AC + Process + RTM compact]
@@ -167,13 +169,13 @@ Task note:
 ## Step 3.5 — Decompose (router + `plan` (requirements mode) — 🆕 v3.12, conditional)
 
 **เข้าเมื่อ**: T-shirt รวม = **XL** · spec ครอบมากกว่า 1 module/service · หรือ AC เยอะจน 1 pipeline run ไม่จบ
-**ข้ามเมื่อ**: S/M ที่ 1 bd จบได้ (แตกแล้วจ่ายค่า coordination ฟรี ๆ)
+**ข้ามเมื่อ**: S/M ที่ 1 task จบได้ (แตกแล้วจ่ายค่า coordination ฟรี ๆ)
 
 ```
 โหลด `shode-house:decompose` skill → แตกจาก AC (ไม่ใช่จาก layer) → เช็คขนาด → wire blocking edge (create-then-wire 2 pass)
 → find ready tasks — verify (ต้องได้ ≥ 1 ใบ) → paste output
 ```
-Output: ชุด bd ที่มี edge + `parent-child` กลับไปหา bd เดิม (เป็น epic) — **แทนที่จะออกไปใบเดียว**
+Output: ชุด task ที่มี edge + `parent-child` กลับไปหา task เดิม (เป็น epic) — **แทนที่จะออกไปใบเดียว**
 
 ## Step 4 — Exit Gate (router)
 
@@ -189,7 +191,7 @@ Generate `outputs/00-proposal-summary.md`:
 
 ```
 ⏸️ cook spec --stop completed
-✅ outputs/SPEC-<bd-id>.md
+✅ outputs/SPEC-<local-key>.md
 ✅ outputs/00-proposal-summary.md
 ✅ outputs/04-estimation.md (ถ้า --estimate)
 
@@ -204,8 +206,8 @@ Generate `outputs/00-proposal-summary.md`:
 ✅ `design` artifact: Figma frame link + tokens.json + a11y checklist + state inventory
 ✅ `design`'s AC documented
 ✅ Domain (ถ้า trigger): regulation cite + business rule signed
-✅ outputs/SPEC-<bd-id>.md saved
-→ Unlock Phase 2 — frontier ใบเดียว: `cook implement bd-<id>` · frontier หลายใบ concrete + file-disjoint: `drain`
+✅ outputs/SPEC-<local-key>.md saved
+→ Unlock Phase 2 — frontier ใบเดียว: `cook implement <id>` · frontier หลายใบ concrete + file-disjoint: `drain`
 ```
 
 ### 🔄 Conversation-flow auto-handoff (router M2 classifier)
@@ -213,12 +215,12 @@ Generate `outputs/00-proposal-summary.md`:
 หลัง spec done ตรวจ authority ก่อน: ถ้าคำขอเดิมอนุญาต implementation แล้วให้ดำเนินต่อใน scope เดิม ตัวอย่างด้านล่างใช้กับ design-only engagement ที่ยังขาด implementation authority; the router suggests cook implement และ **classify user response** ตาม drift M2:
 
 ```
-the router asks: "spec ready (bd-<id>). พร้อม implement, รัน cook implement bd-<id> ต่อ?"
+the router asks: "spec ready (<id>). พร้อม implement, รัน cook implement <id> ต่อ?"
 
 User responses → M2 classify:
   "ลุยต่อ" / "เริ่ม implement" / "ok ทำต่อเลย" / "yes" / "ต่อ"
     → M2 = approve + next-phase
-    → router auto-invokes cook implement bd-<id> (no manual command typing)
+    → router auto-invokes cook implement <id> (no manual command typing)
 
   "ขอดู spec ก่อน" / "เดี๋ยว" / "wait" / "หยุดไว้"
     → M2 = status
@@ -226,7 +228,7 @@ User responses → M2 classify:
 
   "เปลี่ยน X" / "แก้ AC" / "redo spec"
     → M2 = spec-change
-    → router: reopen bd-<id> Phase 1a (`plan` revise per drift M5)
+    → router: reopen <id> Phase 1a (`plan` revise per drift M5)
 
   "skip `design`" / "ไม่ต้อง Phase 3a"
     → M2 = approve + scope-modify
@@ -253,7 +255,7 @@ User responses → M2 classify:
 
 ## Skill composition
 
-- After spec → `cook implement bd-<id>` (normal) หรือ STOP (`--stop`)
+- After spec → `cook implement <id>` (normal) หรือ STOP (`--stop`)
 - After estimation (user explicit ขอ) → ส่งต่อ `plan` (discover mode) สำหรับ opportunity sizing + user external report
 - เมื่อ Domain Evidence cite → invoke `shode-house:secure` skill ถ้า touch PII / payment / auth
 - `--stop --estimate` flags แทน `/spec-only` เดิม (ไม่มี alias เหลือ)

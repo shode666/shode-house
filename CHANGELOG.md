@@ -5,6 +5,16 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) + [Semver](http
 
 ## [Unreleased]
 
+## [4.4.0] — 2026-12-15
+
+- Reduce repeated context reads during implementation and review. Schedule independent reviewers within available worker slots and keep their verdicts separate.
+- Resume from the project's tracker or a local handoff. Recheck the criteria affected by changed evidence.
+
+- Share `/cook` workflow selection, review axes, and approval rules across Claude Code and Codex. Required independent acceptance stays blocked when its evidence is missing.
+- Record host capabilities before delegation and bind handoffs to the original acceptance criteria and exact artifact revisions.
+- Use the Codex-specific manifest in the main marketplace tree so Codex 0.155.1 can discover its three hooks. Keep the portable manifest in the Antigravity tree. A local synthetic provider verified trusted lifecycle and write-guard execution. Authenticated routing and GitHub upgrade qualification remain pending.
+- Check the generated marketplace `cook` entry against a 7,600-byte budget in CI.
+
 ## [4.3.1] — 2026-12-04
 
 - Offer choices on user questions, reconcile dependent outcomes on resume and surface known unattended-run restrictions early.
