@@ -4015,10 +4015,10 @@
       "old_fragment": "| Skill | When to load | Owner |\n|---|---|---|\n| **`shode-house-discipline`** § Project Evidence Protocol | เมื่อ claim \"ระบบทำ X\" หรือ \"regulation บังคับ Y\" หรือ \"perf p95 = Z\" | All claimers, Domain experts, `design`, `verify` (standards axis) |\n\nเพื่อ token saving: agent ยึด `shode-house-discipline` (mandatory) + § Project Evidence Protocol (when claiming); skill อื่นโหลดเฉพาะที่ใช้ — adopt iteratively",
       "replacement": "skills/workflow/cook/SKILL.md",
       "requires": [
-        "Project Evidence Protocol when making claims",
+        "Project Evidence Protocol when claiming facts",
         "Load other skills as needed"
       ],
-      "reason": "Keep the claim-evidence and conditional-loading rules in the entry in one line."
+      "reason": "Keep claim evidence and conditional skill loading mandatory in the root entry."
     },
     {
       "source": "skills/workflow/cook/SKILL.md",
@@ -4070,6 +4070,16 @@
         "verdict and evidence paths"
       ],
       "reason": "Illustrate a revision-bound external record and read-only review without implying test write authority."
+    },
+    {
+      "source": "skills/workflow/cook/SKILL.md",
+      "old_fragment": "Follow discipline's Project Evidence Protocol when making claims. Load other skills as needed.",
+      "replacement": "skills/workflow/cook/SKILL.md",
+      "requires": [
+        "Each agent must follow mandatory skill `shode-house-discipline` § Project Evidence Protocol when claiming facts.",
+        "Cite each claim (ระบบทำ X, regulation, perf p95). Load other skills as needed."
+      ],
+      "reason": "Keep the mandatory skill and concrete behaviour, regulatory and performance claims visible to every agent in the root entry when upgrading from 4.3.1."
     }
   ]
 }

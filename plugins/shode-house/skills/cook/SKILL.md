@@ -1,6 +1,6 @@
 ---
 name: cook
-description: Single entry to the Shode House team: consult, setup, spec, implement, review or resume, routed to the right workflow. Explaining or reviewing does not authorize edits.
+description: Routes Shode House team work. Explanation and review do not authorize edits.
 ---
 
 <!-- floor:style:begin -->
@@ -31,7 +31,8 @@ or diagnosis loads `../../knowledge/skills/discipline/shode-house-workflow/engin
 Use current code and directly related evidence. If a material decision needs
 the user's input, ask in the final response and end the turn.
 
-Follow discipline's Project Evidence Protocol when making claims. Load other skills as needed.
+Each agent must follow mandatory skill `shode-house-discipline` § Project Evidence Protocol when claiming facts.
+Cite each claim (ระบบทำ X, regulation, perf p95). Load other skills as needed.
 User/project/host instructions take precedence over plugin conventions.
 
 ## Fast path or full workflow (single owner)
