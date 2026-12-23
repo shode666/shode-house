@@ -33,8 +33,8 @@ import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-RELEASE_VERSION = "4.4.0"
-CANDIDATE_VERSION = "4.4.0"
+RELEASE_VERSION = "4.5.2"
+CANDIDATE_VERSION = "4.5.2"
 REPOSITORY_URL = "https://github.com/shode666/shode-house"
 APPROVED = ("build", "design", "operate", "plan", "secure", "verify")
 FABLE_PINNED = {"secure", "design"}
@@ -179,7 +179,7 @@ class RosterTest(unittest.TestCase):
         self.assertNotIn("local candidate", readme)
         self.assertNotIn(f"candidate-{RELEASE_VERSION}-orange.svg", readme_release)
         self.assertRegex(changelog_release,
-                         rf"(?m)^## \[{re.escape(RELEASE_VERSION)}\] — 2026-12-15$")
+                         rf"(?m)^## \[{re.escape(RELEASE_VERSION)}\] — 2026-12-23$")
         self.assertTrue(host_notes.startswith(f"# Shode House {CANDIDATE_VERSION} host notes\n"))
         self.assertNotIn("github.com/shode666/claude-skill-shode-house", readme)
 

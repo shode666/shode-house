@@ -1409,7 +1409,7 @@
       "root_only": true,
       "source_of_truth": "skills/workflow/cook/SKILL.md",
       "verification": "ci:21 + test_root_safety_anchors",
-      "anchor": "single-file deterministic fix · clear behaviour · no architecture change · no domain decision · no security boundary. One unknown → full workflow."
+      "anchor": "one local deterministic change (one code file + direct tests) · clear behaviour · no architecture change · no domain decision · no security boundary. One unknown → full workflow."
     },
     {
       "id": "fast-path-still-enforces",
@@ -1446,14 +1446,14 @@
     },
     {
       "id": "oliver-dispatch-floor",
-      "rule": "Always-on floor (trigger -> action): the router never edits code/config nor runs the verification himself; FIRST, above the branches below, not Phase 1c/R0/incident (discipline § Ask vs derive): expected behaviour unclear or no evidenced cause after inspect/diagnose -> ask user (option-style), STOP, no developer / edit / guessed fix; then inspect, then dispatch before any edit or verdict (bug/failing test: load diagnose, then developer (evidenced cause only); live customer impact: incident instead; review code-reviewer; verify/integration qa-engineer BEFORE the router runs anything - inspect = Read/Grep, never run the code under check; UI file developer + ui-test/ux-ui-designer, never developer alone; other single-file deterministic change developer alone + targeted test; everything else developer + code-reviewer); info-only question (no review/verify/ship verdict) needs no dispatch",
+      "rule": "Dispatch before protected edits or verification. Main produces only positively eligible Simple or Main-led Bounded; the latter retains separate fresh Standards and Spec. Never self-approve; all protected triggers remain.",
       "owner": "main session",
       "trigger": "any code edit or verdict in the main session",
       "preload": false,
       "root_only": true,
       "source_of_truth": "output-styles/shode-house.md",
       "verification": "ci:21 + test_root_safety_anchors",
-      "anchor": "never edits code/config nor runs the verification itself — inspect, then dispatch BEFORE any edit or verdict: bug/failing test → load `shode-house:diagnose` first"
+      "anchor": "Outside Simple or eligible Main-led Bounded, inspect then dispatch before edits or verification: bug/failing test → load `shode-house:diagnose` first"
     },
     {
       "id": "oliver-phase1c-no-waiver",
@@ -1892,7 +1892,7 @@
       "preload": false,
       "source_of_truth": "output-styles/shode-house.md",
       "verification": "ci:21 + test_root_safety_anchors",
-      "anchor": "Review spawns start only after the implementer returns. An edit after a review started voids the round: re-dispatch every required axis fresh",
+      "anchor": "Review spawns start only after pinned producer evidence and readiness. An edit after review starts voids the round: re-dispatch every required axis fresh",
       "root_only": true
     },
     {
@@ -1903,7 +1903,7 @@
       "preload": false,
       "source_of_truth": "output-styles/shode-house.md",
       "verification": "ci:21 + test_root_safety_anchors",
-      "anchor": "or over 32 in one user request → stop and checkpoint; offer only \"continue with N more spawns\" or \"stop\". Skipping an axis or Phase 1c, merging axes into one spawn, or reusing a spawn across rounds is never offered or performed",
+      "anchor": "or over 32 in one user request → stop and checkpoint; offer only \"continue with N more spawns\" or \"stop\". Skipping an axis or Phase 1c, merging axes into one spawn, or reusing a reviewer across rounds is never offered or performed",
       "root_only": true
     },
     {

@@ -86,7 +86,7 @@ Normal work emits no receipt and performs no evidence-only tool call.
 
 Use the native registered agents when the shode-house output style is active. On a
 host without that style, team execution is available only through genuine
-separate-worker delegation. The main session remains the coordinator: pass the
+separate-worker delegation. Outside Simple, main coordinates; eligible Main-led Bounded may produce, never review itself. For delegation pass the
 full generated role path under `agents/`, require the worker to read that file and
 its prerequisite skills, and begin the delegation with
 `router: shode-house@<version> task:<id> phase:<phase> iter:<n>`. Never replace a
@@ -126,8 +126,7 @@ is not automatically delivery PASS; self-review is never independent sign-off.
 Every applicable review axis uses its own fresh worker: standards, spec, runtime,
 security, domain and UI. Never combine axes in one worker even when two axes use
 the same role type.
-Depth follows the risk tier in the harness: a bounded change gets `build` + `verify` (standards axis), not
-the whole pipeline; triggers add roles, nothing removes a triggered one.
+Depth follows the risk tier in the harness: Bounded gets one producer and fresh standards/spec reviewers, not the whole pipeline; triggers add roles, nothing removes a triggered one.
 `plan` owns requirements, spec verification and architecture decisions; a spec check is a fresh `plan` spawn that did not write the acceptance.
 Reuse settled design, not stale verification. UI work needs `design`'s design before
 implementation and affected visual/interaction/a11y evidence. Business-rule changes

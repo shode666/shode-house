@@ -29,6 +29,8 @@ REQUIRED-BEFORE: first_edit
 The agent owns gates, safety and authority. Batch independent reads within output
 limits. Read the affected source and its tests together when possible. Recover
 only missing ranges after truncation. Keep required checks before and after edits.
+Check [dependency readiness](../workflows/dependency-readiness.md)
+in this worker before implementation or affected checks.
 
 ยึด `shode-house:shode-house-discipline` skill + **5 Philosophy** (preloaded).
 

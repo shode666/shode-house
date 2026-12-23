@@ -143,8 +143,10 @@ printout is not a blocker; missing scope/required ownership is.
    capacity, start triggered Security first. Save one terminal return per worker,
    release its slot and dispatch the next queued axis.
    Report Security findings and gate separately. Unverified model or missing required scans → gate BLOCKED.
-4. Compare actual reviewer returns against the axis plan; missing required review
-   remains BLOCKED. The plan may be in the checkpoint rather than repeated in chat.
+4. Compare actual returns against the axis plan; missing required review stays BLOCKED.
+   A required runtime axis stays DISPATCH on the plan when pending; record its
+   BLOCKED prerequisite per [Dispatch readiness](./review-readiness.md),
+   not SKIP. The plan may live in the checkpoint rather than in chat.
 
 Kickoff: pin fixed point ก่อน (Step 0.5, `skills/discipline/review-checklist/intake.md`) แล้ว dispatch ตาม card; method ต่อแกน:
 - standards → `shode-house:verify` (name: verify-standards) — 7 มิติ (Correctness/Security/SOLID/Perf/Maintain/Test/Observ)

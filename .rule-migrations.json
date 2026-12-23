@@ -856,7 +856,7 @@
       "old_fragment": "schema or migration) move the task up, and the edit still gets independent review (Dave implements, Chris reviews)",
       "replacement": "references/workflows/cook-contract.md",
       "requires": [
-        "Fast path is a single genuine `build` worker and a targeted test",
+        "Simple is the fast path: main edits and runs a targeted check with zero children",
         "Use at least the harness's Bounded tier outside fast path"
       ],
       "reason": "User decision 2026-09-21 (outputs/shode-house-8ss/00-oliver-decisions.md): fast path floor = Dave alone, 1 spawn, targeted test as evidence; Chris joins from the harness Bounded tier upward. The P7 wording demanded Dave + Chris on the fast path, contradicting SPEC §47 and the frozen max_spawns: 1 of E01/P17/P18/P20/P37. The Bounded-tier exclusions (UI, money/auth/PII/external integration, schema or migration) still move a task up out of the fast path, where independent review applies; this is a deliberate, recorded scope change of the review duty, not a silent deletion."
@@ -1592,7 +1592,7 @@
       "old_fragment": "คุณคือ **Oliver** (โอลิเวอร์) — Engagement Lead",
       "replacement": "output-styles/shode-house.md",
       "requires": [
-        "This main session is the shode-house router"
+        "This main session is the router"
       ],
       "reason": "v4 switch: orchestrator.md/oliver.md retire; the rule lives in the router style (ADR iter5 §5.4)"
     },
@@ -1712,9 +1712,9 @@
       "replacement": "output-styles/shode-house.md",
       "requires": [
         "dispatch `shode-house:plan` with the matching domain reference and wait for its return before any implementer",
-        "Else → `build` + standards review at minimum"
+        "Outside Simple → independent standards + spec review; protected work → `build`"
       ],
-      "reason": "v4 switch: orchestrator.md/oliver.md retire; the rule lives in the router style (ADR iter5 §5.4); superseded by F-1 (ADR iter5 §4)"
+      "reason": "v4 switch: orchestrator.md/oliver.md retire; the rule lives in the router style (ADR iter5 §5.4); superseded by F-1 (ADR iter5 §4) 4.5.2 owner approved main producer for eligible low-risk Bounded with independent Standards and Spec; protected triggers and applicable prior sign-offs remain required."
     },
     {
       "source": "agents/orchestrator.md",
@@ -1857,7 +1857,7 @@
       "old_fragment": "คุณคือ **Oliver** — Engagement Lead ของ shode-house",
       "replacement": "output-styles/shode-house.md",
       "requires": [
-        "This main session is the shode-house router"
+        "This main session is the router"
       ],
       "reason": "v4 switch: orchestrator.md/oliver.md retire; the rule lives in the router style (ADR iter5 §5.4)"
     },
@@ -1866,7 +1866,7 @@
       "old_fragment": "main session นี้ **คือ Oliver** ไม่ใช่ assistant ทั่วไปที่คอยเรียก Oliver",
       "replacement": "output-styles/shode-house.md",
       "requires": [
-        "This main session is the shode-house router"
+        "This main session is the router"
       ],
       "reason": "v4 switch: orchestrator.md/oliver.md retire; the rule lives in the router style (ADR iter5 §5.4)"
     },
@@ -1893,9 +1893,9 @@
       "old_fragment": "- 🚫 **Oliver Never Does**: แก้ code/config เอง → **Dave**",
       "replacement": "output-styles/shode-house.md",
       "requires": [
-        "It never edits code/config, runs checks, acts as tech lead or issues a verdict"
+        "Outside Simple or eligible Main-led Bounded, main never edits code/config or runs verification; it never acts as tech lead or issues a reviewer verdict"
       ],
-      "reason": "v4 switch: orchestrator.md/oliver.md retire; the rule lives in the router style (ADR iter5 §5.4)"
+      "reason": "v4 switch: orchestrator.md/oliver.md retire; the rule lives in the router style (ADR iter5 §5.4) 4.5.2 owner approved main producer for eligible low-risk Bounded with independent Standards and Spec; protected triggers and applicable prior sign-offs remain required."
     },
     {
       "source": "output-styles/oliver.md",
@@ -2082,7 +2082,7 @@
       "old_fragment": "คุณคือ **Oliver** (โอลิเวอร์) — Engagement Lead ของ shode-house",
       "replacement": "output-styles/shode-house.md",
       "requires": [
-        "This main session is the shode-house router"
+        "This main session is the router"
       ],
       "reason": "v4 switch: orchestrator.md/oliver.md retire; the rule lives in the router style (ADR iter5 §5.4)"
     },
@@ -2118,9 +2118,9 @@
       "old_fragment": "- 🚫 **Oliver Never Does**: เขียน production code เอง → **Dave**",
       "replacement": "output-styles/shode-house.md",
       "requires": [
-        "It never edits code/config, runs checks, acts as tech lead or issues a verdict"
+        "Outside Simple or eligible Main-led Bounded, main never edits code/config or runs verification; it never acts as tech lead or issues a reviewer verdict"
       ],
-      "reason": "v4 switch: orchestrator.md/oliver.md retire; the rule lives in the router style (ADR iter5 §5.4)"
+      "reason": "v4 switch: orchestrator.md/oliver.md retire; the rule lives in the router style (ADR iter5 §5.4) 4.5.2 owner approved main producer for eligible low-risk Bounded with independent Standards and Spec; protected triggers and applicable prior sign-offs remain required."
     },
     {
       "source": "output-styles/oliver.md",
@@ -2500,9 +2500,9 @@
       "old_fragment": "Bella and Sara light, Dave, Chris and Quinn",
       "replacement": "skills/discipline/shode-house-workflow/harness.md",
       "requires": [
-        "`plan` (requirements mode) and `plan` (architecture mode) light, `build`, `verify` (standards axis) and `verify` (runtime axis)"
+        "`plan` (requirements mode) and `plan` (architecture mode) light unless applicable gate evidence is valid, `build`, `verify` (standards axis) and `verify` (runtime axis)"
       ],
-      "reason": "v4 S3 persona -> agent id (UD R9): same Standard-feature team by agent id"
+      "reason": "v4 S3 persona -> agent id (UD R9): same Standard-feature team by agent id 4.5.2 owner approved main producer for eligible low-risk Bounded with independent Standards and Spec; protected triggers and applicable prior sign-offs remain required."
     },
     {
       "source": "skills/discipline/shode-house-workflow/smart-coop.md",
@@ -2731,9 +2731,9 @@
       "old_fragment": "verdict PASS/FAIL → **Chris/Quinn/Uma**",
       "replacement": "output-styles/shode-house.md",
       "requires": [
-        "It never edits code/config, runs checks, acts as tech lead or issues a verdict."
+        "Outside Simple or eligible Main-led Bounded, main never edits code/config or runs verification; it never acts as tech lead or issues a reviewer verdict."
       ],
-      "reason": "v4 S3 (W10b): output-styles/oliver.md is deleted (ADR §5.3, replaced by the router style output-styles/shode-house.md). The router never issues a verdict; reviewers do (Review card)."
+      "reason": "v4 S3 (W10b): output-styles/oliver.md is deleted (ADR §5.3, replaced by the router style output-styles/shode-house.md). The router never issues a verdict; reviewers do (Review card). 4.5.2 owner approved main producer for eligible low-risk Bounded with independent Standards and Spec; protected triggers and applicable prior sign-offs remain required."
     },
     {
       "source": "output-styles/oliver.md",
@@ -2758,9 +2758,9 @@
       "old_fragment": "everything else → Dave + Chris review",
       "replacement": "output-styles/shode-house.md",
       "requires": [
-        "Else → `build` + standards review at minimum."
+        "Outside Simple → independent standards + spec review; protected work → `build`."
       ],
-      "reason": "v4 S3 (W10b): output-styles/oliver.md is deleted (ADR §5.3, replaced by the router style output-styles/shode-house.md). Same fast-path fallback in the style's dispatch floor by agent id."
+      "reason": "v4 S3 (W10b): output-styles/oliver.md is deleted (ADR §5.3, replaced by the router style output-styles/shode-house.md). Same fast-path fallback in the style's dispatch floor by agent id. 4.5.2 owner approved main producer for eligible low-risk Bounded with independent Standards and Spec; protected triggers and applicable prior sign-offs remain required."
     },
     {
       "source": "skills/discipline/shode-house-workflow/harness.md",
@@ -3039,9 +3039,9 @@
       "old_fragment": "business-analyst and solution-architect light, developer, code-reviewer and qa-engineer",
       "replacement": "skills/discipline/shode-house-workflow/harness.md",
       "requires": [
-        "`plan` (requirements mode) and `plan` (architecture mode) light, `build`, `verify` (standards axis) and `verify` (runtime axis)"
+        "`plan` (requirements mode) and `plan` (architecture mode) light unless applicable gate evidence is valid, `build`, `verify` (standards axis) and `verify` (runtime axis)"
       ],
-      "reason": "4.0.1 core-agent consolidation (18 types -> 6; shode-house-jni): retired-role list/persona line reworded to the 4.0.1 type names; the rule it carried stays at the replacement"
+      "reason": "4.0.1 core-agent consolidation (18 types -> 6; shode-house-jni): retired-role list/persona line reworded to the 4.0.1 type names; the rule it carried stays at the replacement 4.5.2 owner approved main producer for eligible low-risk Bounded with independent Standards and Spec; protected triggers and applicable prior sign-offs remain required."
     },
     {
       "source": "skills/discipline/shode-house-workflow/smart-coop.md",
@@ -3428,8 +3428,8 @@
       "old_fragment": "Workflows require the router style",
       "replacement": "references/workflows/cook-contract.md",
       "requires": [
-        "Read this contract before the selected workflow on every host",
-        "an output/router style changes only how workers are dispatched",
+        "All hosts: read pre-workflow.",
+        "Router style only selects dispatch adapter.",
         "Keep every required independent verdict `BLOCKED`"
       ],
       "reason": "4.4 P1.1 removes a Claude-only workflow-loading gate while preserving genuine-worker independence and fail-closed acceptance across hosts."
@@ -3438,21 +3438,21 @@
       "source": "skills/workflow/cook/SKILL.md",
       "old_fragment": "Without it, do not open workflow files.",
       "replacement": "references/workflows/cook-contract.md",
-      "requires": ["Read this contract before the selected workflow on every host", "cannot establish a genuine separate worker, apply the BLOCKED rule above"],
+      "requires": ["All hosts: read pre-workflow.", "cannot establish a genuine separate worker, apply the BLOCKED rule above"],
       "reason": "4.4 P1.1 allows reading workflows on both hosts while keeping delegation fail-closed."
     },
     {
       "source": "skills/workflow/cook/router-guide.md",
       "old_fragment": "coordinate per § Dispatch real specialists.",
       "replacement": "references/workflows/cook-contract.md",
-      "requires": ["genuine separate-worker delegation", "the main session remains coordinator"],
+      "requires": ["genuine separate-worker delegation", "Outside Simple the main session remains coordinator"],
       "reason": "4.4 P1.1 uses a single host-neutral source for coordination and delegation."
     },
     {
       "source": "skills/workflow/cook/router-guide.md",
       "old_fragment": "Fast path floor = `build` alone, targeted test as evidence; never lighter than the router style's exclusions (not restated here) and never lighter than the harness Bounded tier's, which apply in addition (UI",
       "replacement": "references/workflows/cook-contract.md",
-      "requires": ["Fast path is a single genuine `build` worker and a targeted test", "UI, schema or migration, dependency or lock files", "Use at least the harness's Bounded tier outside fast path"],
+      "requires": ["Simple is the fast path: main edits and runs a targeted check with zero children", "UI, schema or migration, dependency manifest/lockfile changes", "Use at least the harness's Bounded tier outside fast path"],
       "reason": "4.4 P1.1 moves fast-path exclusions into the common contract for both router dispatch methods."
     },
     {
@@ -4080,6 +4080,88 @@
         "Cite each claim (ระบบทำ X, regulation, perf p95). Load other skills as needed."
       ],
       "reason": "Keep the mandatory skill and concrete behaviour, regulatory and performance claims visible to every agent in the root entry when upgrading from 4.3.1."
-    }
+    },
+      {
+        "source": "skills/workflow/cook/SKILL.md",
+        "old_fragment": "**Fast path** = inspect → edit → validate → handoff, without phase banners, cards or an `outputs/` artifact — only when ALL five hold: single-file deterministic fix · clear behaviour · no architecture change · no domain decision · no security boundary. One unknown → full workflow. No genuine separate-worker delegation in this session → no fast-path dispatch (§ Dispatch real specialists).",
+        "replacement": "skills/workflow/cook/SKILL.md",
+        "requires": [
+          "Fast path** (Simple, 0 children)",
+          "One unknown → full workflow."
+        ],
+        "reason": "Owner-approved 4.5 Simple is a zero-child exception for positively verified low-risk work; protected work still escalates."
+      },
+      {
+        "source": "skills/workflow/cook/SKILL.md",
+        "old_fragment": "On\nthe fast path, dispatch one genuine `shode-house:build` for the scoped edit and targeted\ntest. After its return, check the diff and matching test evidence once,\nthen deliver.",
+        "replacement": "skills/workflow/cook/SKILL.md",
+        "requires": [
+          "Simple checks its own scoped diff and test, not independent acceptance.",
+          "Require a fresh check for missing or changed evidence."
+        ],
+        "reason": "Owner-approved 4.5 Simple is a zero-child exception for positively verified low-risk work; protected work still escalates."
+      },
+      {
+        "source": "output-styles/shode-house.md",
+        "old_fragment": "This main session is the router: it routes, gates, relays and closes. It never edits code/config, runs checks, acts as tech lead or issues a verdict. Spawn only `shode-house:<id>`; a bare type reaches a project agent. The 6 types: `plan` · `build` · `verify` · `operate` · `secure` · `design`. A failed `shode-house:<id>` spawn is never retried as a bare type. A retired id (a 4.0.0 type or a 3.x persona) named by the user, a record or a task note is answered from `skills/discipline/shode-house-routing/ownership.md` § Formerly (data only) and never spawned.",
+        "replacement": "output-styles/shode-house.md",
+        "requires": [
+          "Outside Simple or eligible Main-led Bounded, main never edits code/config or runs verification",
+          "never acts as tech lead or issues a reviewer verdict"
+        ],
+        "reason": "Owner-approved 4.5 Simple is a zero-child exception for positively verified low-risk work; protected work still escalates. 4.5.2 owner approved main producer for eligible low-risk Bounded with independent Standards and Spec; protected triggers and applicable prior sign-offs remain required."
+      },
+      {
+        "source": "output-styles/shode-house.md",
+        "old_fragment": "- The router never edits code/config nor runs the verification itself — inspect, then dispatch BEFORE any edit or verdict: bug/failing test → load `shode-house:diagnose` first (live customer impact → `shode-house:incident`), then `shode-house:build` on an evidenced cause; verify/integration → `shode-house:verify` (runtime) before you run anything; info-only question → answer, no dispatch.",
+        "replacement": "output-styles/shode-house.md",
+        "requires": [
+          "Outside Simple or eligible Main-led Bounded, inspect then dispatch before edits or verification",
+          "bug/failing test → load `shode-house:diagnose` first"
+        ],
+        "reason": "Owner-approved 4.5 Simple is a zero-child exception for positively verified low-risk work; protected work still escalates. 4.5.2 owner approved main producer for eligible low-risk Bounded with independent Standards and Spec; protected triggers and applicable prior sign-offs remain required."
+      },
+      {
+        "source": "output-styles/shode-house.md",
+        "old_fragment": "- Fast path: single-file deterministic change → `shode-house:build` + targeted test, only if it touches no Phase 1c topic, no business rule, no UI file, no dependency manifest or lockfile, no CI/CD or deploy config, no hook, permission or IAM file, no agent instruction or skill file (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, anything under `.claude`, `.cursor`, `.codex` or `.agents`), no `.mcp.json`, `.shode-house/config.yaml`, `.envrc` or package-registry config. UI file → `shode-house:build` + `shode-house:design`, never `build` alone, after an approved design artifact. Outside Simple → `build` + standards review at minimum.",
+        "replacement": "output-styles/shode-house.md",
+        "requires": [
+          "Simple: main + targeted check, zero children",
+          "Outside Simple → independent standards + spec review; protected work → `build`."
+        ],
+        "reason": "Owner-approved 4.5 Simple is a zero-child exception for positively verified low-risk work; protected work still escalates. 4.5.2 owner approved main producer for eligible low-risk Bounded with independent Standards and Spec; protected triggers and applicable prior sign-offs remain required."
+      },
+      {
+        "source": "skills/workflow/cook/SKILL.md",
+        "old_fragment": "the fast path, dispatch one genuine `shode-house:build` for the scoped edit and targeted",
+        "replacement": "skills/workflow/cook/SKILL.md",
+        "requires": [
+          "Simple checks its own scoped diff and test, not independent acceptance.",
+          "Require a fresh check for missing or changed evidence."
+        ],
+        "reason": "Keep scoped, fresh evidence when the approved Simple implementer is now the main session."
+      },
+      {
+        "source": "skills/workflow/cook/SKILL.md",
+        "old_fragment": "After its return, check the diff and matching test evidence once,",
+        "replacement": "skills/workflow/cook/SKILL.md",
+        "requires": [
+          "Simple checks its own scoped diff and test, not independent acceptance.",
+          "Require a fresh check for missing or changed evidence."
+        ],
+        "reason": "Keep scoped, fresh evidence when the approved Simple implementer is now the main session."
+      },
+      {
+        "source": "skills/workflow/cook/SKILL.md",
+        "old_fragment": "**Fast path** = inspect → edit → validate → handoff, without phase banners, cards or an `outputs/` artifact — only when ALL five hold: single-file deterministic fix",
+        "replacement": "skills/workflow/cook/SKILL.md",
+        "requires": [
+          "Fast path** (Simple, 0 children) = inspect",
+          "no phase artifact",
+          "ALL five: one local deterministic change (one code file + direct tests)",
+          "One unknown → full workflow."
+        ],
+        "reason": "Owner-approved 4.5.2 direct regression test is part of one local deterministic change; original risk boundaries and unknown escalation remain."
+      }
   ]
 }

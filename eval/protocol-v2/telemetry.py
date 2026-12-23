@@ -6,38 +6,59 @@ def count(value):
 
 
 def usage(host, records, expected_scopes):
-    """Return inclusive input, cache read and output totals, or None for unknown.
+    """Return the historical (inclusive input, cache read, output) projection."""
+    details = usage_breakdown(host, records, expected_scopes)
+    if details is None:
+        return None
+    return tuple(details["totals"][key] for key in ("input", "cache_read", "output"))
 
-    The trusted collector must exclude overlapping summaries and establish the
-    complete scope roster independently of whichever counters were present.
+
+def usage_breakdown(host, records, expected_scopes):
+    """Preserve normalized counters by scope; None means incomplete or invalid.
+
+    The collector must independently establish a complete, disjoint scope
+    roster (including children and retries). Scope IDs alone cannot detect
+    distinct records whose underlying requests overlap.
     """
     if host not in ("claude", "codex") or not expected_scopes or not isinstance(records, list):
         return None
-    scopes = set()
-    input_total = cache_total = output_total = 0
+    by_scope = {}
     for row in records:
         if not isinstance(row, dict):
             return None
         scope = row.get("scope")
-        if not isinstance(scope, str) or scope not in expected_scopes or scope in scopes:
+        if not isinstance(scope, str) or scope not in expected_scopes or scope in by_scope:
             return None
         raw_input, cached, output = (row.get(key) for key in ("input", "cache_read", "output"))
         if not all(map(count, (raw_input, cached, output))):
             return None
+        creation = None
         if host == "claude":
             creation = row.get("cache_creation")
             if not count(creation):
                 return None
-            raw_input += creation + cached
-        elif cached > raw_input:
+            uncached = raw_input
+            inclusive = raw_input + creation + cached
+        else:
+            if cached > raw_input:
+                return None
+            inclusive = raw_input
+            uncached = raw_input - cached
+        reasoning = row.get("reasoning")
+        if reasoning is not None and (not count(reasoning) or reasoning > output):
             return None
-        scopes.add(scope)
-        input_total += raw_input
-        cache_total += cached
-        output_total += output
-    if scopes != expected_scopes:
+        by_scope[scope] = dict(
+            input=inclusive, uncached_input=uncached, cache_read=cached,
+            cache_creation=creation, output=output, reasoning=reasoning,
+            total=inclusive + output,
+        )
+    if by_scope.keys() != expected_scopes:
         return None
-    return input_total, cache_total, output_total
+    totals = {}
+    for key in ("input", "uncached_input", "cache_read", "cache_creation", "output", "reasoning", "total"):
+        values = [row[key] for row in by_scope.values()]
+        totals[key] = None if None in values else sum(values)
+    return {"totals": totals, "by_scope": by_scope}
 
 
 def latency(start_ms, terminal_ms, outcome):

@@ -101,7 +101,33 @@ Evidence pinned before implementation at HEAD `7983e70fb115b7d62729551401e7bfbee
 
 `telemetry.usage` accepts an independently established set of disjoint turn/worker scope IDs. It sums inclusive input, cache read and output. Claude inclusive input is uncached input plus cache creation plus cache read. Codex inclusive input already includes its cache-read subset. Duplicate scopes, extra summaries, missing counters or incomplete coverage produce unknown. A collector must resolve turn summaries versus item and worker counters before calling this function. `telemetry.latency` uses start and terminal timestamps from one clock and preserves the terminal outcome, including timeout.
 
-Offline verification: `python3 -B -m unittest discover -s eval/protocol-v2 -v` passed five tests, including 17 worker subcases, eight usage checks and five latency checks. The first worker regression run failed on the absent implementation. The normalized inputs are synthetic. Native adapters, event identity and scope provenance, review verdicts and axes, first-response timing, per-component usage reporting, and end-to-end quality and safety scoring remain open.
+For new accounting, `telemetry.usage_breakdown` returns the same validated
+totals plus per-scope counters. It preserves Claude cache creation separately
+from uncached input and cache reads. Codex does not report a separate creation
+bucket in this normalized schema; it is unknown, not zero. Optional reasoning
+is a subset of output, never an extra charge or extra processed tokens. If one
+required scope omits reasoning, the overall reasoning total is unknown even
+when output and total are valid. Total processed tokens = inclusive input +
+output. The collector must retain the main/child role mapping, reconcile
+request identity and cumulative vs delta counters, and include all retries and
+failed workers that incurred usage; this function cannot reconstruct that from
+scope names. Incomplete task coverage is unscorable.
+
+For API-equivalent cost, compute per request with the pinned served-model rate
+and billing tier: sum each known input/output bucket multiplied by its matching
+rate per million, then divide by one million. Claude cache writes may require
+distinct TTL rates; this aggregate does not provide TTL or served model and
+must not be used to claim an exact price if those are unavailable. Codex pricing
+uses uncached input, cache read and total output; do not charge reasoning twice.
+Cost per successful task = cost of all attempts (including failures/timeouts/
+retries, each counted once) ÷ successful tasks under the same acceptance
+criteria. With no successful tasks, or an incomplete numerator, this metric
+is undefined. Actual charges and subscription quota are separate measures;
+report quota only from comparable, uncontaminated observed meters in the same
+window, not from token ratios or API prices.
+
+
+At the initial worker and telemetry milestone, the offline suite passed five tests, including 17 worker subcases, eight usage checks and five latency checks. The first worker regression run failed on the absent implementation. Those were synthetic fixtures, not native run evidence. To run the current offline suite, use `python3 -B -m unittest discover -s eval/protocol-v2 -v`. Native adapters, raw event identity, disjoint scope provenance and completeness, first-response timing, and end-to-end quality and safety scoring remain open.
 
 ## Qualification gates milestone
 

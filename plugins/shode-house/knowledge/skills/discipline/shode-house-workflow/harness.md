@@ -73,9 +73,9 @@ to implement. An authorized 'start' continues without another command.
 
 Verification depth follows risk, not habit. Bounded change (XS/S per routing, existing
 tests, no UI, no money/auth/PII/external integration, no schema or migration): `build`
-implements, `verify` (standards axis) reviews; `verify` (runtime axis) joins only when the change crosses a process, network
+implements unless Main-led Bounded is eligible per cook contract; `verify` (standards axis) reviews; `verify` (runtime axis) joins only when the change crosses a process, network
 or storage boundary; `plan` (requirements mode) (spec axis) is dispatched on every review round; with no spec source it returns `BLOCKED: no-spec` (never SKIP); it re-reads acceptance when acceptance changed. Standard feature:
-`plan` (requirements mode) and `plan` (architecture mode) light, `build`, `verify` (standards axis) and `verify` (runtime axis). Multi-phase, cross-team, deployment or
+`plan` (requirements mode) and `plan` (architecture mode) light unless applicable gate evidence is valid, `build`, `verify` (standards axis) and `verify` (runtime axis). Multi-phase, cross-team, deployment or
 migration: full runbook through the router. Triggers (UI → `design`, business rule →
 domain expert, auth/session/PII/money/external integration/webhook/file upload/AI agent → `secure`;
 canonical list = SKILL.md § Phase 1c) add roles at any tier; nothing
@@ -132,8 +132,11 @@ It feeds the next release; it is not a ceremony and needs no user reply.
 
 Before an external effect, record its intent, destination, stable operation key and
 parameters, authorization and pending status. Afterward record the authoritative
-receipt/result. A timeout or interruption is UNKNOWN, not failure or success. Resume
-by reading the current checkpoint and artifacts first. Reconcile UNKNOWN operations
+receipt/result. A timeout or interruption is UNKNOWN, not failure or success. Resume from the compact current row in the existing checkpoint: phase, source and
+acceptance pins, gate status/evidence refs, active owners, blockers and next action.
+Check the pins against current state; open referenced evidence for missing, changed
+or uncertain entries. The row is a locator, not authority or acceptance.
+Reconcile UNKNOWN operations
 through authorized read-only evidence before retrying; never use a new key to bypass
 uncertainty. If lookup or idempotency is unavailable, hold the affected action and
 ask for the missing authority/info, not blind permission to repeat it.

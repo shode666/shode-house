@@ -259,7 +259,8 @@ class CookSurfaceTest(unittest.TestCase):
                 handoff = entries["knowledge/skills/discipline/shode-house-discipline/handoff.md"].decode()
                 self.assertIn("Reuse already loaded, unchanged references in this context", cook)
                 self.assertIn("ask in the final response and end the turn", cook)
-                self.assertIn("dispatch one genuine `shode-house:build` for the scoped edit and targeted", cook)
+                self.assertIn("Simple, 0 children", cook)
+                self.assertIn("not independent acceptance", cook)
                 self.assertIn("same diff, acceptance and environment", handoff)
                 self.assertIn("reviewers still open their required original sources", handoff)
 

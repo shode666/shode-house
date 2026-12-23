@@ -20,7 +20,17 @@ continue-until · stop-when · validation scope → `shode-house-deliverable` §
 
 ### 0. UI Precondition Check (router — 🔴 auto-trigger)
 
-ก่อน delegate ไป `shode-house:build` — the router ตรวจ:
+Before any dispatch or repair, apply [dispatch readiness](./review-readiness.md).
+**Producer eligibility:** Main-led Bounded is the default for settled, local,
+testable XS/S work meeting the Simple exclusions but needing independent review
+or a few cohesive files. Require pinned acceptance, explicit scope, no unresolved
+design, protected trigger or overlapping writer. New product behavior,
+architecture, domain, UI, process/network/storage boundary, migration, dependency
+mutation or Phase 1c triggers are not Main-led. Unknown → hold/escalate.
+Main follows Context/Plan/Implement/Smoke including build method, dependency
+and scope rules, then fresh independent Standards and Spec; never self-approve.
+Otherwise keep Build. Do not dispatch a Dev solely for ceremony.
+
 
 **🔴 Auto-trigger Phase 3a detection (บังคับ Bash check)**:
 ```bash
@@ -58,19 +68,29 @@ this task using its recorded scope; do not count unrelated user edits as `build`
 ### 2. Plan (`build` present)
 
 - Files ที่จะแตะ (Scope Contract format: IN/OUT/Files/Stop/Echo)
-- Dependencies ใหม่
+- Dependencies ใหม่: distinguish [locked restore from dependency changes](./dependency-readiness.md) before widening scope.
 - Migration plan (ถ้า schema change)
 - Open questions
 - → the router ตรวจเทียบสิทธิ์กับ scope เดิม; ถ้า user สั่ง implement แล้วให้ดำเนินต่อ ไม่ขออนุมัติ file plan ซ้ำ ขอ user เฉพาะ policy, scope ใหม่ หรือผลกระทบที่ยังไม่อนุญาต
 
 ### 3. Implement (`build` — Phase 2)
 
+- The existing implementer checks [dependency readiness](./dependency-readiness.md) before implementation or affected checks; report environment BLOCKED separately from implementation or test failure.
+- Run the earliest executable-slice checks in Step 4 before expanding dependent work.
 - Follow project convention + `design`'s wireframe + design tokens (ห้าม hardcode)
 - Money → Decimal/integer (ห้าม float)
-- Parallel `build`#1/#2 ถ้า truly independent files (Scope Contract enforce no overlap)
+- Parallel `build`#1/#2 only for independently testable slices with non-overlapping scope and demonstrated benefit (Scope Contract); otherwise one producer.
 - Commit only when authorized; if committing, use Conventional Commits + task ref (`feat(...): ... [bd:42]`). Otherwise record the source revision and uncommitted diff/artifact evidence.
 
 ### 4. Smoke Test (`build`) — 🔴 screenshot mandatory ถ้า frontend
+
+Run the existing smallest applicable locked compile/type/lint/test check at
+the first executable slice; for an affected process, network or storage
+boundary, attempt authorized real service startup/readiness at that slice.
+Record command, environment, exit status and failure category (code, environment
+or unresolved). Repair in the same owner context before expanding dependent
+work. Repeat every affected required check on the final pin; early smoke does
+not replace final gates or independent acceptance.
 
 - Start server + curl happy path → paste 200
 - Lint + type + unit pass → paste output
@@ -116,10 +136,10 @@ Verdict:
 ### 6. Code Review (Phase 3b — review axes, one fresh spawn each)
 
 > Read `skills/discipline/review-checklist/SKILL.md` via the host's skill or file loader. Axis plan = [the cook contract](./cook-contract.md) § Review parity:
-> record it as the `[REVIEW DISPATCH CARD]`, then dispatch every DISPATCH axis only after `shode-house:build` has returned;
+> record it as the `[REVIEW DISPATCH CARD]`, then dispatch every DISPATCH axis only after the selected producer has returned pinned evidence;
 > first bind pending work with the contract SHA-256 pin. Run `git diff --binary HEAD -- <paths>` with checked exit status,
 > hash its exact bytes, include untracked hashes separately and require each reviewer to confirm the digest in its return.
-> Reuse matching Build test output for coordination. Reviewers still run their required checks.
+> Apply [Dispatch readiness](./review-readiness.md) to the pinned Build output. Reviewers still run required checks.
 > spec is always DISPATCH; runtime, security and domain rules → `references/workflows/review.md` § Step 1 (rules 1-2)
 
 Kickoff: pin fixed point ก่อน fan-out (`skills/discipline/review-checklist/intake.md`); method per axis = the 6 Kickoff lines of

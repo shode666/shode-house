@@ -3,7 +3,36 @@
 All notable changes to shode-house plugin.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) + [Semver](https://semver.org/).
 
-## [Unreleased]
+## [4.5.2] — 2026-12-23
+
+### Changed
+
+- One local deterministic change with direct tests can use Simple; settled eligible low-risk Bounded defaults to main as producer with separate fresh Standards and Spec reviews.
+- Link valid pinned PRE artifacts rather than re-authoring; preserve all triggered specialist and approval gates.
+- Check locked compile and real service readiness at the earliest executable slice; retain the implementer through repairs and hand off axis-scoped evidence.
+- Static regression and native qualification are separate; no model token reduction is claimed before measurement.
+
+### Included 4.5.1 changes
+
+- Separate locked, project-local dependency restoration from dependency/lockfile mutation; reuse the current authorized session without changing gates or granting host permissions.
+- Treat failed or denied environment preparation as BLOCKED, not implementation rework; record locked restore evidence and still execute the actual build/tests.
+- Separate cache creation/read and uncached input by scope; preserve unknown usage, avoid double-counting reasoning, and distinguish API-equivalent cost from quota.
+- Native qualification remains incomplete; no claim of successful GitHub marketplace upgrade or universal token savings.
+
+### Included 4.5.0 changes
+
+- Run existing checks before post-change review when possible. Defer a Runtime
+  dispatch that would only restate a known build, fixture or access blocker;
+  retain the required gate.
+- Resume from compact pointers in the existing checkpoint. Send indexed evidence
+  to each reviewer and avoid duplicate assignments on the same revision.
+- Keep required independent axes, existing review order constraints, and host
+  model defaults. Changes to reviewer order, caching and effort require separate
+  controlled evidence; native qualification is not yet complete.
+
+### Validation and limitations
+
+- Local 27-gate validation and isolated Codex installation passed. The Creator Studio Phase 0–1 benchmark did not clear every acceptance gate and used more fresh tokens than Cook 4.5.1 at the continued checkpoint. The release does not claim an efficiency win or full native-host qualification.
 
 ## [4.4.0] — 2026-12-15
 

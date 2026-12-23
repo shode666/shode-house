@@ -25,7 +25,7 @@ User/project/host instructions take precedence over plugin conventions.
 
 ## Fast path or full workflow (single owner)
 
-**Fast path** = inspect → edit → validate → handoff, without phase banners, cards or an `outputs/` artifact — only when ALL five hold: single-file deterministic fix · clear behaviour · no architecture change · no domain decision · no security boundary. One unknown → full workflow. No genuine separate-worker delegation in this session → no fast-path dispatch (§ Dispatch real specialists).
+**Fast path** (Simple, 0 children) = inspect → edit → targeted check → handoff in main, no phase artifact. ALL five: one local deterministic change (one code file + direct tests) · clear behaviour · no architecture change · no domain decision · no security boundary. One unknown → full workflow. No genuine separate-worker delegation in this session → no protected dispatch.
 Fast path still enforces evidence + R0/R1/R2 + Stop-and-return + the Phase 1c trigger; it never drops a triggered role or a gate.
 **Full workflow** when ANY of nine applies: new product behaviour · architecture decision · cross-domain impact · large feature · security-sensitive change (= a Phase 1c trigger) · significant UI flow · complex migration · multi-service contract · production deployment.
 
@@ -35,7 +35,7 @@ User request: $ARGUMENTS
 
 Read the host-neutral [cook contract](../../../references/workflows/cook-contract.md)
 first. On every host open the selected workflow when its phase is needed.
-Eligible fast-path work follows the contract and the steps below.
+Eligible fast-path work follows the contract. Select producer and gates before dispatch.
 The router style only selects the native dispatch adapter.
 
 `ARGUMENTS` (written with a leading dollar sign inside the workflow files) = the
@@ -71,10 +71,9 @@ Preserve triggered roles: security for auth/PII/money/external integration,
 domain for business-rule changes, and design for affected UI.
 Pass scope, artifact revision and acceptance.
 Await worker events or block until a return or deadline. Avoid short polling loops and redundant status calls.
-Verify returned evidence before delivery; a worker's PASS is not delivery PASS. On
-the fast path, dispatch one genuine `shode-house:build` for the scoped edit and targeted
-test. After its return, check the diff and matching test evidence once,
-then deliver. Require a fresh check for missing or changed evidence.
+Verify returned evidence before delivery; a worker's PASS is not delivery PASS.
+Simple checks its own scoped diff and test, not independent acceptance.
+Require a fresh check for missing or changed evidence.
 
 Codex per-role model/tool/scope isolation and shell enforcement are ADVISORY-ONLY.
 `SHODE_CODEX_HOOKS=ACTIVE` is not proof of enforcement. Sandbox and approval controls apply.

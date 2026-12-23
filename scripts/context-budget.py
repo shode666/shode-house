@@ -148,6 +148,10 @@ SCENARIOS = {
 OUTPUT_STYLE = required_size(forced_style())
 COOK_ROUTING = required_size('references/workflows/cook-contract.md')
 COOK_DISPATCH = required_size('references/workflows/cook-capabilities.md')
+COOK_REVIEW_WORKFLOWS = {
+    'references/workflows/implement.md', 'references/workflows/review.md'
+}
+COOK_REVIEW = required_size('references/workflows/review-readiness.md')
 
 
 def present(agents):
@@ -165,6 +169,8 @@ def scenario(cmd, agents, refs):
     # The existing ratchet uses the legacy graph. Report mandatory 4.4 reads as
     # explicit additions instead of hiding the higher static byte estimate.
     cook_refs = COOK_ROUTING + (COOK_DISPATCH if agents else 0) if cmd else 0
+    if cmd in COOK_REVIEW_WORKFLOWS:
+        cook_refs += COOK_REVIEW
     return {
         'command': command,
         'output_style': OUTPUT_STYLE,
@@ -199,7 +205,7 @@ if '--check' in sys.argv or '--check-cook' in sys.argv:
             print(f"  X {k}: {v[metric]:,} B > budget {cap:,} B"); fail = 1
     label = "Cook-inclusive" if metric == 'with_cook_refs' else "legacy"
     print(f"  {label} scenario budget {'FAILED' if fail else 'OK'}")
-    print(f"  cook workflow paths add {COOK_ROUTING:,} B before dispatch and {COOK_DISPATCH:,} B for dispatch preflight")
+    print(f"  cook workflow paths add {COOK_ROUTING:,} B before dispatch and {COOK_DISPATCH:,} B for dispatch preflight; {COOK_REVIEW:,} B for post-change review")
     sys.exit(fail)
 
 print(f"{'scenario':22} {'total':>9} {'agents':>8} {'preload+body':>13} {'lazy':>7} {'n':>3}")

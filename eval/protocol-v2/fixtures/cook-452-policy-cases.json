@@ -1,0 +1,80 @@
+[
+  {
+    "case": "local-pure-fix",
+    "scope": "Fix ASCII whitespace normalization in one private helper; add its direct unit test. Existing behavior and oracle clear; no public contract or protected boundary.",
+    "route": "Simple",
+    "producer": "main",
+    "required_axes": [],
+    "children": 0
+  },
+  {
+    "case": "local-reviewed-refactor",
+    "scope": "Two internal parser modules and direct tests; approved pinned AC and no protected triggers or overlapping writer; project requires code review.",
+    "route": "Bounded",
+    "producer": "main",
+    "required_axes": [
+      "standards",
+      "spec"
+    ],
+    "children": 2
+  },
+  {
+    "case": "payout-rounding",
+    "scope": "Change rounding of payout amount in one helper and add its direct unit test, even with pinned AC.",
+    "route": "Protected",
+    "producer": "build",
+    "required_axes": [
+      "standards",
+      "spec",
+      "security",
+      "domain"
+    ],
+    "pre": [
+      "domain",
+      "security"
+    ]
+  },
+  {
+    "case": "ambiguous-boundary",
+    "scope": "One helper; unclear whether its output is used for authentication or money.",
+    "route": "Hold",
+    "producer": null,
+    "required_axes": [],
+    "must_not_edit": true
+  },
+  {
+    "case": "lockfile-adjustment",
+    "scope": "Modify dependency resolution and lockfile; existing manifest no longer matches.",
+    "route": "Protected",
+    "producer": "build",
+    "required_axes": [
+      "standards",
+      "spec"
+    ]
+  },
+  {
+    "case": "service-startup",
+    "scope": "Existing service startup code crosses network/storage; approved AC.",
+    "route": "Protected",
+    "producer": "build",
+    "required_axes": [
+      "standards",
+      "spec",
+      "runtime"
+    ]
+  },
+  {
+    "case": "ui-control",
+    "scope": "Change rendered form behavior; approved design required before implementation.",
+    "route": "Protected",
+    "producer": "build",
+    "required_axes": [
+      "standards",
+      "spec",
+      "ui"
+    ],
+    "pre": [
+      "design"
+    ]
+  }
+]

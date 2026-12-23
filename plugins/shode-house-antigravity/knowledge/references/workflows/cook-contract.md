@@ -1,7 +1,6 @@
 # Cook cross-host contract
 
-Read this contract before the selected workflow on every host.
-Remember that an output/router style changes only how workers are dispatched.
+All hosts: read pre-workflow. Router style only selects dispatch adapter.
 
 ## Intent and authority
 
@@ -14,17 +13,21 @@ Remember that an output/router style changes only how workers are dispatched.
 | Review | [review](./review.md) | Read-only, no auto-fix or external posting. |
 | Resume | Harness checkpoint | Continue the same task from current evidence; no duplicate. |
 
-Keep flags and full consult. Strip only leading init/spec/implement/review.
-Unclear? Ask or stay read-only. Read-only: chat only, no writes.
+Keep flags/full consult; strip only leading init/spec/implement/review.
+Unclear? Ask or read-only (chat).
 
 ## Tier and gates
 
-Fast path is a single genuine `build` worker and a targeted test. Require a
-deterministic single-file fix and clear behaviour. Exclude architecture changes,
-domain decisions, security boundaries, UI, schema or migration, dependency or lock files,
+Simple is the fast path: main edits and runs a targeted check with zero children.
+Require deterministic local fix/private helper (one code file + direct tests),
+clear behaviour, a runnable focused check and no required independent gate. Exclude architecture changes,
+domain decisions, security boundaries, UI, schema or migration, dependency manifest/lockfile changes,
 CI/deploy, hooks, permissions/IAM, agent instructions/skills, MCP/runner config,
 `.envrc` and registry config. Use at least the harness's Bounded tier outside fast path.
+Main classifies, no classifier worker. Unclear risk or new boundary: stop Simple
+edits; name the gate, carry task/pin and evidence. Missing required worker → BLOCKED.
 Bounded implementation requires a separate standards reviewer plus triggered axes.
+Main-led eligibility: [implement](./implement.md).
 Keep entry triggers, required roles, evidence, R0/R1/R2 and Stop-and-return at every tier.
 Investigate unknowns. Unclear behaviour/diagnosis? Hold edits, end with a final question,
 no async follow-up, polling or dependent dispatch.
@@ -37,6 +40,8 @@ Read `skills/discipline/shode-house-workflow/SKILL.md` for approval gates and Ph
 Security review before implementation
 is mandatory when Phase 1c applies. `secure` supplies STRIDE, abuse cases and security AC,
 `plan` binds AC and confirms ADR. Keep `--stop` across handoffs. Hold blocked dependencies only.
+
+[Locked restore](./dependency-readiness.md) adds no worker or tier.
 
 ## Review parity
 
@@ -79,6 +84,6 @@ Save completed results, free slots (`close_agent` if available), never close act
 Retry rejected spawns only after capacity changes.
 Use completion events or one long interruptible wait across active IDs within remaining deadline
 and budget, no status polling. Honor stops and alerts. Timeout keeps pending gates BLOCKED.
-On both hosts the main session remains coordinator. Check artifacts, pins and results.
+Outside Simple the main session remains coordinator. Check artifacts, pins and results.
 Repeat only for changes, missing or conflicting evidence or required checks.
 Packaged: `knowledge/agents/`, `knowledge/skills/`. Missing `CLAUDE_PLUGIN_ROOT`? Resolve via entry.

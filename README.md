@@ -1,8 +1,8 @@
-# Shode House 4.4.0
+# Shode House 4.5.2
 
-> release ล่าสุด **v4.4.0** · [GitHub Release](https://github.com/shode666/shode-house/releases/tag/v4.4.0) · [ประวัติรุ่น](CHANGELOG.md)
+> release ล่าสุด **v4.5.2** · [GitHub Release](https://github.com/shode666/shode-house/releases/tag/v4.5.2) · [ประวัติรุ่น](CHANGELOG.md)
 
-[![Published release](https://img.shields.io/badge/version-4.4.0-blue.svg)](https://github.com/shode666/shode-house/releases/tag/v4.4.0)
+[![Published release](https://img.shields.io/badge/version-4.5.2-blue.svg)](https://github.com/shode666/shode-house/releases/tag/v4.5.2)
 
 Shode House จัดทีมพัฒนาซอฟต์แวร์ผ่าน `/shode-house:cook` ซึ่งเป็นทางเข้าหลักทางเดียวของแพ็กเกจ marketplace
 บน Claude Code และ Codex ตัวประสานงานเลือก workflow และส่งงานให้บทบาทที่รับผิดชอบ
@@ -25,6 +25,14 @@ Shode House จัดทีมพัฒนาซอฟต์แวร์ผ่�
 
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/shode666/shode-house/actions/workflows/ci.yml/badge.svg)](https://github.com/shode666/shode-house/actions/workflows/ci.yml)
+
+## 4.5.2 มีอะไรใหม่
+
+ลด context ซ้ำ: งาน deterministic ขนาดเล็กพร้อมเทสต์ที่เกี่ยวข้องใช้ session หลัก; งาน Bounded ที่ acceptance ชัดเจนและไม่มี protected trigger ใช้ session หลักเป็นผู้ผลิต โดยมี standards/spec reviewer อิสระแยกกัน งานเสี่ยงคง specialist ตาม gate. ใช้ PRE evidence เดิมเมื่อ pin และ approval ตรงกัน; ทดสอบ compile/startup ระหว่างทำงาน ไม่รอท้ายงาน. ยังไม่ยืนยันว่าลด token ได้เมื่อเทียบกับ Native หรือ Cook 4.5.1 ในงานใหญ่จาก benchmark ที่มี.
+
+เพิ่มกติกาแยกการเตรียม dependency จากการเปลี่ยน dependency graph: restore ตาม lockfile เดิมใน session ที่รับผิดชอบเมื่อ host อนุญาต โดยไม่เพิ่ม worker เพียงเพื่อ bootstrap. การเปลี่ยน manifest/lockfile ยังคงต้องผ่าน scope และ review ตามความเสี่ยง. ผลทดสอบ runtime และ benchmark ยังต้องยืนยันแยกตามโจทย์และโฮสต์.
+
+Cook รัน check ที่มีอยู่ก่อนส่งตรวจหลังแก้ ใช้ checkpoint สั้น และส่งหลักฐานตามขอบเขตของแต่ละ reviewer โดยไม่ลด gate. ผ่าน local CI และทดสอบติดตั้งในโปรไฟล์ Codex แยกแล้ว แต่ผล benchmark Phase 0–1 ยังไม่ผ่าน acceptance ครบทุกด้าน และไม่อ้างว่าประหยัด token.
 
 ## 4.4.0 มีอะไรใหม่
 
@@ -76,7 +84,7 @@ user ──▶ /shode-house:cook <คำขอ>
 ## ติดตั้งและอัปเดตผ่าน GitHub
 
 คำสั่งด้านล่างใช้รุ่นที่ marketplace บน GitHub ให้บริการ ตรวจเลขรุ่นที่ติดตั้งก่อนเริ่มใช้งาน
-การทดสอบ 4.4.0 ใช้ marketplace ในเครื่อง ยังไม่ได้ยืนยันการติดตั้งและอัปเดตผ่าน GitHub marketplace สำหรับรุ่นนี้
+การทดสอบ 4.5.2 ในโปรไฟล์แยกใช้ marketplace ในเครื่อง การทดสอบอัปเกรดผ่าน GitHub marketplace เป็นคนละขั้นและไม่ถือว่าผ่านจาก local CI เพียงอย่างเดียว.
 
 ### Claude Code
 
@@ -95,7 +103,7 @@ user ──▶ /shode-house:cook <คำขอ>
 /plugin update shode-house@shode-house      # ใช้ install อย่างเดียวจะได้เวอร์ชันเดิม
 ```
 
-ตรวจด้วย `/plugin list` ให้ version ตรงกับ marketplace ที่ติดตั้ง (รุ่นล่าสุดคือ 4.4.0)
+ตรวจด้วย `/plugin list` ให้ version ตรงกับ marketplace ที่ติดตั้ง (รุ่นล่าสุดคือ 4.5.2)
 
 **สิ่งที่ต้องมี:** ต้องมี `jq` ไม่อย่างนั้น hook จะไม่บังคับใช้ (`brew install jq` / `apt install jq`) และบน macOS
 scope guard ใช้ `/usr/bin/perl` ที่มี `Unicode::Normalize` ทุก session จะขึ้นบรรทัดสถานะ `shode-house hooks:` ว่าเป็น

@@ -35,7 +35,7 @@
     {"id": "1.2-domain-no-match-stop", "kind": "literal", "file": "output-styles/shode-house.md", "type": "plan",
      "literal": "none matches → say so and stop. Never role-play a domain."},
     {"id": "1.2-fast-path-build", "kind": "literal", "file": "output-styles/shode-house.md", "type": "build",
-     "literal": "single-file deterministic change → `shode-house:build` + targeted test"},
+     "literal": "Outside Simple → independent standards + spec review; protected work → `build`"},
     {"id": "1.2-fast-path-ui", "kind": "literal", "file": "output-styles/shode-house.md", "type": "design",
      "literal": "UI file → `shode-house:build` + `shode-house:design`"},
     {"id": "1.2-design-run-1b", "kind": "literal", "file": "output-styles/shode-house.md", "type": "build",
