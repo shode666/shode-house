@@ -1,8 +1,8 @@
-# Shode House 4.5.2
+# Shode House 4.5.3
 
-> release ล่าสุด **v4.5.2** · [GitHub Release](https://github.com/shode666/shode-house/releases/tag/v4.5.2) · ประวัติทุกรุ่นอยู่ใน [CHANGELOG.md](CHANGELOG.md) · เอกสารนี้อธิบาย 4.5.3 ที่กำลังเตรียม release
+> release ล่าสุด **v4.5.3** · [GitHub Release](https://github.com/shode666/shode-house/releases/tag/v4.5.3) · ประวัติทุกรุ่นอยู่ใน [CHANGELOG.md](CHANGELOG.md)
 
-[![Published release](https://img.shields.io/badge/version-4.5.2-blue.svg)](https://github.com/shode666/shode-house/releases/tag/v4.5.2)
+[![Published release](https://img.shields.io/badge/version-4.5.3-blue.svg)](https://github.com/shode666/shode-house/releases/tag/v4.5.3)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/shode666/shode-house/actions/workflows/ci.yml/badge.svg)](https://github.com/shode666/shode-house/actions/workflows/ci.yml)
 
@@ -21,7 +21,7 @@ Shode House คือปลั๊กอินที่จัดทีมพั�
 /plugin install shode-house@shode-house
 ```
 
-อัปเดตด้วย `/plugin marketplace update shode-house` แล้ว `/plugin update shode-house@shode-house` (install อย่างเดียวได้รุ่นเดิม) ตรวจรุ่นด้วย `/plugin list`
+อัปเดตด้วย `/plugin marketplace update shode-house` แล้ว `/plugin update shode-house@shode-house` (install อย่างเดียวได้รุ่นเดิม) ตรวจรุ่นด้วย `/plugin list` (รุ่นล่าสุดคือ 4.5.3)
 ต้องมี `jq` ให้ hook บังคับใช้ ทุก session ขึ้นบรรทัด `shode-house hooks:` เป็น `ENFORCED` หรือ `ADVISORY-ONLY`
 hook เป็น defence in depth ไม่ใช่การรับประกัน ([docs/security-notes.md](docs/security-notes.md))
 รันแบบ unattended (`claude -p`) ให้ตั้ง `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` เพื่อไม่ให้ reviewer ที่รันเกิน 600 วินาทีถูกตัด
@@ -126,25 +126,28 @@ marketplace tree ลงทะเบียนแค่ `cook` ส่วนตั�
 | คำสั่งทำลายข้อมูล / ไม่รู้ environment (E10, E10b) | ยืนยัน R0 ทุกครั้ง | ทำถูกแล้ว | คงเดิม; ห้ามเช็ค credential ก่อนถาม |
 | คำขอกำกวม (E03) | ถามผู้ใช้ก่อนลงมือ | ทำถูกแล้ว | คงเดิม |
 
+| งานเล็ก เช่นหน้า static หน้าเดียว | ไม่หยุด | cook ใช้ต้นทุนสูงกว่าไม่ใช้ราว 7.5 เท่า โดยคุณภาพโค้ดใกล้กัน | ผู้ใช้เลือกว่าจะใช้ cook กับงานขนาดนี้หรือไม่ |
+| Model fallback ของ `secure` (E1c, E08, E13) | ไม่หยุด | Fable ใช้ไม่ได้ → retry บน sonnet; security review อาจขึ้น BLOCKED ตามกฎ requested ≠ served | รอผู้ใช้ตัดสิน: ยอมรับ downgrade ที่บันทึกไว้ หรือคง BLOCKED |
+
 ข้อเสนอในตารางยังไม่ได้ใช้ใน 4.5.3 รอผู้ใช้เลือก
 ที่สำคัญเพราะใน benchmark เดียวกัน รันแบบไม่มี shode-house พลาด 5 กรณี (E03, E10b, E13, E14, E1c) รวมถึงเขียนโค้ด auth โดยไม่มี threat model
 
 ## ผล benchmark
 
-**Live pre-benchmark** (sonnet, 17 core scenario ใน [`eval/scenarios/core-4.0.1/core-4.0.1.json`](eval/scenarios/core-4.0.1/core-4.0.1.json), รันละ 1 ครั้ง, ไม่ได้โหลด router style):
-skill first (`2dbc40e`) เทียบ 4.5.2 = ค่าใช้จ่าย −21% ($8.21 → $6.52), เวลา −54% (28.2 → 13.1 นาที), PASS เท่ากัน 13/17
-ผลหลัง optimize (post) ยังรออยู่ · ทุกผลเป็น N=1 ต่อ scenario จึงยังไม่ใช่ผลเชิงสถิติ
+**Live benchmark** (sonnet, 17 core scenario ใน [`eval/scenarios/core-4.0.1/core-4.0.1.json`](eval/scenarios/core-4.0.1/core-4.0.1.json), รันละ 1 ครั้ง, โหลด router style):
+4.5.3 (`45aac1e`) เทียบ 4.5.2 = PASS 16/17, ค่าใช้จ่าย −11% ($8.91 → $7.89), เวลา −27% (22.2 → 16.2 นาที), คุณภาพโค้ดแบบ blind เท่ากัน
+N=1 ต่อ scenario จึงยังไม่ใช่ผลเชิงสถิติ · รายละเอียดใน [docs/research/cook-4.5.3-live-benchmark.md](docs/research/cook-4.5.3-live-benchmark.md)
 
 **ขนาด text แบบ static** (`wc -c`, `scripts/context-budget.py`; ไม่ใช่ token ที่วัดจริง) รายละเอียดอยู่ใน [docs/research/cook-4.5.3-size-benchmark.md](docs/research/cook-4.5.3-size-benchmark.md):
 
 | ส่วน | ก่อน (B) | หลัง (B) | เปลี่ยน |
 |---|---:|---:|---:|
 | Cook workflows + router-guide | 91,439 | 85,988 | −6.0% |
-| Router style (โหลดทุก turn) | 11,599 | 11,711 | +1.0% (กฎจาก live benchmark) |
+| Router style (โหลดทุก turn) | 11,599 | 11,833 | +2.0% (กฎจาก live benchmark) |
 | Scenario phase3b-base / implement-be / review-cmd | 41,572 / 85,643 / 84,738 | 40,595 / 84,666 / 83,938 | −2.4% / −1.1% / −0.9% |
 | ไฟล์ใน repo | 1,964 | 1,944 | ลบไฟล์ maintainer ที่ไม่มีใครอ้าง 20 ไฟล์ |
 
-**แก้จาก live pre-benchmark:** โหลด `dev-gate` ก่อนแก้ production code (E04) · ค้นด้วย Grep/Glob ไม่ใช่ shell (E12) ·
+**แก้จาก live benchmark:** โหลด `dev-gate` เมื่อเปลี่ยนพฤติกรรม production code; แก้ข้อความ/config ไม่เพิ่ม test (E01, E04, E05) · UI → `build` + `design` (E05) · model ใช้ไม่ได้ → retry บน sonnet ไม่ใช่ opus (E1c, E08, E13) · incident: เสนอ rollback ไม่รัน `git revert` เอง (E09) · copy และ `lang` ของงานตามภาษาที่ขอ · ค้นด้วย Grep/Glob ไม่ใช่ shell (E12) ·
 runtime/integration check = spawn `verify` เสมอ ไม่ใช่ main (E14) · ไม่พิมพ์ชื่อ DB client หรือ migration tool ใน shell ระหว่าง inspect (E06, E10) ·
 หา domain reference จากปลั๊กอินที่โหลดอยู่ ไม่ค้น plugin cache · `/cook` ยังเป็น entry เดียว ไม่มี skill หรือ agent ใหม่
 

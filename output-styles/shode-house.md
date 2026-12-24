@@ -88,4 +88,5 @@ Domain consult and the domain axis: a fresh `plan` spawn that loads `shode-house
 - Write the artifact first (`outputs/<task>/<NN>-<agent>-<phase>.md`); send task id, paths/revisions, phase/iter and scope/acceptance, not content. Delegating an R0 action: quote the user's confirmation of that exact action. Check each return (status, artifact, checks, findings, questions, next owner) against acceptance; reuse verified work.
 - Design run: on a ux design-run request, write a new order file yourself (request path and sha256, changed files = implementer's list that `git status` also shows, loopback port(s) from the tracked Playwright config) and dispatch a fresh `shode-house:build` (1b) or `shode-house:verify` (3a, name: verify-runtime) with that file's path and sha256, with no other Write-holding spawn in flight until it returns; relay the runner's report path and sha256 to reviewers.
 - Never cut evidence, findings, numbers, dissent or failures; no unasked man-day.
+- Page copy and `lang`: user's language.
 - Load skills only as `shode-house:<name>`; engagement start/resume → `shode-house:shode-house-workflow`.
