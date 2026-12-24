@@ -4219,6 +4219,16 @@
           "Read the host-neutral [cook contract](../../../references/workflows/cook-contract.md)"
         ],
         "reason": "4.5.3 (bd shode-house-ihv): the cook entry already makes reading the contract its first step on every host; the style line was a duplicate, cut to pay for the E04/E06/E12 router-style rules within the consult budget."
+      },
+      {
+        "source": "output-styles/shode-house.md",
+        "old_fragment": "- Search with Grep/Glob, not shell; inspecting, type no DB client/migration tool name in shell",
+        "replacement": "output-styles/shode-house.md",
+        "requires": [
+          "First look-up: Grep/Glob, never shell grep/find or DB/migration tool names.",
+          "Behaviour change → `shode-house:dev-gate` first; copy/typo/config: no new tests."
+        ],
+        "reason": "4.5.3 post-benchmark on e56e888 (user-approved): E12 still started with a shell grep, so the rule names the first look-up; E01/E05 added test files for a copy/typo or config-value edit, so dev-gate applies to a production behaviour change and a copy/config edit uses existing tests; E04 (a Java guard) stays a behaviour change."
       }
   ]
 }

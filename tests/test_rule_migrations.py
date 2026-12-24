@@ -55,7 +55,7 @@ class MigrationTest(unittest.TestCase):
                 migrations.load(ROOT)
 
     def test_current_migrations_validate(self):
-        self.assertEqual(451, len(migrations.load(ROOT)))  # 450 before the 4.5.3 shrink; 445 before 4.5.3 skill first; 376 before the Cook context compaction.
+        self.assertEqual(452, len(migrations.load(ROOT)))  # 451 before the 4.5.3 post-benchmark fixes; 450 before the 4.5.3 shrink; 445 before 4.5.3 skill first; 376 before the Cook context compaction.
 
     def test_each_replacement_anchor_is_required(self):
         for item in self.data["migrations"]:
