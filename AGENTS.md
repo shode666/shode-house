@@ -33,7 +33,7 @@ Use non-interactive shell operations in automated workflows; `cp`, `mv`, and `rm
 - `apt-get`: `-y`; `brew`: `HOMEBREW_NO_AUTO_UPDATE=1`
 - `bd`: never `bd edit` (opens an editor); use `bd update` flags
 
-## Repo Invariants (v4.5.2)
+## Repo Invariants (v4.5.3)
 
 > ทุก rule = invariant ที่ script ตรวจ. จะแหก → แก้ script ก่อน
 
@@ -67,7 +67,7 @@ The rules are stated in this file and nowhere else. The linked files add detail,
 ## Agents
 
 - 🔴 **Redact ก่อน paste** — secret/token/auth header/PII → `<REDACTED>` ทุกครั้งที่ paste evidence. Owner = the safety floor (`.safety-floor/body.md`, copied into every agent body and the router style by `scripts/floor.py`); detail `diagnose` § Redact
-- 🔴 **Review has 2 axes** — Standards (`verify`, standards axis) and Spec (`plan`, spec axis) are separate fresh sub-agent spawns, as are the runtime (`verify`), security (`secure`), domain (`plan` + a domain reference) and ui (`design`) axes: one axis per spawn even where two axes share a type; never merge or rerank findings across axes. Every review pins its fixed point with `git diff <base>...HEAD` (three-dot) before fan-out. CI #19 checks dispatch only, not this.
+- 🔴 **Review axes, skill first** — Standards and Spec are main's self-check with `review-checklist`, reported as not independently reviewed and never as an independent PASS; an explicit review, a user ask for independent review or a project requirement dispatches them as fresh `verify` / `plan` spawns. The runtime (`verify`), security (`secure`), domain (`plan` + a domain reference) and ui (`design`) axes are separate fresh sub-agent spawns when triggered: one axis per spawn even where two axes share a type; never merge or rerank findings across axes. Every review pins its fixed point with `git diff <base>...HEAD` (three-dot) before fan-out. CI #19 checks dispatch only, not this.
 - 🔴 **Preload budget** — a preloaded skill must be something every branch uses; a role-specific rule lives in that role's agent file or is loaded at runtime with `Skill`. CI #16: hard cap 31,000 B/agent + per-agent key in `.preload-budget` (down only).
 - 🔴 **Catalog ≠ Evidence** — `references/design-intel` is a proposal; evidence is WCAG/axe/Lighthouse/Playwright output only. Standard beats catalog; never cite a CSV number at the level of tool output. CI #17 + the `check_contrast.py` gate before writing `tokens.json`.
 - 🔴 **`Skill` in `tools:` of every agent**, in addition to `skills:` — an explicit `tools:` list without it leaves the subagent unable to load any skill at all (CI #14).

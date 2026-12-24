@@ -21,15 +21,13 @@ continue-until · stop-when · validation scope → `shode-house-deliverable` §
 ### 0. UI Precondition Check (router — 🔴 auto-trigger)
 
 Before any dispatch or repair, apply [dispatch readiness](./review-readiness.md).
-**Producer eligibility:** Main-led Bounded is the default for settled, local,
-testable XS/S work meeting the Simple exclusions but needing independent review
-or a few cohesive files. Require pinned acceptance, explicit scope, no unresolved
-design, protected trigger or overlapping writer. New product behavior,
-architecture, domain, UI, process/network/storage boundary, migration, dependency
-mutation or Phase 1c triggers are not Main-led. Unknown → hold/escalate.
-Main follows Context/Plan/Implement/Smoke including build method, dependency
-and scope rules, then fresh independent Standards and Spec; never self-approve.
-Otherwise keep Build. Do not dispatch a Dev solely for ceremony.
+**Producer (skill first):** outside Simple, main produces at every tier. It loads
+`skills/discipline/shode-house-workflow/engineering-loop.md`, the `build` method and
+`dev-gate`, and follows Context/Plan/Implement/Smoke including build method, dependency
+and scope rules. Require pinned acceptance and explicit scope. PRE gates stay before
+any edit: Phase 1c `secure`, domain `plan`, approved UI design. Spawn `shode-house:build` only for
+parallel independently testable slices (Scope Contract) or on user request. Then main self-checks Standards and Spec and dispatches triggered axes per
+[the cook contract](./cook-contract.md) § Review parity; never self-approve.
 
 
 **🔴 Auto-trigger Phase 3a detection (บังคับ Bash check)**:
@@ -133,21 +131,21 @@ Verdict:
 
 ⏸️ **Gate: pre-code-review** — `design` POST PASS → unlock Phase 3b. Pure backend (no frontend trigger) skip Phase 3a → ผ่าน gate อัตโนมัติ
 
-### 6. Code Review (Phase 3b — review axes, one fresh spawn each)
+### 6. Code Review (Phase 3b — self-check, then one fresh spawn per dispatched axis)
 
 > Read `skills/discipline/review-checklist/SKILL.md` via the host's skill or file loader. Axis plan = [the cook contract](./cook-contract.md) § Review parity:
 > record it as the `[REVIEW DISPATCH CARD]`, then dispatch every DISPATCH axis only after the selected producer has returned pinned evidence;
 > first bind pending work with the contract SHA-256 pin. Run `git diff --binary HEAD -- <paths>` with checked exit status,
 > hash its exact bytes, include untracked hashes separately and require each reviewer to confirm the digest in its return.
 > Apply [Dispatch readiness](./review-readiness.md) to the pinned Build output. Reviewers still run required checks.
-> spec is always DISPATCH; runtime, security and domain rules → `references/workflows/review.md` § Step 1 (rules 1-2)
+> standards and spec are main's SELF-CHECK; the contract names when they dispatch fresh; runtime, security and domain rules → `references/workflows/review.md` § Step 1 (rules 1-2)
 
 Kickoff: pin fixed point ก่อน fan-out (`skills/discipline/review-checklist/intake.md`); method per axis = the 6 Kickoff lines of
 `references/workflows/review.md` § Step 1 (standards, runtime, security, domain, ui, spec). Here: runtime
 (`shode-house:verify`, Integration/E2E/Contract/Load/a11y/Pen) is DISPATCH when review.md rule 1 says so — harness
 risk tier, process/network/storage boundary or project requirements; ui reuses the Phase 3a verdict when it covers the
 current revision and is dispatched again only if UI files changed after 3a.
-Spec axis (`shode-house:plan`) — sub-agent แยก ห้ามรวม context กับ standards: (a) requirement ที่ขาด/ทำครึ่ง (b) scope creep (c) implement ผิด
+Spec axis (`shode-house:plan` when dispatched, แยกจาก standards; otherwise main's self-check): (a) requirement ที่ขาด/ทำครึ่ง (b) scope creep (c) implement ผิด
 — `skills/discipline/review-checklist/spec-axis.md`; input = diff range ที่ pin ไว้ + pinned spec URL/path, revision and AC IDs (ส่ง path ไม่ส่งเนื้อหา);
 ไม่มี spec → `BLOCKED: no-spec` ("no spec available") พร้อม sources ที่ตรวจแล้ว = missing acceptance ที่ router relay ให้ user ห้าม pass เงียบ
 
@@ -201,7 +199,7 @@ if iter > 3:
 3. **Phase 3b reviewers คนละ reviewer context** (fresh spawn per axis) — parallel เมื่อทำได้; sequential ได้แต่ห้ามใช้ self-review แทน independent verdict
 4. 🔴 **Phase 4 Triage routing precise** (code→2, UI→1b, spec→1a) — ห้าม "ผ่านครึ่ง ๆ" ข้าม deploy
 5. 🔴 Loop iter ≤ 3 ต่อ task; > 3 → escalate user
-6. `verify` (standards axis) เขียน unit test + mutation (`build` smoke แล้วเสร็จ)
+6. Producer เขียน unit test + mutation; standards check ตรวจ quality
 7. `verify` (runtime axis) integration/E2E + contract + load + a11y axe สำหรับ critical path
 8. domain type validation บังคับสำหรับ sensitive (parallel ใน Phase 3b)
 9. ห้าม merge จน Phase 3a + 3b ผ่าน + Phase 4 clean (pre-loop-exit gate)

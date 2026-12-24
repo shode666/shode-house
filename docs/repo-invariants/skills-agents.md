@@ -22,7 +22,7 @@ The four retired names come from the v3.17 merge; the table of old name → new 
 
 ## Detail for `AGENTS.md` § Agents
 
-**Review axes** (since v3.12; 4.0.1 types). The Standards axis is the `verify` standards review (7 dimensions) and asks *is it written correctly*; the Spec axis is a fresh `plan` spawn and asks *does it do what the spec asked for*. `verify` also serves the runtime axis and `plan` also serves the domain axis, each as its own named spawn, so a type shared by two axes never merges them. Example of the two verdicts diverging: code that passes every standard but does the wrong thing is Standards PASS / Spec FAIL.
+**Review axes** (since v3.12; 4.0.1 types). The Standards axis is the `verify` standards review (7 dimensions) and asks *is it written correctly*; the Spec axis is a fresh `plan` spawn and asks *does it do what the spec asked for*. `verify` also serves the runtime axis and `plan` also serves the domain axis, each as its own named spawn, so a type shared by two axes never merges them. Example of the two verdicts diverging: code that passes every standard but does the wrong thing is Standards PASS / Spec FAIL. Since 4.5.3 (skill first) both axes are normally main's self-check, reported as not independently reviewed, and the fresh spawns above run only when the AGENTS.md rule names them. Why: on one real project, cook with reviewer spawns every round cost over 10x the tokens of a single agent for a small quality difference; the triggered axes keep their independence because that is where an independent eye catches what the producer cannot.
 
 **Preload budget.** The `skills:` cap of 3 limits how many skills are preloaded, not how large they are, which is why a separate byte cap exists. The per-agent keys run with grace 0.
 

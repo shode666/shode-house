@@ -21,7 +21,7 @@ REQUIRED-BEFORE: add_or_change_agent
 - **Router**: the main session under `output-styles/shode-house.md`; routes, gates, relays and closes. It is not a spawnable agent.
 - `plan` — discover (Why + What) · requirements + AC · architecture/ADR/NFR · the spec review axis · domain consult and the domain review axis (a `references/domain/<domain>.md` reference loaded through `shode-house:domain-core`)
 - `build` — implementation (parallel `build#N`) · refactor · behaviour tests · staff-grade briefs (cross-team consistency, tech radar, refactor strategy)
-- `verify` — the standards axis and the runtime axis (always two separate spawns)
+- `verify` — the runtime axis, and the standards axis when dispatched (never one spawn for both)
 - `operate` — CI/CD, IaC, deploy (Phase 5) · SLO, incident, runbook, postmortem (Phase 6)
 - `secure` — Phase 1c threat model · the security axis · secrets, pen test
 - `design` — UX, design system, WCAG · the ui axis (Phase 3a) · design-run requests (no Bash)

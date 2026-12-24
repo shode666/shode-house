@@ -123,19 +123,25 @@ def agent(name):
 # the domain-core skill it loads (the 4.0.0 domain experts preloaded it, so it is counted like that preload). The domain
 # reference itself is the former domain catalogue, a lazy reference that no 4.0.0 scenario counted either.
 DOMAIN = ['skills/discipline/domain-core/SKILL.md']
+# 4.5.3 skill first: outside Simple main produces and self-checks standards/spec, so the implement and
+# phase3b scenarios count the files main loads (build method, engineering loop, dev-gate, review-checklist)
+# as lazy refs instead of build/verify/verify/plan spawns; only triggered axes are spawns. review-cmd keeps
+# the fresh standards and spec spawns (explicit review). diagnose is unchanged (out of the 4.5.3 scope).
+MAIN_BUILD = ['references/runbooks/build-method.md', 'skills/discipline/shode-house-workflow/engineering-loop.md',
+              'skills/workflow/dev-gate/SKILL.md']
+MAIN_REVIEW = ['skills/discipline/review-checklist/SKILL.md', 'skills/discipline/review-checklist/spec-axis.md']
 SCENARIOS = {
     'consult':            ('references/workflows/consult.md',       ['plan'], []),
     'design-system-be':   ('references/workflows/spec.md', ['plan','plan'], []),
     'design-system-fe':   ('references/workflows/spec.md', ['plan','plan','design','plan'],
                            ['references/runbooks/design-phase-1b.md'] + DOMAIN),
-    'implement-be':       ('references/workflows/implement.md',     ['build','verify','verify','plan'],
-                           ['skills/discipline/review-checklist/spec-axis.md']),
-    'implement-ui':       ('references/workflows/implement.md',     ['build','design','verify','verify','plan'],
-                           ['references/runbooks/design-phase-3a.md','skills/discipline/review-checklist/spec-axis.md']),
-    'phase3b-base':       ('references/workflows/implement.md',     ['verify','verify','plan'],
-                           ['skills/discipline/review-checklist/spec-axis.md','skills/discipline/review-checklist/report-format.md']),
-    'phase3b-sensitive':  ('references/workflows/implement.md',     ['verify','verify','plan','secure','plan'],
-                           ['skills/discipline/review-checklist/spec-axis.md','skills/discipline/review-checklist/report-format.md'] + DOMAIN),
+    'implement-be':       ('references/workflows/implement.md',     ['verify'], MAIN_BUILD + MAIN_REVIEW),
+    'implement-ui':       ('references/workflows/implement.md',     ['design','verify'],
+                           ['references/runbooks/design-phase-3a.md'] + MAIN_BUILD + MAIN_REVIEW),
+    'phase3b-base':       ('references/workflows/implement.md',     [],
+                           MAIN_REVIEW + ['skills/discipline/review-checklist/report-format.md']),
+    'phase3b-sensitive':  ('references/workflows/implement.md',     ['secure','plan'],
+                           MAIN_REVIEW + ['skills/discipline/review-checklist/report-format.md'] + DOMAIN),
     'review-cmd':         ('references/workflows/review.md',        ['verify','verify','plan'],
                            ['skills/discipline/review-checklist/spec-axis.md']),
     'diagnose-fast':      (None,                         ['build'], ['skills/workflow/diagnose/SKILL.md']),

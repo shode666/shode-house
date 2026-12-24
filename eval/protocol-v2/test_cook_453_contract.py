@@ -1,27 +1,29 @@
-"""4.5.2 static policy regressions; native routing is independently observed.
+"""4.5.3 static policy regressions (skill first); native routing is independently observed.
 
 Fixtures freeze project-agnostic expectations, not simulated agent decisions.
-These tests guard the actual shipped wording and required reviewer axes.
+Main produces at every tier and self-checks standards/spec, never as an independent PASS;
+triggered axes stay fresh workers and PRE gates stay before edits.
 """
 import json
 from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-CASES = Path(__file__).resolve().parent / "fixtures/cook-452-policy-cases.json"
+CASES = Path(__file__).resolve().parent / "fixtures/cook-453-policy-cases.json"
 
 
 def read(path):
     return (ROOT / path).read_text(encoding="utf-8")
 
 
-class Cook452Contract(unittest.TestCase):
+class Cook453Contract(unittest.TestCase):
     def setUp(self):
         self.contract = read("references/workflows/cook-contract.md")
         self.implementation = read("references/workflows/implement.md")
         self.readiness = read("references/workflows/review-readiness.md")
         self.style = read("output-styles/shode-house.md")
         self.entry = read("skills/workflow/cook/SKILL.md")
+        self.review = read("references/workflows/review.md")
         self.cases = {case["case"]: case for case in json.loads(CASES.read_text())}
 
     def test_private_helper_and_direct_test_are_one_simple_change(self):
@@ -32,20 +34,25 @@ class Cook452Contract(unittest.TestCase):
         self.assertIn("no required independent gate", self.contract)
         self.assertIn("Main classifies, no classifier worker", self.contract)
 
-    def test_bounded_main_does_not_approve_itself(self):
-        case = self.cases["local-reviewed-refactor"]
-        self.assertEqual(("Bounded", "main", 2), (case["route"], case["producer"], case["children"]))
-        self.assertEqual(["standards", "spec"], case["required_axes"])
-        self.assertIn("Main-led Bounded is the default", self.implementation)
-        for clause in ("pinned acceptance", "explicit scope", "protected trigger or overlapping writer",
-                       "fresh independent Standards and Spec", "never self-approve", "Otherwise keep Build"):
+    def test_main_produces_and_self_checks_without_children(self):
+        case = self.cases["local-unreviewed-refactor"]
+        self.assertEqual(("Bounded", "main", 0, []), (case["route"], case["producer"], case["children"], case["required_axes"]))
+        self.assertEqual(["standards", "spec"], case["self_check"])
+        self.assertIn("**Producer (skill first):** outside Simple, main produces at every tier", self.implementation)
+        for clause in ("engineering-loop.md", "pinned acceptance and explicit scope", "never self-approve",
+                       "Spawn `shode-house:build` only for\nparallel independently testable slices"):
             self.assertIn(clause, self.implementation)
-        self.assertIn("Always dispatch fresh `shode-house:verify`; exclude the producer", self.contract)
-        self.assertIn("Always dispatch fresh `shode-house:plan` that did not author or amend acceptance", self.contract)
-        self.assertIn("one fresh worker per applicable axis", self.contract)
-        self.assertIn("Main-led eligibility: [implement](./implement.md)", self.contract)
+        self.assertIn("Skill first: main produces at every tier", self.contract)
+        self.assertIn("`SELF-CHECK (not independently reviewed)`; findings block", self.contract)
 
-    def test_protected_fixtures_retain_original_gates(self):
+    def test_review_requirement_or_explicit_review_dispatches_fresh_standards_and_spec(self):
+        case = self.cases["local-reviewed-refactor"]
+        self.assertEqual(("main", 2, ["standards", "spec"]), (case["producer"], case["children"], case["required_axes"]))
+        self.assertIn("Explicit review, user ask or project rule: fresh `shode-house:verify`; exclude the producer", self.contract)
+        self.assertIn("Same cases: fresh `shode-house:plan` that did not author or amend acceptance", self.contract)
+        self.assertIn("spec is always DISPATCH", self.review)
+
+    def test_protected_fixtures_keep_triggered_gates_and_pre(self):
         expected = {
             "payout-rounding": {"security", "domain"},
             "lockfile-adjustment": set(),
@@ -55,11 +62,12 @@ class Cook452Contract(unittest.TestCase):
         for name, axes in expected.items():
             with self.subTest(name=name):
                 case = self.cases[name]
-                self.assertEqual(("Protected", "build"), (case["route"], case["producer"]))
-                self.assertEqual({"standards", "spec"} | axes, set(case["required_axes"]))
-        for clause in ("domain, UI, process/network/storage boundary", "dependency\nmutation or Phase 1c triggers are not Main-led",
-                       "Unknown → hold/escalate"):
-            self.assertIn(clause, self.implementation)
+                self.assertEqual(("Protected", "main"), (case["route"], case["producer"]))
+                self.assertEqual(axes, set(case["required_axes"]))
+                self.assertEqual(["standards", "spec"], case["self_check"])
+        self.assertEqual(["domain", "security"], self.cases["payout-rounding"]["pre"])
+        self.assertEqual(["design"], self.cases["ui-control"]["pre"])
+        self.assertIn("Triggered axes: once, fresh, final pin", self.contract)
         self.assertIn("matching domain `plan` return before any", self.contract)
         self.assertIn("is mandatory when Phase 1c applies", self.contract)
         self.assertIn("UI needs approved design first", self.contract)
@@ -77,11 +85,16 @@ class Cook452Contract(unittest.TestCase):
                        "machine results do not sign off any axis"):
             self.assertIn(clause, self.readiness)
         self.assertIn("An edit after review starts voids the round", self.style)
+        self.assertIn("never an independent PASS", self.style)
 
-    def test_source_and_both_generated_hosts_keep_eligibility(self):
+    def test_source_and_both_generated_hosts_match(self):
         for host in ("shode-house", "shode-house-antigravity"):
             with self.subTest(host=host):
                 path = f"plugins/{host}/knowledge/references/workflows/"
                 self.assertEqual(self.contract, read(path + "cook-contract.md"))
                 self.assertEqual(self.implementation, read(path + "implement.md"))
                 self.assertEqual(self.readiness, read(path + "review-readiness.md"))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -58,8 +58,9 @@ separate-worker delegation. Pass the full role path, require the worker to read 
 and its prerequisites, and begin with
 `router: shode-house@<version> task:<id> phase:<phase> iter:<n>`.
 If delegation is unavailable, state that team execution is unavailable and
-keep independent acceptance BLOCKED. No role-play or self-approval.
-Use one axis per fresh worker: standards, spec, runtime, security, domain and UI.
+keep triggered independent gates BLOCKED. No role-play or self-approval.
+Skill first: main produces and self-checks standards/spec (contract § Review parity);
+one fresh worker per dispatched axis only.
 
 Resolve role files under `../../../agents/`.
 

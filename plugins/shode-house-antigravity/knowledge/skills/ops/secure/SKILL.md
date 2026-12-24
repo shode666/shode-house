@@ -184,7 +184,7 @@ The chapter labels below follow ASVS 4.x and are illustrative checks, not a comp
 
 | Situation | Next skill | Reason |
 |---|---|---|
-| STRIDE done → security AC ready for dev | → `dev-gate` | `build` implement security control with TDD; `verify` (standards axis) verify |
+| STRIDE done → security AC ready for dev | → `dev-gate` | implement security control with TDD; `secure` (security axis) verifies |
 | Threat found → exploit in production | → `incident` | `operate` (reliability mode) war room + `secure` co-lead |
 | Security headers / CSP / web-q overlap | → `web-q` | `design` + `operate` (deploy mode) + `secure` jointly own headers |
 | Test gap แสดงว่า security control ไม่มี test | → `automate-test` + `ui-test` | Add abuse-case test + a11y/CSP smoke in CI |

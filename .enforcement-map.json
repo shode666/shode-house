@@ -1446,14 +1446,14 @@
     },
     {
       "id": "oliver-dispatch-floor",
-      "rule": "Dispatch before protected edits or verification. Main produces only positively eligible Simple or Main-led Bounded; the latter retains separate fresh Standards and Spec. Never self-approve; all protected triggers remain.",
+      "rule": "Inspect before edits; edit only on an evidenced cause. Main produces (skill first) and self-checks Standards and Spec, never as an independent PASS; triggered axes and Phase 1c/domain PRE gates remain.",
       "owner": "main session",
       "trigger": "any code edit or verdict in the main session",
       "preload": false,
       "root_only": true,
       "source_of_truth": "output-styles/shode-house.md",
       "verification": "ci:21 + test_root_safety_anchors",
-      "anchor": "Outside Simple or eligible Main-led Bounded, inspect then dispatch before edits or verification: bug/failing test → load `shode-house:diagnose` first"
+      "anchor": "Inspect before edits: bug/failing test → load `shode-house:diagnose` first"
     },
     {
       "id": "oliver-phase1c-no-waiver",
@@ -1809,24 +1809,24 @@
     },
     {
       "id": "router-card-standards",
-      "rule": "F-2 review card: standards axis always dispatched",
+      "rule": "F-2 review card (4.5.3 skill first): standards axis is main SELF-CHECK or fresh dispatch, never SKIP",
       "owner": "main session (router style)",
       "trigger": "any review",
       "preload": false,
       "source_of_truth": "output-styles/shode-house.md",
       "verification": "ci:21 + test_root_safety_anchors",
-      "anchor": "axis=standards: DISPATCH `shode-house:verify` (name: verify-standards)",
+      "anchor": "axis=standards: SELF-CHECK | DISPATCH `shode-house:verify` (name: verify-standards",
       "root_only": true
     },
     {
       "id": "router-card-spec",
-      "rule": "F-2 review card: spec axis always dispatched, no SKIP",
+      "rule": "F-2 review card (4.5.3 skill first): spec axis is main SELF-CHECK or fresh dispatch, never SKIP",
       "owner": "main session (router style)",
       "trigger": "any review",
       "preload": false,
       "source_of_truth": "output-styles/shode-house.md",
       "verification": "ci:21 + test_root_safety_anchors",
-      "anchor": "axis=spec: DISPATCH `shode-house:plan` (always; no SKIP)",
+      "anchor": "axis=spec: SELF-CHECK | DISPATCH `shode-house:plan`",
       "root_only": true
     },
     {

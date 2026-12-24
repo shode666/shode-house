@@ -109,7 +109,7 @@ promote to Full and load this reference if the first fix fails or another sympto
 
 ## Hand-off / next skill
 
-Diagnose finished → `verify` (standards axis): review fix + regression unit test · `verify` (runtime axis): integration test เผื่อ pattern อื่น · `operate` (deploy mode): monitoring/alert ถ้าเป็น infra · Domain Expert: ถ้า business rule ผิด
+Diagnose finished → standards check ตาม cook contract: fix + regression unit test · `verify` (runtime axis) เมื่อ trigger: integration test เผื่อ pattern อื่น · `operate` (deploy mode): monitoring/alert ถ้าเป็น infra · Domain Expert: ถ้า business rule ผิด
 
 | Situation | Next skill | Reason |
 |---|---|---|

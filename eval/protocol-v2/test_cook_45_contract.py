@@ -96,14 +96,14 @@ class Cook45Contract(unittest.TestCase):
             self.assertIn(clause, self.readiness)
         implementation = read("references/workflows/implement.md")
         self.assertIn("Before any dispatch or repair, apply", implementation)
-        self.assertIn("one fresh spawn each", implementation)
+        self.assertIn("one fresh spawn per dispatched axis", implementation)
         self.assertIn("exclude the producer", self.contract)
 
     def test_simple_is_a_main_session_exception_not_a_new_entry(self):
         entry = read("skills/workflow/cook/SKILL.md")
         style = read("output-styles/shode-house.md")
         self.assertIn("Fast path** (Simple, 0 children) = inspect", entry)
-        self.assertIn("Simple is the fast path: main edits and runs a targeted check with zero children.", self.contract)
+        self.assertIn("Simple is the fast path: main runs a targeted check with zero children.", self.contract)
         self.assertIn("Main classifies, no classifier worker", self.contract)
         self.assertIn("Simple: main + targeted check, zero children", style)
         self.assertNotIn("dispatch one genuine", entry)
@@ -126,7 +126,7 @@ class Cook45Contract(unittest.TestCase):
         self.assertIn("never drops a triggered role or a gate", entry)
         self.assertIn("Simple checks its own scoped diff and test, not independent acceptance", entry)
         for clause in (
-            "Bounded implementation requires a separate standards reviewer plus triggered axes",
+            "Skill first: main produces at every tier",
             "is mandatory when Phase 1c applies",
             "one fresh worker per applicable axis",
             "Self-review and producer PASS never count",

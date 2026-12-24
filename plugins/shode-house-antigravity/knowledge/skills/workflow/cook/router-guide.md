@@ -86,7 +86,7 @@ Normal work emits no receipt and performs no evidence-only tool call.
 
 Use the native registered agents when the shode-house output style is active. On a
 host without that style, team execution is available only through genuine
-separate-worker delegation. Outside Simple, main coordinates; eligible Main-led Bounded may produce, never review itself. For delegation pass the
+separate-worker delegation. Outside Simple, main produces with the role skills (skill first) and self-checks standards/spec, never as an independent verdict. For delegation pass the
 full generated role path under `agents/`, require the worker to read that file and
 its prerequisite skills, and begin the delegation with
 `router: shode-house@<version> task:<id> phase:<phase> iter:<n>`. Never replace a
@@ -122,12 +122,11 @@ serialize shared writes. Preserve domain and security reviews when triggered.
 Read returned artifacts, integrate and verify against acceptance. A worker's PASS
 is not automatically delivery PASS; self-review is never independent sign-off.
 
-`build` implements; `verify` independently verifies code (standards axis) and affected integration (runtime axis), one axis per fresh worker.
-Every applicable review axis uses its own fresh worker: standards, spec, runtime,
-security, domain and UI. Never combine axes in one worker even when two axes use
+Main produces; every dispatched review axis uses its own fresh worker: runtime,
+security, domain, UI, and standards/spec when the cook contract dispatches them. Never combine axes in one worker even when two axes use
 the same role type.
-Depth follows the risk tier in the harness: Bounded gets one producer and fresh standards/spec reviewers, not the whole pipeline; triggers add roles, nothing removes a triggered one.
-`plan` owns requirements, spec verification and architecture decisions; a spec check is a fresh `plan` spawn that did not write the acceptance.
+Depth follows the risk tier in the harness: Bounded gets main as producer with a standards/spec self-check, not the whole pipeline; triggers add roles, nothing removes a triggered one.
+`plan` owns requirements, spec verification and architecture decisions; a spec check, when dispatched, is a fresh `shode-house:plan` spawn that did not write the acceptance.
 Reuse settled design, not stale verification. UI work needs `design`'s design before
 implementation and affected visual/interaction/a11y evidence. Business-rule changes
 need a `plan` spawn with the relevant domain reference; auth/PII/money/external integration triggers

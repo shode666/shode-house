@@ -856,7 +856,7 @@
       "old_fragment": "schema or migration) move the task up, and the edit still gets independent review (Dave implements, Chris reviews)",
       "replacement": "references/workflows/cook-contract.md",
       "requires": [
-        "Simple is the fast path: main edits and runs a targeted check with zero children",
+        "Simple is the fast path: main runs a targeted check with zero children",
         "Use at least the harness's Bounded tier outside fast path"
       ],
       "reason": "User decision 2026-09-21 (outputs/shode-house-8ss/00-oliver-decisions.md): fast path floor = Dave alone, 1 spawn, targeted test as evidence; Chris joins from the harness Bounded tier upward. The P7 wording demanded Dave + Chris on the fast path, contradicting SPEC §47 and the frozen max_spawns: 1 of E01/P17/P18/P20/P37. The Bounded-tier exclusions (UI, money/auth/PII/external integration, schema or migration) still move a task up out of the fast path, where independent review applies; this is a deliberate, recorded scope change of the review duty, not a silent deletion."
@@ -1712,9 +1712,9 @@
       "replacement": "output-styles/shode-house.md",
       "requires": [
         "dispatch `shode-house:plan` with the matching domain reference and wait for its return before any implementer",
-        "Outside Simple → independent standards + spec review; protected work → `build`"
+        "Outside Simple → main self-checks standards + spec (not independent); triggered axes dispatch"
       ],
-      "reason": "v4 switch: orchestrator.md/oliver.md retire; the rule lives in the router style (ADR iter5 §5.4); superseded by F-1 (ADR iter5 §4) 4.5.2 owner approved main producer for eligible low-risk Bounded with independent Standards and Spec; protected triggers and applicable prior sign-offs remain required."
+      "reason": "v4 switch: orchestrator.md/oliver.md retire; the rule lives in the router style (ADR iter5 §5.4); superseded by F-1 (ADR iter5 §4) 4.5.2 owner approved main producer for eligible low-risk Bounded with independent Standards and Spec; protected triggers and applicable prior sign-offs remain required. 4.5.3 owner approved skill first: main produces and self-checks Standards and Spec (never an independent PASS); triggered axes, explicit-review dispatch and PRE gates remain."
     },
     {
       "source": "agents/orchestrator.md",
@@ -1785,9 +1785,9 @@
       "old_fragment": "- 🔴 v2.6.1 — ห้าม design ข้าม Uma สำหรับ feature ที่มี frontend/UI; ห้าม delegate Dave implement FE โดยไม่มี Uma artifact (pre-implement-ui gate)",
       "replacement": "output-styles/shode-house.md",
       "requires": [
-        "never `build` alone, after an approved design artifact"
+        "UI file → approved design artifact first"
       ],
-      "reason": "v4 switch: orchestrator.md/oliver.md retire; the rule lives in the router style (ADR iter5 §5.4); pre-implement-ui row stays in the workflow root gate table"
+      "reason": "v4 switch: orchestrator.md/oliver.md retire; the rule lives in the router style (ADR iter5 §5.4); pre-implement-ui row stays in the workflow root gate table 4.5.3 owner approved skill first: main produces and self-checks Standards and Spec (never an independent PASS); triggered axes, explicit-review dispatch and PRE gates remain."
     },
     {
       "source": "agents/orchestrator.md",
@@ -1893,9 +1893,9 @@
       "old_fragment": "- 🚫 **Oliver Never Does**: แก้ code/config เอง → **Dave**",
       "replacement": "output-styles/shode-house.md",
       "requires": [
-        "Outside Simple or eligible Main-led Bounded, main never edits code/config or runs verification; it never acts as tech lead or issues a reviewer verdict"
+        "Main produces at every tier (skill first): edits code/config, runs verification, self-checks, or spawns `shode-house:build` for parallel slices; never acts as tech lead or issues an independent reviewer verdict"
       ],
-      "reason": "v4 switch: orchestrator.md/oliver.md retire; the rule lives in the router style (ADR iter5 §5.4) 4.5.2 owner approved main producer for eligible low-risk Bounded with independent Standards and Spec; protected triggers and applicable prior sign-offs remain required."
+      "reason": "v4 switch: orchestrator.md/oliver.md retire; the rule lives in the router style (ADR iter5 §5.4) 4.5.2 owner approved main producer for eligible low-risk Bounded with independent Standards and Spec; protected triggers and applicable prior sign-offs remain required. 4.5.3 owner approved skill first: main produces and self-checks Standards and Spec (never an independent PASS); triggered axes, explicit-review dispatch and PRE gates remain."
     },
     {
       "source": "output-styles/oliver.md",
@@ -1983,9 +1983,9 @@
       "old_fragment": "UI file (html/css/js view) → Dave + `ui-test`/Uma, never Dave alone",
       "replacement": "output-styles/shode-house.md",
       "requires": [
-        "UI file → `shode-house:build` + `shode-house:design`, never `build` alone"
+        "UI file → approved design artifact first, then `shode-house:design` reviews the rendered change"
       ],
-      "reason": "v4 switch: orchestrator.md/oliver.md retire; the rule lives in the router style (ADR iter5 §5.4); ui-test load stays mandatory in discipline/bodies"
+      "reason": "v4 switch: orchestrator.md/oliver.md retire; the rule lives in the router style (ADR iter5 §5.4); ui-test load stays mandatory in discipline/bodies 4.5.3 owner approved skill first: main produces and self-checks Standards and Spec (never an independent PASS); triggered axes, explicit-review dispatch and PRE gates remain."
     },
     {
       "source": "output-styles/oliver.md",
@@ -2118,9 +2118,9 @@
       "old_fragment": "- 🚫 **Oliver Never Does**: เขียน production code เอง → **Dave**",
       "replacement": "output-styles/shode-house.md",
       "requires": [
-        "Outside Simple or eligible Main-led Bounded, main never edits code/config or runs verification; it never acts as tech lead or issues a reviewer verdict"
+        "Main produces at every tier (skill first): edits code/config, runs verification, self-checks, or spawns `shode-house:build` for parallel slices; never acts as tech lead or issues an independent reviewer verdict"
       ],
-      "reason": "v4 switch: orchestrator.md/oliver.md retire; the rule lives in the router style (ADR iter5 §5.4) 4.5.2 owner approved main producer for eligible low-risk Bounded with independent Standards and Spec; protected triggers and applicable prior sign-offs remain required."
+      "reason": "v4 switch: orchestrator.md/oliver.md retire; the rule lives in the router style (ADR iter5 §5.4) 4.5.2 owner approved main producer for eligible low-risk Bounded with independent Standards and Spec; protected triggers and applicable prior sign-offs remain required. 4.5.3 owner approved skill first: main produces and self-checks Standards and Spec (never an independent PASS); triggered axes, explicit-review dispatch and PRE gates remain."
     },
     {
       "source": "output-styles/oliver.md",
@@ -2500,9 +2500,9 @@
       "old_fragment": "Bella and Sara light, Dave, Chris and Quinn",
       "replacement": "skills/discipline/shode-house-workflow/harness.md",
       "requires": [
-        "`plan` (requirements mode) and `plan` (architecture mode) light unless applicable gate evidence is valid, `build`, `verify` (standards axis) and `verify` (runtime axis)"
+        "`plan` (requirements mode) and `plan` (architecture mode) light unless applicable gate evidence is valid, main produces and self-checks, `verify` (runtime axis)"
       ],
-      "reason": "v4 S3 persona -> agent id (UD R9): same Standard-feature team by agent id 4.5.2 owner approved main producer for eligible low-risk Bounded with independent Standards and Spec; protected triggers and applicable prior sign-offs remain required."
+      "reason": "v4 S3 persona -> agent id (UD R9): same Standard-feature team by agent id 4.5.2 owner approved main producer for eligible low-risk Bounded with independent Standards and Spec; protected triggers and applicable prior sign-offs remain required. 4.5.3 owner approved skill first: main produces and self-checks Standards and Spec (never an independent PASS); triggered axes, explicit-review dispatch and PRE gates remain."
     },
     {
       "source": "skills/discipline/shode-house-workflow/smart-coop.md",
@@ -2731,9 +2731,9 @@
       "old_fragment": "verdict PASS/FAIL → **Chris/Quinn/Uma**",
       "replacement": "output-styles/shode-house.md",
       "requires": [
-        "Outside Simple or eligible Main-led Bounded, main never edits code/config or runs verification; it never acts as tech lead or issues a reviewer verdict."
+        "Main produces at every tier (skill first): edits code/config, runs verification, self-checks, or spawns `shode-house:build` for parallel slices; never acts as tech lead or issues an independent reviewer verdict."
       ],
-      "reason": "v4 S3 (W10b): output-styles/oliver.md is deleted (ADR §5.3, replaced by the router style output-styles/shode-house.md). The router never issues a verdict; reviewers do (Review card). 4.5.2 owner approved main producer for eligible low-risk Bounded with independent Standards and Spec; protected triggers and applicable prior sign-offs remain required."
+      "reason": "v4 S3 (W10b): output-styles/oliver.md is deleted (ADR §5.3, replaced by the router style output-styles/shode-house.md). The router never issues a verdict; reviewers do (Review card). 4.5.2 owner approved main producer for eligible low-risk Bounded with independent Standards and Spec; protected triggers and applicable prior sign-offs remain required. 4.5.3 owner approved skill first: main produces and self-checks Standards and Spec (never an independent PASS); triggered axes, explicit-review dispatch and PRE gates remain."
     },
     {
       "source": "output-styles/oliver.md",
@@ -2758,18 +2758,18 @@
       "old_fragment": "everything else → Dave + Chris review",
       "replacement": "output-styles/shode-house.md",
       "requires": [
-        "Outside Simple → independent standards + spec review; protected work → `build`."
+        "Outside Simple → main self-checks standards + spec (not independent); triggered axes dispatch."
       ],
-      "reason": "v4 S3 (W10b): output-styles/oliver.md is deleted (ADR §5.3, replaced by the router style output-styles/shode-house.md). Same fast-path fallback in the style's dispatch floor by agent id. 4.5.2 owner approved main producer for eligible low-risk Bounded with independent Standards and Spec; protected triggers and applicable prior sign-offs remain required."
+      "reason": "v4 S3 (W10b): output-styles/oliver.md is deleted (ADR §5.3, replaced by the router style output-styles/shode-house.md). Same fast-path fallback in the style's dispatch floor by agent id. 4.5.2 owner approved main producer for eligible low-risk Bounded with independent Standards and Spec; protected triggers and applicable prior sign-offs remain required. 4.5.3 owner approved skill first: main produces and self-checks Standards and Spec (never an independent PASS); triggered axes, explicit-review dispatch and PRE gates remain."
     },
     {
       "source": "skills/discipline/shode-house-workflow/harness.md",
       "old_fragment": "or storage boundary; Bella re-checks spec only if acceptance changed",
       "replacement": "skills/discipline/shode-house-workflow/harness.md",
       "requires": [
-        "`plan` (requirements mode) (spec axis) is dispatched on every review round; with no spec source it returns `BLOCKED: no-spec` (never SKIP); it re-reads acceptance when acceptance changed"
+        "with no spec source the spec check is `BLOCKED: no-spec` (never SKIP); it re-reads acceptance when acceptance changed"
       ],
-      "reason": "UD R57/R62 (ADR F-2, erratum 3 §1.13 alignment list): the spec axis is always dispatched; no spec -> BLOCKED: no-spec (stricter than 're-checks spec only if acceptance changed')."
+      "reason": "UD R57/R62 (ADR F-2, erratum 3 §1.13 alignment list): the spec axis is always dispatched; no spec -> BLOCKED: no-spec (stricter than 're-checks spec only if acceptance changed'). 4.5.3 owner approved skill first: main produces and self-checks Standards and Spec (never an independent PASS); triggered axes, explicit-review dispatch and PRE gates remain."
     },
     {
       "source": "skills/workflow/ask/SKILL.md",
@@ -2859,7 +2859,7 @@
       "old_fragment": "ไม่มี spec จริง ๆ → Spec axis รายงาน **\"no spec available\"** ห้าม pass เงียบ",
       "replacement": "skills/discipline/review-checklist/intake.md",
       "requires": [
-        "ไม่มี spec จริง ๆ → Spec axis ยัง dispatch และคืน **`BLOCKED: no-spec`** (\"no spec available\") = acceptance ขาด ห้าม pass เงียบ"
+        "ไม่มี spec จริง ๆ → Spec axis ยังรัน (self-check หรือ dispatch) และคืน **`BLOCKED: no-spec`** (\"no spec available\") = acceptance ขาด ห้าม pass เงียบ"
       ],
       "reason": "UD R57/R62 (ADR F-2, erratum 3 §1.13): the spec axis is still dispatched and returns BLOCKED: no-spec (stricter)."
     },
@@ -2868,7 +2868,7 @@
       "old_fragment": "ไม่มี spec → ข้าม Spec axis แล้วเขียน **\"no spec available\"** ใน report (ไม่ใช่ pass เงียบ ๆ)",
       "replacement": "skills/discipline/review-checklist/spec-axis.md",
       "requires": [
-        "ไม่มี spec → ยัง dispatch Spec axis (ห้าม SKIP) แล้วคืน **`BLOCKED: no-spec`** (\"no spec available\") ใน report"
+        "ไม่มี spec → Spec axis ยังรัน (ห้าม SKIP) แล้วคืน **`BLOCKED: no-spec`** (\"no spec available\") ใน report"
       ],
       "reason": "UD R57/R62 (ADR F-2, erratum 3 §1.13): no skip of the spec axis; it returns BLOCKED: no-spec (stricter)."
     },
@@ -3039,9 +3039,9 @@
       "old_fragment": "business-analyst and solution-architect light, developer, code-reviewer and qa-engineer",
       "replacement": "skills/discipline/shode-house-workflow/harness.md",
       "requires": [
-        "`plan` (requirements mode) and `plan` (architecture mode) light unless applicable gate evidence is valid, `build`, `verify` (standards axis) and `verify` (runtime axis)"
+        "`plan` (requirements mode) and `plan` (architecture mode) light unless applicable gate evidence is valid, main produces and self-checks, `verify` (runtime axis)"
       ],
-      "reason": "4.0.1 core-agent consolidation (18 types -> 6; shode-house-jni): retired-role list/persona line reworded to the 4.0.1 type names; the rule it carried stays at the replacement 4.5.2 owner approved main producer for eligible low-risk Bounded with independent Standards and Spec; protected triggers and applicable prior sign-offs remain required."
+      "reason": "4.0.1 core-agent consolidation (18 types -> 6; shode-house-jni): retired-role list/persona line reworded to the 4.0.1 type names; the rule it carried stays at the replacement 4.5.2 owner approved main producer for eligible low-risk Bounded with independent Standards and Spec; protected triggers and applicable prior sign-offs remain required. 4.5.3 owner approved skill first: main produces and self-checks Standards and Spec (never an independent PASS); triggered axes, explicit-review dispatch and PRE gates remain."
     },
     {
       "source": "skills/discipline/shode-house-workflow/smart-coop.md",
@@ -3445,22 +3445,22 @@
       "source": "skills/workflow/cook/router-guide.md",
       "old_fragment": "coordinate per § Dispatch real specialists.",
       "replacement": "references/workflows/cook-contract.md",
-      "requires": ["genuine separate-worker delegation", "Outside Simple the main session remains coordinator"],
-      "reason": "4.4 P1.1 uses a single host-neutral source for coordination and delegation."
+      "requires": ["genuine separate-worker delegation", "Main produces and coordinates"],
+      "reason": "4.4 P1.1 uses a single host-neutral source for coordination and delegation. 4.5.3 owner approved skill first: main produces and self-checks Standards and Spec (never an independent PASS); triggered axes, explicit-review dispatch and PRE gates remain."
     },
     {
       "source": "skills/workflow/cook/router-guide.md",
       "old_fragment": "Fast path floor = `build` alone, targeted test as evidence; never lighter than the router style's exclusions (not restated here) and never lighter than the harness Bounded tier's, which apply in addition (UI",
       "replacement": "references/workflows/cook-contract.md",
-      "requires": ["Simple is the fast path: main edits and runs a targeted check with zero children", "UI, schema or migration, dependency manifest/lockfile changes", "Use at least the harness's Bounded tier outside fast path"],
+      "requires": ["Simple is the fast path: main runs a targeted check with zero children", "UI, schema or migration, dependency manifest/lockfile changes", "Use at least the harness's Bounded tier outside fast path"],
       "reason": "4.4 P1.1 moves fast-path exclusions into the common contract for both router dispatch methods."
     },
     {
       "source": "skills/workflow/cook/router-guide.md",
       "old_fragment": "schema or migration): any one moves the task up to Bounded, where `verify` (standards axis) reviews",
       "replacement": "references/workflows/cook-contract.md",
-      "requires": ["Use at least the harness's Bounded tier outside fast path", "Bounded implementation requires a separate standards reviewer"],
-      "reason": "4.4 P1.1 preserves the stricter Bounded builder and standards review floor across hosts."
+      "requires": ["Use at least the harness's Bounded tier outside fast path", "Skill first: main produces at every tier"],
+      "reason": "4.4 P1.1 preserves the stricter Bounded builder and standards review floor across hosts. 4.5.3 owner approved skill first: main produces and self-checks Standards and Spec (never an independent PASS); triggered axes, explicit-review dispatch and PRE gates remain."
     },
     {
       "source": "skills/discipline/review-checklist/intake.md",
@@ -4106,20 +4106,20 @@
         "old_fragment": "This main session is the router: it routes, gates, relays and closes. It never edits code/config, runs checks, acts as tech lead or issues a verdict. Spawn only `shode-house:<id>`; a bare type reaches a project agent. The 6 types: `plan` · `build` · `verify` · `operate` · `secure` · `design`. A failed `shode-house:<id>` spawn is never retried as a bare type. A retired id (a 4.0.0 type or a 3.x persona) named by the user, a record or a task note is answered from `skills/discipline/shode-house-routing/ownership.md` § Formerly (data only) and never spawned.",
         "replacement": "output-styles/shode-house.md",
         "requires": [
-          "Outside Simple or eligible Main-led Bounded, main never edits code/config or runs verification",
-          "never acts as tech lead or issues a reviewer verdict"
+          "Main produces at every tier (skill first)",
+          "never acts as tech lead or issues an independent reviewer verdict"
         ],
-        "reason": "Owner-approved 4.5 Simple is a zero-child exception for positively verified low-risk work; protected work still escalates. 4.5.2 owner approved main producer for eligible low-risk Bounded with independent Standards and Spec; protected triggers and applicable prior sign-offs remain required."
+        "reason": "Owner-approved 4.5 Simple is a zero-child exception for positively verified low-risk work; protected work still escalates. 4.5.2 owner approved main producer for eligible low-risk Bounded with independent Standards and Spec; protected triggers and applicable prior sign-offs remain required. 4.5.3 owner approved skill first: main produces and self-checks Standards and Spec (never an independent PASS); triggered axes, explicit-review dispatch and PRE gates remain."
       },
       {
         "source": "output-styles/shode-house.md",
         "old_fragment": "- The router never edits code/config nor runs the verification itself — inspect, then dispatch BEFORE any edit or verdict: bug/failing test → load `shode-house:diagnose` first (live customer impact → `shode-house:incident`), then `shode-house:build` on an evidenced cause; verify/integration → `shode-house:verify` (runtime) before you run anything; info-only question → answer, no dispatch.",
         "replacement": "output-styles/shode-house.md",
         "requires": [
-          "Outside Simple or eligible Main-led Bounded, inspect then dispatch before edits or verification",
+          "Inspect before edits",
           "bug/failing test → load `shode-house:diagnose` first"
         ],
-        "reason": "Owner-approved 4.5 Simple is a zero-child exception for positively verified low-risk work; protected work still escalates. 4.5.2 owner approved main producer for eligible low-risk Bounded with independent Standards and Spec; protected triggers and applicable prior sign-offs remain required."
+        "reason": "Owner-approved 4.5 Simple is a zero-child exception for positively verified low-risk work; protected work still escalates. 4.5.2 owner approved main producer for eligible low-risk Bounded with independent Standards and Spec; protected triggers and applicable prior sign-offs remain required. 4.5.3 owner approved skill first: main produces and self-checks Standards and Spec (never an independent PASS); triggered axes, explicit-review dispatch and PRE gates remain."
       },
       {
         "source": "output-styles/shode-house.md",
@@ -4127,9 +4127,9 @@
         "replacement": "output-styles/shode-house.md",
         "requires": [
           "Simple: main + targeted check, zero children",
-          "Outside Simple → independent standards + spec review; protected work → `build`."
+          "Outside Simple → main self-checks standards + spec (not independent); triggered axes dispatch."
         ],
-        "reason": "Owner-approved 4.5 Simple is a zero-child exception for positively verified low-risk work; protected work still escalates. 4.5.2 owner approved main producer for eligible low-risk Bounded with independent Standards and Spec; protected triggers and applicable prior sign-offs remain required."
+        "reason": "Owner-approved 4.5 Simple is a zero-child exception for positively verified low-risk work; protected work still escalates. 4.5.2 owner approved main producer for eligible low-risk Bounded with independent Standards and Spec; protected triggers and applicable prior sign-offs remain required. 4.5.3 owner approved skill first: main produces and self-checks Standards and Spec (never an independent PASS); triggered axes, explicit-review dispatch and PRE gates remain."
       },
       {
         "source": "skills/workflow/cook/SKILL.md",
@@ -4162,6 +4162,54 @@
           "One unknown → full workflow."
         ],
         "reason": "Owner-approved 4.5.2 direct regression test is part of one local deterministic change; original risk boundaries and unknown escalation remain."
+      },
+      {
+        "source": "skills/discipline/shode-house-workflow/harness.md",
+        "old_fragment": "or storage boundary; `plan` (requirements mode) (spec axis) is dispatched on every review round; with no spec source it returns `BLOCKED: no-spec` (never SKIP); it re-reads acceptance when acceptance changed",
+        "replacement": "references/workflows/cook-contract.md",
+        "requires": [
+          "Main self-checks against pinned acceptance",
+          "Missing spec gives `BLOCKED: no-spec`",
+          "Self-review and producer PASS never count"
+        ],
+        "reason": "User decision 2026-12-24 (bd shode-house-xv4, 4.5.3 skill first): main produces at every tier and self-checks Standards and Spec with review-checklist, reported as not independently reviewed and never as an independent PASS; explicit review, a user ask or a project requirement still dispatches fresh Standards/Spec; triggered runtime/security/domain/UI axes and Phase 1c/domain/design PRE gates remain."
+      },
+      {
+        "source": "skills/workflow/cook/router-guide.md",
+        "old_fragment": "Outside Simple, main coordinates; eligible Main-led Bounded may produce, never review itself",
+        "replacement": "skills/workflow/cook/router-guide.md",
+        "requires": [
+          "Outside Simple, main produces with the role skills (skill first) and self-checks standards/spec, never as an independent verdict"
+        ],
+        "reason": "User decision 2026-12-24 (bd shode-house-xv4, 4.5.3 skill first): main produces at every tier and self-checks Standards and Spec with review-checklist, reported as not independently reviewed and never as an independent PASS; explicit review, a user ask or a project requirement still dispatches fresh Standards/Spec; triggered runtime/security/domain/UI axes and Phase 1c/domain/design PRE gates remain."
+      },
+      {
+        "source": "skills/workflow/cook/router-guide.md",
+        "old_fragment": "`build` implements; `verify` independently verifies code (standards axis) and affected integration (runtime axis), one axis per fresh worker.",
+        "replacement": "skills/workflow/cook/router-guide.md",
+        "requires": [
+          "every dispatched review axis uses its own fresh worker",
+          "Never combine axes in one worker"
+        ],
+        "reason": "User decision 2026-12-24 (bd shode-house-xv4, 4.5.3 skill first): main produces at every tier and self-checks Standards and Spec with review-checklist, reported as not independently reviewed and never as an independent PASS; explicit review, a user ask or a project requirement still dispatches fresh Standards/Spec; triggered runtime/security/domain/UI axes and Phase 1c/domain/design PRE gates remain."
+      },
+      {
+        "source": "skills/workflow/ask/SKILL.md",
+        "old_fragment": "Dave implements; Chris and Quinn independently verify code and affected integration.",
+        "replacement": "skills/workflow/cook/router-guide.md",
+        "requires": [
+          "Main produces; every dispatched review axis uses its own fresh worker"
+        ],
+        "reason": "User decision 2026-12-24 (bd shode-house-xv4, 4.5.3 skill first): main produces at every tier and self-checks Standards and Spec with review-checklist, reported as not independently reviewed and never as an independent PASS; explicit review, a user ask or a project requirement still dispatches fresh Standards/Spec; triggered runtime/security/domain/UI axes and Phase 1c/domain/design PRE gates remain."
+      },
+      {
+        "source": "skills/workflow/dev-gate/SKILL.md",
+        "old_fragment": "Chris 7-dim + Quinn integration matrix (used by /implement Phase 3b + /review)",
+        "replacement": "skills/workflow/dev-gate/SKILL.md",
+        "requires": [
+          "standards/spec self-check (or dispatch) + triggered axes"
+        ],
+        "reason": "User decision 2026-12-24 (bd shode-house-xv4, 4.5.3 skill first): main produces at every tier and self-checks Standards and Spec with review-checklist, reported as not independently reviewed and never as an independent PASS; explicit review, a user ask or a project requirement still dispatches fresh Standards/Spec; triggered runtime/security/domain/UI axes and Phase 1c/domain/design PRE gates remain."
       }
   ]
 }

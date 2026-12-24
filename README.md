@@ -26,6 +26,10 @@ Shode House จัดทีมพัฒนาซอฟต์แวร์ผ่�
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/shode666/shode-house/actions/workflows/ci.yml/badge.svg)](https://github.com/shode666/shode-house/actions/workflows/ci.yml)
 
+## 4.5.3 (candidate) มีอะไรใหม่
+
+Skill first ไม่ใช่ agent first: นอก Simple ทุก tier ให้ session หลักเป็นผู้ผลิตโดยโหลด skill ของบทบาทนั้นเอง (engineering-loop, build method, dev-gate) และ self-check standards/spec ด้วย `review-checklist` ผลรายงานเป็น `SELF-CHECK (not independently reviewed)` ไม่นับเป็น independent PASS. Spawn agent เฉพาะ gate อิสระของแกนที่ trigger (runtime, security, domain, UI) ครั้งเดียวบน pin สุดท้าย; Phase 1c `secure`, domain `plan` และ design ที่อนุมัติแล้วยังต้องมาก่อนแก้. `cook review`, การขอ review อิสระ หรือโปรเจกต์ที่บังคับ ยัง spawn standards/spec แยกตามเดิม. ยังไม่มีผลวัด token ของรุ่นนี้.
+
 ## 4.5.2 มีอะไรใหม่
 
 ลด context ซ้ำ: งาน deterministic ขนาดเล็กพร้อมเทสต์ที่เกี่ยวข้องใช้ session หลัก; งาน Bounded ที่ acceptance ชัดเจนและไม่มี protected trigger ใช้ session หลักเป็นผู้ผลิต โดยมี standards/spec reviewer อิสระแยกกัน งานเสี่ยงคง specialist ตาม gate. ใช้ PRE evidence เดิมเมื่อ pin และ approval ตรงกัน; ทดสอบ compile/startup ระหว่างทำงาน ไม่รอท้ายงาน. ยังไม่ยืนยันว่าลด token ได้เมื่อเทียบกับ Native หรือ Cook 4.5.1 ในงานใหญ่จาก benchmark ที่มี.
@@ -66,8 +70,8 @@ user ──▶ /shode-house:cook <คำขอ>
             │
    PLAN     ├─ `plan`     discover · requirements ∥ architecture · domain (+ references/domain/*)
             ├─ `design`   Phase 1b (UX, design system)          ├─ `secure`  Phase 1c (threat model)
-   EXECUTE  ├─ `build`    Phase 2 (ขนานกันตาม scope contract)
-   VERIFY   ├─ `design` ui axis (3a) · `verify` standards ∥ runtime · `plan` spec axis · `secure` / domain ตาม trigger
+   EXECUTE  ├─ main      Phase 2 โหลด skill ทำเอง (skill first) · `build` เฉพาะ slice ขนาน
+   VERIFY   ├─ main self-check standards/spec · `design` ui (3a) · `verify` runtime · `secure` / domain ตาม trigger
    TRIAGE   ├─ router     iter ≤ 3 → ปิดงานพร้อมหลักฐาน
    OPERATE  └─ `operate`  deploy (5) · reliability (6)
 ```
@@ -168,9 +172,10 @@ Cowork รับไฟล์ standalone จาก CI และแสดงเว
 you > /shode-house:cook implement "POST /refund — คืนเงินบางส่วนได้ ห้ามเกินยอดจ่าย"
 
 router : classify new-task → `plan` requirements ∥ architecture → `plan` + fintech reference (money) → `secure` (1c)
-`build`  ▸ Verify : 14 passed (paste pytest)
-`verify` standards ∥ runtime : clean · `plan` spec axis : AC-5 (idempotency) ขาด → FAIL
-router : triage → Phase 2 iter 2 → `build` เพิ่ม idempotency key · 16 passed → spec axis 6/6 PASS → ปิดงานพร้อมหลักฐาน
+main ▸ build (skill first) : 14 passed (paste pytest)
+main self-check standards/spec : AC-5 (idempotency) ขาด → FAIL (not independently reviewed)
+router : triage → Phase 2 iter 2 → main เพิ่ม idempotency key · 16 passed · spec 6/6
+`verify` runtime ∥ `secure` ∥ `plan` domain (fresh, final pin) : clean → ปิดงานพร้อมหลักฐาน
 ```
 
 ---
@@ -188,8 +193,9 @@ spawn ด้วยชื่อแบบ `shode-house:<id>` เท่านั้
 | `secure` | Phase 1c threat model · **security axis** · SAST/DAST, secrets, pen test | มี WebSearch |
 | `design` | UX, design system, WCAG 2.2 AA, Design Authority · **ui axis** (3a) · design-run request | ไม่มี Bash (สคริปต์รันผ่าน design runner) |
 
-**แกนรีวิว** แต่ละแกนเป็น spawn ใหม่ และต้องไม่ใช่คนที่ผลิตงานนั้น: standards และ runtime = `verify`, spec = `plan`, security = `secure`,
-domain = `plan` + domain reference, ui = `design` ห้ามรวมหรือจัดลำดับ finding ข้ามแกน
+**แกนรีวิว** (4.5.3 skill first): standards และ spec = main self-check รายงานว่า not independently reviewed ไม่ใช่ independent PASS;
+spawn `verify` / `plan` แยกเฉพาะ `cook review`, ผู้ใช้ขอ หรือโปรเจกต์บังคับ. แกนที่ trigger เป็น spawn ใหม่ครั้งเดียวบน pin สุดท้าย
+และต้องไม่ใช่ผู้ผลิต: runtime = `verify`, security = `secure`, domain = `plan` + domain reference, ui = `design` ห้ามรวมหรือจัดลำดับ finding ข้ามแกน
 
 **Domain references** (โหลดเมื่อจำเป็น ไม่ใช่ agent) มี 7 ตัวใน `references/domain/`: fintech, erp, sap, trading, insurance, booking, ecommerce
 งานใดแตะเงินหรือกฎหมาย ต้องผ่าน `plan` ที่โหลด reference ผ่าน `domain-core` และอ้าง primary source ก่อนจะ claim
@@ -218,8 +224,8 @@ domain = `plan` + domain reference, ui = `design` ห้ามรวมหรื
 | 0 Discovery | `plan` discover (เฉพาะ initiative ใหม่) |
 | 1a Foundation | `plan` requirements ∥ architecture |
 | 1b Pre-Design / 1c Threat Model | `design` (+ domain) / `secure` (มีเงื่อนไข) |
-| 2 Implement | `build` ตาม scope contract |
-| 3a UI Check / 3b Review | `design` / `verify` standards ∥ runtime + `plan` spec axis (verdict default = FAIL) |
+| 2 Implement | main + role skill (skill first); `build` เฉพาะ slice ขนาน ตาม scope contract |
+| 3a UI Check / 3b Review | `design` / main self-check standards + spec, แกนที่ trigger spawn ใหม่ (verdict default = FAIL) |
 | 4 Triage | router (iter ≤ 3) → ปิดงานพร้อมหลักฐาน |
 | 5 Deploy / 6 Operate | `operate` deploy + reliability |
 

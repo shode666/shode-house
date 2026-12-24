@@ -12,8 +12,8 @@
     {"intent": "Resume", "route": "Harness checkpoint", "authority": "Continue the same task"}
   ],
   "review_axes": {
-    "standards": "Always dispatch fresh `shode-house:verify`",
-    "spec": "Always dispatch fresh `shode-house:plan`",
+    "standards": "Main self-checks with `review-checklist` after machine checks",
+    "spec": "Main self-checks against pinned acceptance",
     "runtime": "process, network or storage boundary, Standard-tier work, a full review, or a project requirement",
     "security": "Phase 1c (including auth/session/PII/money/external integration) or when the security sentinel matches",
     "domain": "affected business rules",

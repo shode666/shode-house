@@ -3,6 +3,14 @@
 All notable changes to shode-house plugin.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) + [Semver](https://semver.org/).
 
+## [Unreleased]
+
+### Target: 4.5.3
+
+- Skill first: outside Simple, main produces at every tier with the role skills and self-checks Standards and Spec with `review-checklist`, reported as not independently reviewed and never as an independent PASS.
+- Spawn only triggered independent gates (runtime, security, domain, UI) once on the final pin; Phase 1c security, domain and approved-design PRE gates stay before edits.
+- An explicit review, a user ask for independent review or a project requirement still dispatches fresh Standards and Spec workers. No token reduction is claimed before measurement.
+
 ## [4.5.2] — 2026-12-23
 
 ### Changed
