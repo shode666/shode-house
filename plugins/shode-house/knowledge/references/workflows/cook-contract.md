@@ -13,8 +13,6 @@ All hosts: read pre-workflow. Router style only selects dispatch adapter.
 | Review | [review](./review.md) | Read-only, no auto-fix or external posting. |
 | Resume | Harness checkpoint | Continue the same task from current evidence; no duplicate. |
 
-Unclear? Ask or read-only (chat).
-
 ## Tier and gates
 
 Simple is the fast path: main runs a targeted check with zero children.
@@ -26,7 +24,6 @@ CI/deploy, hooks, permissions/IAM, agent instructions/skills, MCP/runner config,
 Main classifies, no classifier worker. Unclear risk or new boundary: stop Simple
 edits; name the gate, carry task/pin and evidence. Missing required worker → BLOCKED.
 Skill first: main produces at every tier ([implement](./implement.md) § Producer).
-Keep entry triggers, required roles, evidence, R0/R1/R2 and Stop-and-return at every tier.
 Investigate unknowns. Unclear behaviour/diagnosis? Hold edits, end with a final question,
 no async follow-up, polling or dependent dispatch.
 Require matching domain `plan` return before any
