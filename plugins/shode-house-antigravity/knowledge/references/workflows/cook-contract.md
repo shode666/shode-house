@@ -13,7 +13,6 @@ All hosts: read pre-workflow. Router style only selects dispatch adapter.
 | Review | [review](./review.md) | Read-only, no auto-fix or external posting. |
 | Resume | Harness checkpoint | Continue the same task from current evidence; no duplicate. |
 
-Keep flags/full consult; strip only leading init/spec/implement/review.
 Unclear? Ask or read-only (chat).
 
 ## Tier and gates
@@ -54,7 +53,7 @@ Drift/gap → BLOCKED until re-pinned and reviewed. Use one fresh worker per app
 |---|---|
 | Standards | Main self-checks with `review-checklist` after machine checks. Explicit review, user ask or project rule: fresh `shode-house:verify`; exclude the producer. |
 | Spec | Main self-checks against pinned acceptance. Same cases: fresh `shode-house:plan` that did not author or amend acceptance. Missing spec gives `BLOCKED: no-spec`. |
-| Runtime | `shode-house:verify` for a process, network or storage boundary, Standard-tier work, a full review, or a project requirement. |
+| Runtime | `shode-house:verify` for a process, network or storage boundary, Standard-tier work, a full review, or a project requirement; any requested integration check (never main). |
 | Security | `shode-house:secure` for Phase 1c (including auth/session/PII/money/external integration) or when the security sentinel matches. |
 | Domain | `shode-house:plan` with matching reference for affected business rules. |
 | UI | `shode-house:design` for affected UI: visual, interaction and accessibility evidence. Implementation may reuse same-revision Phase 3a. |

@@ -90,10 +90,6 @@ Idempotent — รันซ้ำกี่ครั้งก็เหลือ r
 5. Read `.gitignore` ที่ project root อีกครั้ง → ยืนยันว่ามี effective rule เดียว (ไม่มี duplicate line),
    rule เป็นบรรทัดสุดท้ายของไฟล์ และไฟล์ลงท้ายด้วย newline
 
-- ไม่มี `.gitignore` → สร้างใหม่ด้วย rule นี้บรรทัดเดียว
-- มี `.gitignore` แต่ไม่มี rule นี้ (exact หรือ equivalent spelling) — รวมไฟล์ว่างหรือมีแต่บรรทัดว่าง → append
-  ที่ท้ายไฟล์จริง (หลังบรรทัดว่างท้ายไฟล์) เก็บ entry และบรรทัดว่างเดิมไว้ครบ ไม่เรียงใหม่ ไม่ format ใหม่
-- รัน `cook init` ซ้ำ (fresh หรือ brownfield) → เหลือ effective rule เดียวเสมอ ไม่มี duplicate line
 - เกิดก่อน Phase 2 scaffold (`operate` (deploy mode)'s `.gitignore` step ด้านล่างเติมรายการอื่นต่อจากที่นี่ ไม่ทับ)
 
 ---
@@ -104,51 +100,12 @@ Idempotent — รันซ้ำกี่ครั้งก็เหลือ r
 
 ถาม batch 4-6 คำถาม option-style ผ่าน `AskUserQuestion`:
 
-```
-Q1: Project type?
-  A) Web app (frontend + backend)
-  B) API service (backend only)
-  C) Mobile app (iOS/Android/cross-platform)
-  D) CLI tool / library
-  E) Full-stack monorepo
-
-Q2: Primary stack?
-  A) TypeScript (Next/Nest/Bun) (Recommended modern)
-  B) Python (FastAPI/Django + uv)
-  C) Go (Chi/Echo + sqlc)
-  D) Java/Kotlin (Spring Boot)
-  E) Other (specify)
-
-Q3: Domain focus?
-  A) Generic (no domain)
-  B) Fintech (`plan` with the fintech domain reference lead)
-  C) ERP/Accounting (`plan` with the erp domain reference)
-  D) SAP (`plan` with the sap domain reference)
-  E) Booking (`plan` with the booking domain reference)
-  F) Insurance (`plan` with the insurance domain reference)
-  G) Trading (`plan` with the trading domain reference)
-  H) E-commerce (`plan` with the ecommerce domain reference)
-
-Q4: Tracker? Reuse the confirmed project choice.
-  A) Beads (local)
-  B) GitHub Issues
-  C) Linear
-  D) Jira
-  E) Asana
-  F) Redmine
-  G) Other tracker or Markdown
-
-Q5: Engagement mode default?
-  A) Hybrid (Recommended) — AFK pre-deploy + Interactive deploy
-  B) AFK — full auto, R0 only ask
-  C) Interactive — every hand-off ask
-
-Q6: Sandbox?
-  A) Docker (default)
-  B) Podman (rootless)
-  C) Devcontainer (VS Code)
-  D) Cloud (Codespaces/Vercel)
-```
+- Q1 Project type: web app (FE + BE) · API service · mobile · CLI/library · full-stack monorepo
+- Q2 Primary stack: TypeScript (Next/Nest/Bun) (Recommended modern) · Python (FastAPI/Django + uv) · Go (Chi/Echo + sqlc) · Java/Kotlin (Spring Boot) · other
+- Q3 Domain focus: generic, or `plan` with the fintech · erp · sap · booking · insurance · trading · ecommerce domain reference
+- Q4 Tracker (reuse the confirmed project choice): Beads · GitHub Issues · Linear · Jira · Asana · Redmine · other or Markdown
+- Q5 Engagement mode: Hybrid (Recommended; AFK pre-deploy + interactive deploy) · AFK (R0 only asks) · Interactive (every hand-off asks)
+- Q6 Sandbox: Docker (default) · Podman (rootless) · Devcontainer · Cloud (Codespaces/Vercel)
 
 ### Phase 2: Scaffold (`operate` (deploy mode) + `plan` (requirements mode) parallel)
 
@@ -197,16 +154,7 @@ ls tests/e2e/                # paste folder structure
 
 ### Phase 4: Hand-off (router)
 
-```
-[router] Init เสร็จ ✅
-- Project: {{PROJECT_NAME}}
-- Stack: {{STACK}} | Domain: {{DOMAIN}} | Tracker: {{TRACKER}}
-- Mode: {{MODE}} | Sandbox: {{SANDBOX}}
-
-Next steps:
-1. cook spec [feature] → start first design (or --stop --estimate for proposal)
-2. cook implement [feature] → if spec already exists
-```
+Report project, stack, domain, tracker, mode and sandbox, then next steps: `cook spec [feature]` (or `--stop --estimate` for a proposal), or `cook implement [feature]` if a spec exists.
 
 ---
 
@@ -215,8 +163,7 @@ Next steps:
 ตัวอย่าง: `cook init --quick "FastAPI + Postgres + Redis"`
 
 ### 0. Prerequisite (`operate` (deploy mode))
-- `brew install beads node` + `curl -LsSf https://astral.sh/uv/install.sh | sh`
-- ยืนยัน `bd`, `npx`, `uv` พร้อมใช้
+- ยืนยันว่า CLI ที่ stack และ tracker ต้องใช้ (เช่น `bd`, `npx`, `uv`) พร้อมใช้; ติดตั้งเฉพาะเมื่อได้รับอนุญาต
 
 ### 1. Mini-clarify (`operate` (deploy mode) prepares; router asks — up to 2 unresolved questions)
 
@@ -280,7 +227,6 @@ Default: **Caddy** (auto HTTPS, simple)
 9. บังคับ verify (anti-puppet) — paste output จริง
 10. Save confirmed defaults in the existing record home; `.shode-house/config.yaml` is only for an explicitly adopted script runtime.
 11. **Harness contract** — establish coordination using the host tools and confirmed checkpoint described in `skills/discipline/shode-house-workflow/harness.md`. Do not require marker/config files, hooks or a generated runner merely to satisfy the plugin. `operate` (deploy mode) generates a project runner only for an authorized concrete runtime need; preserve brownfield structure and existing guidance.
-12. ตอบภาษาเดียวกับที่ user เขียนมาล่าสุด (`shode-house-discipline` § Response Language); code/path/command/log verbatim
 
 ## Skill composition
 

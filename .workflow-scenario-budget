@@ -14,15 +14,15 @@
 # 8ss rc2 fixes (report 33): output style 10,131 -> 10,126 B (F1-F3 wording + identity sentence restored, paid by restated heading/gloss filler) -> every scenario -5 B
 # v4.0.1 consolidation (18 types -> 6, shode-house-jni): scenarios list one entry per SPAWN (verify twice = two spawns) and a domain spawn = a plan spawn + domain-core (the 4.0.0 experts preloaded it; the domain reference is the former catalogue, a lazy ref no 4.0.0 scenario counted). Every value re-measured and at or below its 4.0.0 value; the router style grew (+1.7 KB: 6-type table, review-card names, served-model and Formerly sentences) and the agent bodies shrank. Iter 2 (Standards F2): `build` now preloads discipline + deliverable (+3,165 B per build spawn), so the scenarios that spawn `build` moved UP from the iter-1 value (never above the 4.0.0 value); the others went down by 1-2 B.
 # 4.5.3 skill first (shode-house-xv4): implement/phase3b count main-loaded build+review skills instead of build/verify/verify/plan spawns; only triggered axes spawn -> re-measured DOWN
-consult=33600
+consult=33598
 design-system-be=65912
 design-system-fe=123762
 diagnose-fast=43305
 diagnose-full=74417
 full-fanout=139072
-implement-be=95910
-implement-ui=121158
+implement-be=94887
+implement-ui=120135
 map-mode=48450
-phase3b-base=50487
-phase3b-sensitive=89629
-review-cmd=96327
+phase3b-base=49473
+phase3b-sensitive=88606
+review-cmd=94159

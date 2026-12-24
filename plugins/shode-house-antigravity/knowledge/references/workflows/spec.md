@@ -16,16 +16,7 @@
 
 ## Flag parsing (router step 0)
 
-```bash
-STOP=false
-ESTIMATE=false
-ARGS=$(echo "$ARGUMENTS" | sed -E 's/--stop|--estimate//g' | xargs)
-
-[[ "$ARGUMENTS" == *--stop* ]] && STOP=true
-[[ "$ARGUMENTS" == *--estimate* ]] && ESTIMATE=true
-
-# `--stop` without `--estimate` → no estimation (No Man-Day default); say in the summary that `--estimate` adds it — do not ask
-```
+Strip `--stop` / `--estimate` from `$ARGUMENTS` and set the two flags. `--stop` without `--estimate` → no estimation (No Man-Day default); say in the summary that `--estimate` adds it — do not ask.
 
 | Flag combo | Mode | Use case |
 |---|---|---|
@@ -76,25 +67,7 @@ each via the common contract's host adapter. Run in parallel when capacity allow
 - (1 pass สั้น ๆ, ไม่ใช่ multi-round Coop)
 
 ### Sign-off + task note (compact)
-Prepare the task note. Post only with tracker write authority.
-```
-## Phase 1a — Foundation (`plan` (requirements mode) + `plan` (architecture mode))
-
-### BRD (`plan` (requirements mode))
-- FR: [count]; Story: [count]; AC: [count]
-- Key risk: [1-2 line]
-- Open Q: [list]
-
-### ADR (`plan` (architecture mode))
-- Tech stack: [stack]
-- ADR-N decisions: [list IDs + 1-line each]
-- NFR p95: [target]
-- Threat model: [top 3]
-
-### Cross-validation
-- FR-N ↔ ADR-M: aligned ✅
-- (any unresolved → mark and escalate)
-```
+Prepare the task note (post only with tracker write authority): BRD counts (FR/Story/AC), key risk, open questions; ADR stack, decisions (ID + 1 line), NFR p95, top-3 threats; FR ↔ ADR cross-validation, unresolved items marked and escalated.
 
 ⏸️ **Gate: pre-spec-expand** — `plan` (requirements mode) + `plan` (architecture mode) sign-off + no unresolved conflict → unlock Phase 1b
 
@@ -152,17 +125,7 @@ T-shirt size (XS/S/M/L/XL) ต่อ module:
 - Integration
 - QA
 
-Task note:
-```
-## Estimation
-| Module | T-shirt | Confidence | Note |
-|---|---|---|---|
-| Foundation | M | high | infra + auth |
-| <Business-1> | L | medium | <reason> |
-| QA pyramid | M | high | unit + integration + E2E |
-| Integration | S | high | 2 external API |
-**Total**: XL · **Confidence**: medium · **Risk drivers**: <top 3>
-```
+Task note: a table Module | T-shirt | Confidence | Note, then **Total**, **Confidence** and the top-3 **Risk drivers**.
 
 → `outputs/04-estimation.md`
 
@@ -251,7 +214,6 @@ User responses → M2 classify:
 6. ห้าม skip domain ถ้า touch business rule (regulation/money rule risk)
 7. ห้าม implement code (ใช้ `cook implement` หลัง spec)
 8. v3.1 — **`--stop` ต้องระบุ output destination** (default outputs/; proposal → CC ให้ `plan` (discover mode) review)
-9. ตอบภาษาเดียวกับที่ user เขียนมาล่าสุด (`shode-house-discipline` § Response Language); code/path/command/log verbatim
 
 ## Skill composition
 

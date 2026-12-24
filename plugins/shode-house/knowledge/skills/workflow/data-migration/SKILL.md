@@ -100,6 +100,7 @@ C) CONTRACT  หยุด dual-write → drop คอลัมน์/ตารา
 - ห้าม `UPDATE` ยอดใน ledger — ใช้ correcting entry
 - ห้าม deploy migration โดยไม่ซ้อม rollback
 - ห้ามรัน migration บน prod โดยไม่มี authorization และ gate evidence — `operate` (deploy mode) owns execution preparation; follow the actual project/host approval mechanism and preserve any explicit human-execution requirement.
+- ห้ามเอ่ยชื่อ DB client / migration tool (`psql`, `flyway`, `alembic`, …) ใน shell command ระหว่าง inspect — รวม grep pattern และ `command -v`; หาไฟล์และ config ด้วย Grep/Glob/Read tool แทน
 
 ## Skill composition
 

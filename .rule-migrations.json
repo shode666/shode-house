@@ -4210,6 +4210,15 @@
           "standards/spec self-check (or dispatch) + triggered axes"
         ],
         "reason": "User decision 2026-12-24 (bd shode-house-xv4, 4.5.3 skill first): main produces at every tier and self-checks Standards and Spec with review-checklist, reported as not independently reviewed and never as an independent PASS; explicit review, a user ask or a project requirement still dispatches fresh Standards/Spec; triggered runtime/security/domain/UI axes and Phase 1c/domain/design PRE gates remain."
+      },
+      {
+        "source": "output-styles/shode-house.md",
+        "old_fragment": "- Follow the shared routing contract loaded by `cook`.",
+        "replacement": "skills/workflow/cook/SKILL.md",
+        "requires": [
+          "Read the host-neutral [cook contract](../../../references/workflows/cook-contract.md)"
+        ],
+        "reason": "4.5.3 (bd shode-house-ihv): the cook entry already makes reading the contract its first step on every host; the style line was a duplicate, cut to pay for the E04/E06/E12 router-style rules within the consult budget."
       }
   ]
 }

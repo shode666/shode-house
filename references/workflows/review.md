@@ -68,21 +68,9 @@ Review ตาม path ตรงๆ
    - ระบุ expected vs actual value (ถ้าผู้ใช้ไฮไลต์ / mark)
    - หา UI element ระบุ page/route (เช่น `/booking/summary`, `/invoice/preview`)
 
-3. **Locate suspect code** — ใช้ keyword + UI clue:
-   ```bash
-   # ตัวอย่าง "การคำนวนหน้านี้ผิด" + screenshot หน้า invoice
-   grep -rn "calculateTotal\|computeAmount\|sumPrice" --include="*.ts" --include="*.py"
-   glob "**/invoice/**/*.{ts,vue,py}"
-   ```
+3. **Locate suspect code** with Grep/Glob on the keywords and UI clues (functions, routes, pages).
 
-4. **Present candidate files** และตรวจหลักฐานเพื่อยืนยันเส้นทาง bug:
-   ```
-   จาก description + screenshot ผมสงสัยไฟล์:
-   - src/services/invoice/calculator.ts (logic หลัก)
-   - src/pages/invoice/summary.vue (render)
-   - src/utils/money.ts (format)
-   เริ่มตรวจ 3 ไฟล์นี้ตามเส้นทาง bug; ถ้าหลักฐานยังแยก target ไม่ได้จึงถาม user
-   ```
+4. **Inspect the candidate files** along the bug path (logic, render, format); ask the user only if the evidence cannot isolate the target.
 
 5. Cite the confirmed canonical task. Return proposed updates in the conversation.
    A task or evidence-home write requires explicit user authority.
@@ -171,11 +159,7 @@ Kickoff: pin fixed point ก่อน (Step 0.5, `skills/discipline/review-check
 
 ## Step 2 — Consolidated Report
 
-Format + storage rules + severity grading + loop routing — **ทั้งหมดอยู่ใน `shode-house:review-checklist` skill**:
-- § Severity Grading (🔴/🟠/🟡/🔵/💡)
-- § REVIEW Report Format (confirmed evidence home, Markdown fallback)
-- § Loop Routing Recommendation
-- § Anti-Puppet Gate (paste tool output)
+Format, storage, severity grading (🔴/🟠/🟡/🔵/💡), loop routing and the Anti-Puppet gate live in `shode-house:review-checklist` (§ Severity Grading, § REVIEW Report Format, § Loop Routing Recommendation, § Anti-Puppet Gate).
 
 **Storage rule**: return the report in the conversation for read-only work. For
 authorized writes use the confirmed evidence home per `skills/discipline/review-checklist/report-format.md`.
@@ -189,4 +173,3 @@ service access as pending sync.
 - อ่านโค้ดจริงทุกไฟล์ (prefer `Grep` > `Read` full file)
 - Run static analysis ถ้ามี (Bash)
 - Task IDs never authorize posting. Return proposed updates to the router without write authority.
-- ตอบภาษาเดียวกับที่ user เขียนมาล่าสุด (`shode-house-discipline` § Response Language); code/path/command/log verbatim

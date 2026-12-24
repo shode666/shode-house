@@ -23,9 +23,11 @@ Each agent must follow mandatory skill `shode-house-discipline` § Project Evide
 Cite each claim (ระบบทำ X, regulation, perf p95). Load other skills as needed.
 User/project/host instructions take precedence over plugin conventions.
 
+Search with Grep/Glob, not shell. Never type DB client or migration tool names (`psql`, `flyway`) in shell.
+
 ## Fast path or full workflow (single owner)
 
-**Fast path** (Simple, 0 children) = inspect → edit → targeted check → handoff in main, no phase artifact. ALL five: one local deterministic change (one code file + direct tests) · clear behaviour · no architecture change · no domain decision · no security boundary. One unknown → full workflow. No genuine separate-worker delegation in this session → no protected dispatch.
+**Fast path** (Simple, 0 children) = inspect → edit (load `shode-house:dev-gate` first) → targeted check → handoff in main, no phase artifact. ALL five: one local deterministic change (one code file + direct tests) · clear behaviour · no architecture change · no domain decision · no security boundary. One unknown → full workflow. No genuine separate-worker delegation in this session → no protected dispatch.
 Fast path still enforces evidence + R0/R1/R2 + Stop-and-return + the Phase 1c trigger; it never drops a triggered role or a gate.
 **Full workflow** when ANY of nine applies: new product behaviour · architecture decision · cross-domain impact · large feature · security-sensitive change (= a Phase 1c trigger) · significant UI flow · complex migration · multi-service contract · production deployment.
 
@@ -42,8 +44,6 @@ The router style only selects the native dispatch adapter.
 user's request with the leading intent word removed and every flag kept.
 `cook init --quick "x"` gives `--quick "x"`; `cook review KJERP-402` gives `KJERP-402`.
 Consult gets the whole request. Read-only is a prompt-level rule.
-
-Routes: consult, init, spec, implement, review or resume per the contract.
 
 Use the [router guide](./router-guide.md) section for multi-phase work.
 Reuse already loaded, unchanged references in this context.

@@ -108,18 +108,7 @@ not replace final gates or independent acceptance.
 
 **🔴 Auto-trigger** (จาก Step 0 detection): ถ้า frontend changed (git diff match `.vue/.tsx/.jsx/.svelte/.html/.css/.scss` หรือ `frontend/components/pages/views/`) = **MANDATORY**. ห้าม router/`design` "skip เพราะ minor"
 
-`design` เข้า Phase 3a ทำตาม `references/runbooks/design-phase-3a.md` § Process (11 steps). `design` has no Bash: each tool step is a design-run request (catalogue template + typed params) that the router runs per the design-run order in `output-styles/shode-house.md` § Delegation:
-1. Read context (task + SPEC-id)
-2. App reachable at a loopback URL (Playwright `webServer` templates start it; otherwise the router asks `build` or `operate` (deploy mode))
-3. Capture current screenshot (`ui-capture` / `ui-screenshot`)
-4. Visual diff (`visual-diff`; Chromatic is not in the catalogue)
-5. Design adherence (Grep hardcoded color + off-grid spacing, read-only)
-6. a11y axe (`axe-scan` report: violations by id/impact)
-7. a11y manual (keyboard + screen reader + paste observations)
-8. Contrast verify (`contrast-pair`)
-9. Component state (`state-tests`)
-10. Content design (manual paste vs spec)
-11. AC verification (bullet per AC + evidence path)
+`design` เข้า Phase 3a ทำตาม `references/runbooks/design-phase-3a.md` § Process (11 steps, the app at a loopback URL). `design` has no Bash: each tool step is a design-run request (catalogue template + typed params) that the router runs per the design-run order in `output-styles/shode-house.md` § Delegation:
 
 **🔴 Anti-Puppet UX/UI (บังคับ — `shode-house-deliverable` § Anti-Puppet Rule)**: ห้าม claim PASS โดยไม่ paste tool output. Verdict format: `references/runbooks/design-phase-3a.md` § Verdict format
 
@@ -151,11 +140,7 @@ Spec axis (`shode-house:plan` when dispatched, แยกจาก standards; oth
 
 🔴 **aggregate ห้าม merge/rerank ข้ามแกน** — รายงานแยกหัวข้อ `## Standards` / `## Spec` + ปิดท้าย 1 บรรทัดบอกจำนวน finding และตัวแย่สุด **ในแต่ละแกน**
 
-**ทุกคน apply**:
-- Severity grading (🔴/🟠/🟡/🔵/💡) — see `review-checklist` § Severity Grading
-- confirmed evidence home, Markdown fallback — see `skills/discipline/review-checklist/report-format.md`
-- Loop routing recommendation — see `skills/discipline/review-checklist/report-format.md` § Loop Routing
-- Anti-Puppet gate (paste tool output, no "should be fine") — see `review-checklist` § Gate ที่ทุกแกนต้องผ่าน
+Every axis applies `review-checklist` severity grading, the Anti-Puppet gate and `skills/discipline/review-checklist/report-format.md` (evidence home, Markdown fallback, § Loop Routing).
 
 Return a summary with separate axis verdicts. Store only with write authority in the confirmed evidence home.
 
@@ -195,7 +180,6 @@ if iter > 3:
 
 0. 🔴 frontend involved → `design` artifact ต้องมีก่อน `build` start (pre-implement-ui)
 1. ต้องมี spec ที่ยืนยันแหล่งและ revision แล้ว → ถ้าไม่มีรัน `cook spec <id>` ก่อน
-2. 🔴 **Phase 3a `design` POST = sequential gate** ก่อน Phase 3b. Phase 3b reviewers ห้าม start ถ้า `design` ยังไม่ approve
 3. **Phase 3b reviewers คนละ reviewer context** (fresh spawn per axis) — parallel เมื่อทำได้; sequential ได้แต่ห้ามใช้ self-review แทน independent verdict
 4. 🔴 **Phase 4 Triage routing precise** (code→2, UI→1b, spec→1a) — ห้าม "ผ่านครึ่ง ๆ" ข้าม deploy
 5. 🔴 Loop iter ≤ 3 ต่อ task; > 3 → escalate user
