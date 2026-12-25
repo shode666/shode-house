@@ -94,15 +94,17 @@ spawn ด้วย `shode-house:<id>` เท่านั้น หนึ่ง b
 
 ### Model Strategy
 
-| Tier | Agents | ค่าใน frontmatter | เหตุผล |
-|---|---|---|---|
-| **Fable 5** (2) | `secure`, `design` | `claude-fable-5` | judgment ด้าน security และ design direction |
-| **Sonnet** (4) | `plan`, `build`, `verify`, `operate` | `sonnet` (alias) | งาน execution และ pattern ที่มีโครงสร้าง |
-| **Per-dispatch override** | `plan` (architecture → `fable`; โดเมน fintech, sap, trading, insurance → `opus`; erp, booking, ecommerce → `opus` เฉพาะงาน high-stakes ที่บันทึกเหตุผล) · `build` (staff-grade → `fable`) | router ส่ง `model` | ต้องบันทึก model ที่ขอและที่ได้รับจริง ไม่มีบันทึก = BLOCKED |
-| **Haiku** (0 agent) | sub-task เชิงกลไกเท่านั้น | Task `model` override | ห้ามผลิต deliverable |
+| Tier | Agents | ค่าใน frontmatter | เทียบ Codex (effort) | เหตุผล |
+|---|---|---|---|---|
+| **Fable 5** (2) | `secure`, `design` | `claude-fable-5` | `gpt-6.3-astra` (high / xhigh) | judgment ด้าน security และ design direction |
+| **Sonnet** (4) | `plan`, `build`, `verify`, `operate` | `sonnet` (alias) | `gpt-6.2-sol` (medium) | งาน execution และ pattern ที่มีโครงสร้าง |
+| **Per-dispatch override** | `plan` (architecture → `fable`; โดเมน fintech, sap, trading, insurance → `opus`; erp, booking, ecommerce → `opus` เฉพาะงาน high-stakes ที่บันทึกเหตุผล) · `build` (staff-grade → `fable`) | router ส่ง `model` | `fable` → `gpt-6.3-astra` (high / xhigh) · `opus` → `gpt-6.3-astra` (medium) | ต้องบันทึก model ที่ขอและที่ได้รับจริง ไม่มีบันทึก = BLOCKED |
+| **Haiku** (0 agent) | sub-task เชิงกลไกเท่านั้น | Task `model` override | `gpt-6-luna` (low) | ห้ามผลิต deliverable |
 
 `.shode-house/config.yaml` `model_policy: sonnet-only` บังคับทุก dispatch ลง Sonnet · ห้าม pin dated model string ·
 fallback ตอน Fable ล่ม: `claude --fallback-model opus,sonnet`
+
+คอลัมน์ Codex เป็นค่าแนะนำเทียบระดับ (Opus กับ Fable ใช้ model เดียวกัน ต่างกันที่ effort): frontmatter ยังเป็นชื่อฝั่ง Claude และบน Codex การเลือก model ราย role เป็น ADVISORY-ONLY (worker ใช้ model และ effort ของ session) · model ฝั่ง Codex ยังไม่ผ่าน live eval
 
 ## Skills (20)
 
