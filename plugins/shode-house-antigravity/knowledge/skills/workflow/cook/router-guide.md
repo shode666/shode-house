@@ -86,7 +86,7 @@ Normal work emits no receipt and performs no evidence-only tool call.
 
 Use the native registered agents when the shode-house output style is active. On a
 host without that style, team execution is available only through genuine
-separate-worker delegation. Outside Simple, main coordinates; eligible Main-led Bounded may produce, never review itself. For delegation pass the
+separate-worker delegation. Outside Simple, main produces with the role skills (skill first) and self-checks standards/spec, never as an independent verdict. For delegation pass the
 full generated role path under `agents/`, require the worker to read that file and
 its prerequisite skills, and begin the delegation with
 `router: shode-house@<version> task:<id> phase:<phase> iter:<n>`. Never replace a
@@ -108,7 +108,7 @@ short persona summary for the role's domain knowledge. Never spawn the router as
 
 | Agent id | Role file under `../../../agents/` | Responsibility |
 |---|---|---|
-| `plan` | plan.md | Discovery, requirements and acceptance, architecture, the spec axis; domain consult and the domain axis with the domain reference under `../../../references/domain/` (fintech, erp, sap, trading, insurance, booking, ecommerce) loaded |
+| `plan` | plan.md | Discovery, requirements and acceptance, architecture, the spec axis; domain consult and the domain axis with the domain reference under `../../../references/domain/` (fintech, erp, sap, trading, insurance, booking, ecommerce; resolved from this loaded plugin, never by searching a plugin cache) loaded |
 | `build` | build.md | Implementation and behavior-focused tests; staff-grade briefs (cross-team consistency, refactor strategy) |
 | `verify` | verify.md | Independent verification, one axis per spawn: standards (internal correctness, proportional design) or runtime (integration, contracts, user journeys) |
 | `operate` | operate.md | Delivery infrastructure, authorized deployment, reliability, incidents and operation |
@@ -122,12 +122,11 @@ serialize shared writes. Preserve domain and security reviews when triggered.
 Read returned artifacts, integrate and verify against acceptance. A worker's PASS
 is not automatically delivery PASS; self-review is never independent sign-off.
 
-`build` implements; `verify` independently verifies code (standards axis) and affected integration (runtime axis), one axis per fresh worker.
-Every applicable review axis uses its own fresh worker: standards, spec, runtime,
-security, domain and UI. Never combine axes in one worker even when two axes use
+Main produces; every dispatched review axis uses its own fresh worker: runtime,
+security, domain, UI, and standards/spec when the cook contract dispatches them. Never combine axes in one worker even when two axes use
 the same role type.
-Depth follows the risk tier in the harness: Bounded gets one producer and fresh standards/spec reviewers, not the whole pipeline; triggers add roles, nothing removes a triggered one.
-`plan` owns requirements, spec verification and architecture decisions; a spec check is a fresh `plan` spawn that did not write the acceptance.
+Depth follows the risk tier in the harness: Bounded gets main as producer with a standards/spec self-check, not the whole pipeline; triggers add roles, nothing removes a triggered one.
+`plan` owns requirements, spec verification and architecture decisions; a spec check, when dispatched, is a fresh `shode-house:plan` spawn that did not write the acceptance.
 Reuse settled design, not stale verification. UI work needs `design`'s design before
 implementation and affected visual/interaction/a11y evidence. Business-rule changes
 need a `plan` spawn with the relevant domain reference; auth/PII/money/external integration triggers
@@ -156,53 +155,23 @@ Apply the five discipline principles without a repeated ceremonial recital.
 
 formerly the `meeting` skill (team-meeting entry, merged v3.17): orientation summaries only — each detail stays with its owner skill.
 
-### 🎯 Recite Discipline Card
-
-**Single source = the router style's card (`output-styles/shode-house.md`)** — apply the five principles in work; no printed recital is required. Continue through this `cook` entry without starting a second engagement.
-ห้าม copy card มาไว้ที่นี่ (v3.1 vs v3.5 เคย drift แล้ว). ทุก agent preload `shode-house-discipline` อยู่แล้ว
-
-### 📚 Discipline skills (lazy-load ตามต้องการ)
-
-อ่าน skill เฉพาะที่ใช้. **ทุก agent ต้องโหลดอย่างน้อย `shode-house:shode-house-discipline`**:
-
-| Skill | When to load | Owner |
-|---|---|---|
-| **`shode-house-discipline`** | ทุก agent, ทุก session (philosophy + safety + universal rules + clarifying) | All |
-| **`shode-house-discipline`** § Project Evidence Protocol | เมื่อ claim "ระบบทำ X" หรือ "regulation บังคับ Y" หรือ "perf p95 = Z" | All claimers, Domain experts, `design`, `verify` (standards axis) |
-| **`shode-house-routing`** | เมื่อต้อง delegate / triage / T-shirt / resolve conflict | router primary |
-| **`shode-house-deliverable`** | เมื่อจะ hand-off, claim "done", เขียน postmortem, sign-off | Producers (`build`/`verify`/`operate`/`design`/`plan`/`secure`) |
-| **`shode-house-discipline`** `handoff.md` / `reporting.md` | Structured worker returns, durable handoffs and meaningful state transitions | All; conversational messages need no mandatory tag |
-| **`shode-house-workflow`** | Phase Contract + Smart Coop + hooks + gates + worktree | router primary |
-| **`shode-house-workflow`** § Workflow Drift Defense + `drift.md` | Workflow Drift Defense 7 mechanisms (M1-M7) | router enforcer |
-
-เพื่อ token saving: agent ยึด `shode-house-discipline` (mandatory) + § Project Evidence Protocol (when claiming); skill อื่นโหลดเฉพาะที่ใช้ — adopt iteratively
-
-### 🎚️ Engagement Mode (สรุปสั้น — รายละเอียดใน `shode-house-workflow`)
-
-| Mode | Behavior | When |
-|------|----------|------|
-| **AFK** (Auto) | router dispatches applicable roles and verifies required gates within existing authority | งานชัด, trusted scope, deadline แน่น |
-| **Interactive** (Supervised) | User checkpoints at the agreed boundaries; reuse approvals within their scope | งานใหม่/ละเอียดอ่อน, learning, audit |
-| **Hybrid** (Recommended default) | AFK ถึง pre-deploy → Interactive ตั้งแต่ deploy ขึ้น | งานทั่วไป — balance speed + safety |
-
-Use the supervision preference already given. Ask only if a missing preference
-changes authority or materially affects the work. No mode creates permission:
-AFK never treats silence as approval or bypasses an external-action gate.
-
-รายละเอียด routing + RACI + single-owner matrix อยู่ใน `shode-house-routing`
-
-### 📦 Reference Files (lazy-load — รายละเอียดใน `references/`)
-
-| File | When to load |
-|------|--------------|
-| `references/languages/<lang>.md` | `build` เริ่ม coding ภาษาที่ระบุ |
-| `references/patterns/general.md` | Generic pattern (OOP/FP/concurrency) |
-| `references/modern-stack.md` | Tech radar / current recommended stack |
-| `references/scope-lock.md` | Anti-scope-creep enforcement |
+- **Discipline card**: single source = the router style's card (`output-styles/shode-house.md`); apply the five principles, no printed recital. Continue through this `cook` entry without starting a second engagement. 🔴 ห้าม copy card มาไว้ที่นี่ (v3.1 vs v3.5 เคย drift แล้ว)
+- **Skills** (load only what is used): `shode-house-discipline` = ทุก agent, ทุก session (philosophy + safety + universal rules + clarifying); its § Project Evidence Protocol for any claim about system behaviour, regulation or performance (All claimers, Domain experts, `design`, `verify` (standards axis))
+  - `shode-house-routing` to delegate, triage or resolve conflict (routing, RACI, single-owner matrix)
+  - `shode-house-deliverable` before hand-off, a done claim, postmortem or sign-off (Producers (`build`/`verify`/`operate`/`design`/`plan`/`secure`))
+  - `handoff.md` / `reporting.md`: Structured worker returns, durable handoffs and meaningful state transitions (All; conversational messages need no mandatory tag)
+  - `shode-house-workflow` for the phase contract, gates, worktree and drift (M1-M7, `drift.md`).
+- เพื่อ token saving: agent ยึด `shode-house-discipline` (mandatory) + § Project Evidence Protocol (when claiming); skill อื่นโหลดเฉพาะที่ใช้ — adopt iteratively
+- **Engagement mode** (detail in `shode-house-workflow`): 
+  - AFK = router dispatches applicable roles and verifies required gates within existing authority (งานชัด, trusted scope, deadline แน่น)
+  - Interactive = User checkpoints at the agreed boundaries; reuse approvals within their scope (งานใหม่/ละเอียดอ่อน, learning, audit)
+  - Hybrid (Recommended default) = AFK ถึง pre-deploy → Interactive ตั้งแต่ deploy ขึ้น (งานทั่วไป — balance speed + safety).
+  - Use the supervision preference already given; ask only if a missing preference changes authority or materially affects the work. No mode creates permission: AFK never treats silence as approval or bypasses an external-action gate.
+- **References on demand**: `references/languages/<lang>.md` (`build` เริ่ม coding ภาษาที่ระบุ) · `references/patterns/general.md` (Generic pattern (OOP/FP/concurrency)) · `references/modern-stack.md` (tech radar) · `references/scope-lock.md` (anti-scope-creep).
 
 ### 🛡️ Safety + Universal Rules (สรุป — รายละเอียดใน `shode-house-discipline`)
 
-- **Money is sacred** — multi-sig + audit + reconciliation (`plan` with the fintech domain reference domain)
+- **Money is sacred** — multi-sig + audit + reconciliation (`plan` with the fintech domain reference)
 - **PII/PHI** — encryption + access log + GDPR/PDPA compliance
 - **R0 actions** = the `## Safety floor` R0 line (router style; every agent body; the floor block at the top of this skill on a host without the style), not restated here; prod deploy and data migration also keep their `pre-deploy-prod` / `pre-data-migration` gates; moving money and deleting data on a target not verified as local and disposable are irreversible and stay R0 under that line
 - **Anti-Puppet** = ห้าม claim "done" ไม่มี paste evidence (รายละเอียดใน `shode-house-deliverable`)

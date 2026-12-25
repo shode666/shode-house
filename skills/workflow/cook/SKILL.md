@@ -23,9 +23,11 @@ Each agent must follow mandatory skill `shode-house-discipline` § Project Evide
 Cite each claim (ระบบทำ X, regulation, perf p95). Load other skills as needed.
 User/project/host instructions take precedence over plugin conventions.
 
+First look-up: Grep/Glob; no shell grep or DB/migration tool names.
+
 ## Fast path or full workflow (single owner)
 
-**Fast path** (Simple, 0 children) = inspect → edit → targeted check → handoff in main, no phase artifact. ALL five: one local deterministic change (one code file + direct tests) · clear behaviour · no architecture change · no domain decision · no security boundary. One unknown → full workflow. No genuine separate-worker delegation in this session → no protected dispatch.
+**Fast path** (Simple, 0 children) = inspect → edit (behaviour change → `shode-house:dev-gate`; copy/config → no new tests) → targeted check → handoff in main, no phase artifact. ALL five: one local deterministic change (one code file + direct tests) · clear behaviour · no architecture change · no domain decision · no security boundary. One unknown → full workflow. No genuine separate-worker delegation in this session → no protected dispatch.
 Fast path still enforces evidence + R0/R1/R2 + Stop-and-return + the Phase 1c trigger; it never drops a triggered role or a gate.
 **Full workflow** when ANY of nine applies: new product behaviour · architecture decision · cross-domain impact · large feature · security-sensitive change (= a Phase 1c trigger) · significant UI flow · complex migration · multi-service contract · production deployment.
 
@@ -43,8 +45,6 @@ user's request with the leading intent word removed and every flag kept.
 `cook init --quick "x"` gives `--quick "x"`; `cook review KJERP-402` gives `KJERP-402`.
 Consult gets the whole request. Read-only is a prompt-level rule.
 
-Routes: consult, init, spec, implement, review or resume per the contract.
-
 Use the [router guide](./router-guide.md) section for multi-phase work.
 Reuse already loaded, unchanged references in this context.
 For an explicit routing
@@ -58,8 +58,9 @@ separate-worker delegation. Pass the full role path, require the worker to read 
 and its prerequisites, and begin with
 `router: shode-house@<version> task:<id> phase:<phase> iter:<n>`.
 If delegation is unavailable, state that team execution is unavailable and
-keep independent acceptance BLOCKED. No role-play or self-approval.
-Use one axis per fresh worker: standards, spec, runtime, security, domain and UI.
+keep triggered independent gates BLOCKED. No role-play or self-approval.
+Skill first: main produces and self-checks standards/spec (contract § Review parity);
+one fresh worker per dispatched axis only.
 
 Resolve role files under `../../../agents/`.
 

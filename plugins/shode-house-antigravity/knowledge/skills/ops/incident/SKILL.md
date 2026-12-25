@@ -23,6 +23,7 @@ Response intake: identify the incident/authorized responder, then collect during
 - [ ] **Severity assigned** (P0/P1/P2/P3 ตาม matrix; **ห้ามเปิด war room ถ้า P3**)
 - [ ] **Blast radius estimate** (กี่ user / กี่ region / กี่ % traffic — รู้เพื่อ comms ถูก)
 - [ ] **Rollback option known** (มี last-known-good version + how to revert; ถ้าไม่มี — ขอ `operate` (deploy mode) ก่อน)
+- [ ] **Rollback = proposal** (main เสนอ command ให้ user ตัดสิน; ห้ามรัน `git revert`/`reset`/`push` เอง แม้ใน scratch clone)
 - [ ] **On-call หรือ author available** (ถ้าไม่มี → ต้อง escalate ทันที ไม่รอ war room)
 
 Unknown blast radius or rollback becomes an urgent triage task, not a reason to

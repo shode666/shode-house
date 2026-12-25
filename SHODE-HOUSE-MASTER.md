@@ -109,7 +109,6 @@ shode-house/
 ├── docs/
 │   ├── failure-modes/           # 001 currently shipped
 │   ├── bd-quickstart.md         # bd install + alternatives (v3.3 add)
-│   └── migration-v3.2-to-v3.3.md  # v3.2 → v3.3 migration (v3.3 add)
 └── references/                   # lazy-load language guides (May 2025 stamp)
 ```
 

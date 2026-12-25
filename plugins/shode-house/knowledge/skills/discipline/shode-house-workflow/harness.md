@@ -73,9 +73,9 @@ to implement. An authorized 'start' continues without another command.
 
 Verification depth follows risk, not habit. Bounded change (XS/S per routing, existing
 tests, no UI, no money/auth/PII/external integration, no schema or migration): `build`
-implements unless Main-led Bounded is eligible per cook contract; `verify` (standards axis) reviews; `verify` (runtime axis) joins only when the change crosses a process, network
-or storage boundary; `plan` (requirements mode) (spec axis) is dispatched on every review round; with no spec source it returns `BLOCKED: no-spec` (never SKIP); it re-reads acceptance when acceptance changed. Standard feature:
-`plan` (requirements mode) and `plan` (architecture mode) light unless applicable gate evidence is valid, `build`, `verify` (standards axis) and `verify` (runtime axis). Multi-phase, cross-team, deployment or
+is replaced by main as producer (skill first), which self-checks standards and spec per the cook contract § Review parity; `verify` (runtime axis) joins only when the change crosses a process, network
+or storage boundary; with no spec source the spec check is `BLOCKED: no-spec` (never SKIP); it re-reads acceptance when acceptance changed. Standard feature:
+`plan` (requirements mode) and `plan` (architecture mode) light unless applicable gate evidence is valid, main produces and self-checks, `verify` (runtime axis). Multi-phase, cross-team, deployment or
 migration: full runbook through the router. Triggers (UI → `design`, business rule →
 domain expert, auth/session/PII/money/external integration/webhook/file upload/AI agent → `secure`;
 canonical list = SKILL.md § Phase 1c) add roles at any tier; nothing

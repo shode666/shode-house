@@ -65,6 +65,12 @@ class CodexPackageTest(unittest.TestCase):
             *(f"knowledge/references/scope/{name}" for name in ("README.md", "example.manifest.json", "manifest.schema.json")),
             "agents/verify.md", "knowledge/agents/verify.md",  # remove inherited trailing whitespace
             "knowledge/references/state-machine/rework-routing.json",
+            "knowledge/references/workflows/dependency-readiness.md",
+            *("knowledge/skills/discipline/%s.md" % n for n in (
+                "review-checklist/spec-axis",
+                "review-checklist/intake", "shode-house-routing/ownership",
+                "shode-house-deliverable/definition-of-done")),
+            "knowledge/skills/workflow/dev-gate/quality-gates.md",  # 4.5.3 skill first: main is the producer
             "knowledge/references/design-intel/scripts/design_run.py",
             "knowledge/references/design-intel/references/interface-quality.md",
             "knowledge/references/runbooks/design-catalogue.md",
@@ -168,12 +174,12 @@ class CodexPackageTest(unittest.TestCase):
         cook = entries["skills/cook/SKILL.md"].decode()
         self.assertNotIn("team execution needs the router style (Claude Code)", cook)
         self.assertIn("genuine separate-worker delegation", cook)
-        self.assertIn("one axis per fresh worker", cook)
+        self.assertIn("one fresh worker per dispatched axis", cook)
         self.assertIn("SHODE_CODEX_HOOKS=ACTIVE", cook)
         self.assertIn("ADVISORY-ONLY", cook)
         for role in ("plan", "build", "verify", "operate", "secure", "design"):
             self.assertIn(f"`{role}`", cook)
-        self.assertRegex(cook, r"standards, spec, runtime,\s*security, domain and UI")
+        self.assertIn("Skill first: main produces and self-checks standards/spec", cook)
 
 
 class CodexHookRuntimeTest(unittest.TestCase):

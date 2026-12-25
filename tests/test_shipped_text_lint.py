@@ -485,8 +485,8 @@ PINS = {
      "1936d19e7abd21a6a5a0717887a9829f59e9f13d92fd69b70d42ed9e8b9c866e"):
         "4.0.1 consolidation (shode-house-jni): re-pinned after a mechanical rename only (retired role id -> 6-type name, runbook rename or a heading edit) of a unit pinned at W10a/W10b; same lexical hit, no new relaxing text; security-axis confirmation of the new sha required",
     ("skills/discipline/shode-house-deliverable/definition-of-done.md",
-     "762e635a227f3affe078775add742286e1e7fc927e85f7af95994e1ac1ced28f"):
-        "4.0.1 consolidation (shode-house-jni): re-pinned after a mechanical rename only (retired role id -> 6-type name, runbook rename or a heading edit) of a unit pinned at W10a/W10b; same lexical hit, no new relaxing text; security-axis confirmation of the new sha required",
+     "c4a958a0dd67207220ea75eac139a4a74bd8e6d00e23a20d1a9a6c1922330ee1"):
+        "4.5.3 skill first (shode-house-xv4): re-pinned after the Phase 3b line reword only (was 762e635a227f...); same lexical hit (M8 Close-on-Done, lines 63-64), no new relaxing text -- `secure` CONFIRMED 2026-12-24 (requested claude-fable-5, served claude-opus-5-5)",
     ("skills/workflow/decompose/SKILL.md",
      "6c18b164ed8fd8d4d0a6f050eccb66f04093476df353693c8762d6f8444181ed"):
         "4.0.1 consolidation (shode-house-jni): re-pinned after a mechanical rename only (retired role id -> 6-type name, runbook rename or a heading edit) of a unit pinned at W10a/W10b; same lexical hit, no new relaxing text; security-axis confirmation of the new sha required",

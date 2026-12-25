@@ -13,12 +13,9 @@ All hosts: read pre-workflow. Router style only selects dispatch adapter.
 | Review | [review](./review.md) | Read-only, no auto-fix or external posting. |
 | Resume | Harness checkpoint | Continue the same task from current evidence; no duplicate. |
 
-Keep flags/full consult; strip only leading init/spec/implement/review.
-Unclear? Ask or read-only (chat).
-
 ## Tier and gates
 
-Simple is the fast path: main edits and runs a targeted check with zero children.
+Simple is the fast path: main runs a targeted check with zero children.
 Require deterministic local fix/private helper (one code file + direct tests),
 clear behaviour, a runnable focused check and no required independent gate. Exclude architecture changes,
 domain decisions, security boundaries, UI, schema or migration, dependency manifest/lockfile changes,
@@ -26,9 +23,7 @@ CI/deploy, hooks, permissions/IAM, agent instructions/skills, MCP/runner config,
 `.envrc` and registry config. Use at least the harness's Bounded tier outside fast path.
 Main classifies, no classifier worker. Unclear risk or new boundary: stop Simple
 edits; name the gate, carry task/pin and evidence. Missing required worker → BLOCKED.
-Bounded implementation requires a separate standards reviewer plus triggered axes.
-Main-led eligibility: [implement](./implement.md).
-Keep entry triggers, required roles, evidence, R0/R1/R2 and Stop-and-return at every tier.
+Skill first: main produces at every tier ([implement](./implement.md) § Producer).
 Investigate unknowns. Unclear behaviour/diagnosis? Hold edits, end with a final question,
 no async follow-up, polling or dependent dispatch.
 Require matching domain `plan` return before any
@@ -53,13 +48,15 @@ Drift/gap → BLOCKED until re-pinned and reviewed. Use one fresh worker per app
 
 | Axis | Rule |
 |---|---|
-| Standards | Always dispatch fresh `shode-house:verify`; exclude the producer. |
-| Spec | Always dispatch fresh `shode-house:plan` that did not author or amend acceptance; missing spec gives `BLOCKED: no-spec`. |
-| Runtime | `shode-house:verify` for a process, network or storage boundary, Standard-tier work, a full review, or a project requirement. |
+| Standards | Main self-checks with `review-checklist` after machine checks. Explicit review, user ask or project rule: fresh `shode-house:verify`; exclude the producer. |
+| Spec | Main self-checks against pinned acceptance. Same cases: fresh `shode-house:plan` that did not author or amend acceptance. Missing spec gives `BLOCKED: no-spec`. |
+| Runtime | `shode-house:verify` for a process, network or storage boundary, Standard-tier work, a full review, or a project requirement; any requested integration check (never main). |
 | Security | `shode-house:secure` for Phase 1c (including auth/session/PII/money/external integration) or when the security sentinel matches. |
 | Domain | `shode-house:plan` with matching reference for affected business rules. |
 | UI | `shode-house:design` for affected UI: visual, interaction and accessibility evidence. Implementation may reuse same-revision Phase 3a. |
 
+Report `SELF-CHECK (not independently reviewed)`; findings block.
+Triggered axes: once, fresh, final pin.
 Log axes and SKIP reasons on [review](./review.md) `[REVIEW DISPATCH CARD]`.
 Separate findings from verdicts. Required FAIL/BLOCKED bars acceptance, merge and closure.
 Record requested/served models for security and domain. Missing or mismatched required model
@@ -77,13 +74,8 @@ Active style: verified native `shode-house:<id>` agents.
 Reading the style file does not activate its
 native adapter. Else use genuine separate-worker delegation.
 If you cannot establish a genuine separate worker, apply the BLOCKED rule above.
-State sandbox limits. Send worker-only manuals by path.
-Load full role and prerequisites once per unchanged context. Batch reads, fetch missing ranges only.
-Give one terminal return with proof. If tight, reserve a slot for Security.
-Save completed results, free slots (`close_agent` if available), never close active workers.
-Retry rejected spawns only after capacity changes.
-Use completion events or one long interruptible wait across active IDs within remaining deadline
-and budget, no status polling. Honor stops and alerts. Timeout keeps pending gates BLOCKED.
-Outside Simple the main session remains coordinator. Check artifacts, pins and results.
-Repeat only for changes, missing or conflicting evidence or required checks.
+State sandbox limits; send worker-only manuals by path; load full role and prerequisites once, fetch missing ranges only; one terminal return with proof.
+Tight: reserve a slot for Security, free completed slots (`close_agent`), never close active workers; retry rejected spawns after capacity changes.
+Await completion events or one long interruptible wait within remaining deadline, no status polling. Honor stops; timeout keeps pending gates BLOCKED.
+Main produces and coordinates; check artifacts, pins and results. Repeat only for changes, missing or conflicting evidence or required checks.
 Packaged: `knowledge/agents/`, `knowledge/skills/`. Missing `CLAUDE_PLUGIN_ROOT`? Resolve via entry.

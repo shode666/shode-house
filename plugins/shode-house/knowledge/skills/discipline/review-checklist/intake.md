@@ -17,7 +17,7 @@ REQUIRED-BEFORE: review_start
 - [ ] **Review scope verified** — caller (router/`cook review`) ส่ง fixed point + working diff command สำหรับ diff review หรือ accessible full-file/snippet scope สำหรับ non-git review ไม่ให้ reviewer เดาเอง
       วิธี resolve = `references/workflows/review.md` § Scope resolution; ตรวจ ref/diff เมื่อใช้ diff และตรวจ completeness ของ supplied content เมื่อเป็น full-content review
 - [ ] **Spec source ระบุได้** — หาตามลำดับ: bd-id/issue ref ใน commit message → path ที่ user ส่ง → `outputs/SPEC-<bd-id>.md` / `outputs/<bd-id>/` → ส่งคำถามที่ยังจำเป็นให้ router ถามผู้ใช้
-      ไม่มี spec จริง ๆ → Spec axis ยัง dispatch และคืน **`BLOCKED: no-spec`** ("no spec available") = acceptance ขาด ห้าม pass เงียบ
+      ไม่มี spec จริง ๆ → Spec axis ยังรัน (self-check หรือ dispatch) และคืน **`BLOCKED: no-spec`** ("no spec available") = acceptance ขาด ห้าม pass เงียบ
 - [ ] **Required checks identified** — use actual configured tools; missing tooling is a reported verification limit, not permission to install it. Continue supported review, holding only acceptance that requires the missing check.
 - [ ] **Evidence destination resolved** — use the canonical task or Markdown evidence path for authorized storage. Read-only findings return in the conversation.
 - [ ] **Severity scale agreed** (project ใช้ 🔴/🟠/🟡/🔵/💡 default — ห้าม "minor/major" loose)

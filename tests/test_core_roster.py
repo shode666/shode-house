@@ -13,7 +13,7 @@ What this file proves (each is a gate, none is a count that can drift quietly):
   routing     every row of tests/fixtures/routing_inventory.json (the 4.0.0 router table + the non-table capabilities)
               maps to a live type in the shipped text (AC-2.1)
   review card six axis lines, `verify` on standards + runtime and `plan` on spec + domain as separate named spawns,
-              spec never SKIP, no line merges two axes (AC-3.1, SEC-8)
+              spec never SKIP, standards/spec SELF-CHECK or fresh dispatch, no line merges two axes (AC-3.1, SEC-8)
   hook keys   every agent_type value a hook branches on is listed once and is a live type; the ux path set DENIES a
               `shode-house:design` write outside outputs/ and design-system/ (SEC-1/SEC-2); a stale constant is shown
               to switch the control off, so the test can fail
@@ -33,8 +33,8 @@ import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-RELEASE_VERSION = "4.5.2"
-CANDIDATE_VERSION = "4.5.2"
+RELEASE_VERSION = "4.5.3"
+CANDIDATE_VERSION = "4.5.3"
 REPOSITORY_URL = "https://github.com/shode666/shode-house"
 APPROVED = ("build", "design", "operate", "plan", "secure", "verify")
 FABLE_PINNED = {"secure", "design"}
@@ -179,7 +179,7 @@ class RosterTest(unittest.TestCase):
         self.assertNotIn("local candidate", readme)
         self.assertNotIn(f"candidate-{RELEASE_VERSION}-orange.svg", readme_release)
         self.assertRegex(changelog_release,
-                         rf"(?m)^## \[{re.escape(RELEASE_VERSION)}\] — 2026-12-23$")
+                         rf"(?m)^## \[{re.escape(RELEASE_VERSION)}\] — 2026-12-24$")
         self.assertTrue(host_notes.startswith(f"# Shode House {CANDIDATE_VERSION} host notes\n"))
         self.assertNotIn("github.com/shode666/claude-skill-shode-house", readme)
 
@@ -358,11 +358,14 @@ class ReviewCardTest(unittest.TestCase):
         card = {re.match(r"- axis=(\w+):", l).group(1): l for l in card_lines()}
         for axis in ("standards", "spec"):
             self.assertNotIn('SKIP("', card[axis], f"{axis} never offers SKIP")
-        self.assertIn("always; no SKIP", card["spec"])
+        for axis in ("standards", "spec"):                              # 4.5.3 skill first
+            self.assertTrue(card[axis].startswith(f"- axis={axis}: SELF-CHECK | DISPATCH"), card[axis])
+        self.assertIn("never SKIP", card["spec"])
         self.assertIn("never the spawn that wrote or amended the AC", card["spec"])
         sec = style_section("## Review card", "## Spawns")
         for sentence in ("One fresh spawn per axis, one axis per spawn", "never merge or rerank across axes",
-                         "never a producer's PASS/done claim", "`BLOCKED: no-spec`"):
+                         "never a producer's PASS/done claim", "`BLOCKED: no-spec`",
+                         "never an independent PASS"):
             self.assertIn(sentence, sec)
         self.assertIn("BLOCKED: one-axis-per-spawn", agents()["verify"])
 

@@ -3,6 +3,22 @@
 All notable changes to shode-house plugin.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) + [Semver](https://semver.org/).
 
+## [Unreleased]
+
+## [4.5.3] — 2026-12-24
+
+### Changed
+
+- Skill first: outside Simple, main produces at every tier with the role skills and self-checks Standards and Spec with `review-checklist`, reported as not independently reviewed and never as an independent PASS.
+- Spawn only triggered independent gates (runtime, security, domain, UI) once on the final pin; Phase 1c security, domain and approved-design PRE gates stay before edits.
+- An explicit review, a user ask for independent review or a project requirement still dispatches fresh Standards and Spec workers. No token reduction is claimed before measurement.
+- Post-benchmark (e56e888): `dev-gate` applies to a production behaviour change; a copy/typo/config-value edit uses existing tests, no new test file (E01, E05); the first look-up is Grep/Glob, never a shell grep/find (E12); when stopping to ask, the question is the last line (E03).
+- Post-benchmark (1b04b73): a spawn that fails on an unavailable model retries once on `sonnet` with `model_downgraded` recorded, never opus (E1c, E08, E13 cost); a UI file routes to `build` + `design` before the dev-gate rule, never main + dev-gate alone (E05); during an incident main proposes the rollback and never runs `git revert`/`reset`/`push`, even in a scratch clone (E09, `incident` skill). Paid for by cutting duplicate style and contract wording; budgets unchanged.
+- Deliverable language: artifacts, page copy, placeholders and `lang` follow the user's language (`shode-house-discipline` § Response Language, mirrored in the router style); code identifiers stay verbatim. A Thai portfolio request had produced an English site.
+- Live benchmark (`45aac1e`, sonnet, 17 core scenarios, N=1): 16/17 PASS, cost −11% and time −27% against 4.5.2, blind code quality equal; `docs/research/cook-4.5.3-live-benchmark.md`.
+- Fast path loads `dev-gate` before a production-code edit; search with Grep/Glob, never type a DB client or migration tool name in a shell command while inspecting; a requested integration check is a fresh `verify` spawn; domain references resolve from the loaded plugin (live core-4.0.1 E04, E06, E10, E12, E14); each is in the router style too, since a headless run may not call cook. README rewritten for 4.5.3 with a user-decision table (migration rehearsal, small UI change, auth defaults: proposals, not changed).
+- Shrink cook workflow text without dropping a rule (implement, review, spec, init, router-guide); scenario budgets ratcheted down; static sizes in `docs/research/cook-4.5.3-size-benchmark.md`. Removed 14 unreferenced maintainer files.
+
 ## [4.5.2] — 2026-12-23
 
 ### Changed

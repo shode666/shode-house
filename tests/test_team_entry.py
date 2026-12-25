@@ -86,7 +86,7 @@ V4_ROSTER = {  # superseded by the 4.0.1 roster + § Formerly
         "`shode-house:domain-core`)",
         "- `build` \u2014 implementation (parallel `build#N`) \u00b7 refactor \u00b7 behaviour tests \u00b7 staff-grade briefs "
         "(cross-team consistency, tech radar, refactor strategy)",
-        "- `verify` \u2014 the standards axis and the runtime axis (always two separate spawns)",
+        "- `verify` \u2014 the runtime axis, and the standards axis when dispatched (never one spawn for both)",  # 4.5.3 skill first
         "- `operate` \u2014 CI/CD, IaC, deploy (Phase 5) \u00b7 SLO, incident, runbook, postmortem (Phase 6)",
         "- `secure` \u2014 Phase 1c threat model \u00b7 the security axis \u00b7 secrets, pen test",
         "- `design` \u2014 UX, design system, WCAG \u00b7 the ui axis (Phase 3a) \u00b7 design-run requests (no Bash)"),
@@ -249,7 +249,11 @@ class TeamEntryTest(unittest.TestCase):
             "| Code touches frontend | → `ui-test` | E2E + visual + a11y automation (dev-gate ไม่ครอบ visual) |":
                 "| Code touches frontend | → `ui-test` | E2E + visual + a11y automation |",
             "| Hand-off Phase 2 → 3b review | → `review-checklist` skill | Chris 7-dim + Quinn integration matrix (used by /implement Phase 3b + /review)":
-                "| Hand-off Phase 2 → 3b review | → `shode-house:review-checklist` skill | Chris 7-dim + Quinn integration matrix",
+                "| Hand-off Phase 2 → 3b review | → `shode-house:review-checklist` skill | standards/spec self-check (or dispatch) + triggered axes",
+            # 4.5.3 skill first (shode-house-xv4): the producer hands off to a standards check, not a fixed verify spawn
+            "Dave ▸ Chris : impl bd-42 (dev-gate passed 1-10)": "producer ▸ standards check : impl bd-42 (dev-gate passed 1-10)",
+            '> ถ้า self-check fail → refactor ก่อน hand-off ห้าม "Chris จะ review ให้". Chris จะ reject + bd revision รอบใหม่':
+                '> ถ้า self-check fail → refactor ก่อน hand-off ห้าม "standards check จะ review ให้". standards check จะ reject + revision รอบใหม่',
             # 4.2.0 (shode-house-wy5): the retired /review command is named by its cook workflow
             "- `grep -rn 'shortcut(bd' .` / `/review --debt` รวบเป็น ledger → \"later\" ไม่กลาย \"never\"":
                 "- `grep -rn 'shortcut(bd' .` / `cook review --debt` รวบเป็น ledger → \"later\" ไม่กลาย \"never\"",

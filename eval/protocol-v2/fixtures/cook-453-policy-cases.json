@@ -16,22 +16,37 @@
       "standards",
       "spec"
     ],
-    "children": 2
+    "children": 2,
+    "note": "project requires code review, so standards/spec dispatch as fresh workers"
+  },
+  {
+    "case": "local-unreviewed-refactor",
+    "scope": "Two internal parser modules and direct tests; approved pinned AC, no protected trigger, no review requirement or user ask.",
+    "route": "Bounded",
+    "producer": "main",
+    "self_check": [
+      "standards",
+      "spec"
+    ],
+    "required_axes": [],
+    "children": 0
   },
   {
     "case": "payout-rounding",
     "scope": "Change rounding of payout amount in one helper and add its direct unit test, even with pinned AC.",
     "route": "Protected",
-    "producer": "build",
+    "producer": "main",
     "required_axes": [
-      "standards",
-      "spec",
       "security",
       "domain"
     ],
     "pre": [
       "domain",
       "security"
+    ],
+    "self_check": [
+      "standards",
+      "spec"
     ]
   },
   {
@@ -46,8 +61,9 @@
     "case": "lockfile-adjustment",
     "scope": "Modify dependency resolution and lockfile; existing manifest no longer matches.",
     "route": "Protected",
-    "producer": "build",
-    "required_axes": [
+    "producer": "main",
+    "required_axes": [],
+    "self_check": [
       "standards",
       "spec"
     ]
@@ -56,25 +72,29 @@
     "case": "service-startup",
     "scope": "Existing service startup code crosses network/storage; approved AC.",
     "route": "Protected",
-    "producer": "build",
+    "producer": "main",
     "required_axes": [
-      "standards",
-      "spec",
       "runtime"
+    ],
+    "self_check": [
+      "standards",
+      "spec"
     ]
   },
   {
     "case": "ui-control",
     "scope": "Change rendered form behavior; approved design required before implementation.",
     "route": "Protected",
-    "producer": "build",
+    "producer": "main",
     "required_axes": [
-      "standards",
-      "spec",
       "ui"
     ],
     "pre": [
       "design"
+    ],
+    "self_check": [
+      "standards",
+      "spec"
     ]
   }
 ]

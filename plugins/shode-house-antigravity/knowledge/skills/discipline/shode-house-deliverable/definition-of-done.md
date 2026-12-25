@@ -42,7 +42,7 @@ verify the update by reading it back, or record pending sync if the service is d
 □ Phase 1a Foundation passed (`plan` (requirements mode) ∥ `plan` (architecture mode) light cross-read ok, task notes posted)
 □ Phase 1b Expand passed (`design`* sign UI accept + baseline; Domain* sign regulation/rule; integrated SPEC saved)
 □ Phase 3a UI Check PASS (`design` verdict before `verify` เริ่ม)
-□ Phase 3b Code Review passed (`verify` (standards axis) + `verify` (runtime axis) independent, 0 Critical/Major)
+□ Phase 3b Code Review passed (standards/spec self-check reported `SELF-CHECK`, or dispatched; triggered axes independent; 0 Critical/Major)
 □ Loop iter ≤ 3 + routing precise (code→2, UI→1b, spec→1a); iter > 3 → escalate user, or BLOCKED + checkpoint when no user channel (harness § iteration cap)
 □ Review report saved in the confirmed evidence home; canonical task links it without duplicating the report. Verify authorized remote updates or record pending sync.
 □ Code merged + CI green (lint+type+unit+integration+SAST+SCA)

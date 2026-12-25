@@ -325,19 +325,21 @@ grep -qF '[REVIEW DISPATCH CARD]' "$RC" || err "$RC: missing literal '[REVIEW DI
 for c in "$RC" references/workflows/implement.md; do
   grep -qF '](./cook-contract.md) § Review parity' "$c" || err "$c: missing pointer to the common review contract"
 done
-for axis in standards spec runtime security domain ui; do
+for axis in runtime security domain ui; do
   grep -q "^- axis=$axis: DISPATCH" "$ST" || err "$ST: Review card missing axis line 'axis=$axis'"
 done
-# standards and spec never offer SKIP ("Review has 2 axes"): one exact line each, no other line for either axis
-SD='- axis=standards: DISPATCH `shode-house:verify` (name: verify-standards)'
-SP='- axis=spec: DISPATCH `shode-house:plan` (always; no SKIP) (name: plan-spec; never the spawn that wrote or amended the AC)'
+# 4.5.3 skill first: standards and spec are main's SELF-CHECK (never an independent PASS) or a fresh
+# dispatch on explicit review / user ask / project requirement; never SKIP. One exact line each.
+SD='- axis=standards: SELF-CHECK | DISPATCH `shode-house:verify` (name: verify-standards; explicit review, user ask or project rule)'
+SP='- axis=spec: SELF-CHECK | DISPATCH `shode-house:plan` (same cases; name: plan-spec; never the spawn that wrote or amended the AC); never SKIP'
 grep -qxF -- "$SD" "$ST" || err "$ST: standards axis must be exactly: $SD"
 grep -qxF -- "$SP" "$ST" || err "$ST: spec axis must be exactly: $SP"
 ! grep -E '^- axis=(standards|spec):' "$ST" | grep -vxF -e "$SD" -e "$SP" | grep -q . \
   || err "$ST: standards/spec axis must never offer SKIP (an extra or changed axis line)"
-for c in "$RC" references/workflows/implement.md; do
-  grep -qF 'spec is always DISPATCH' "$c" || err "$c: missing 'spec is always DISPATCH'"
-done
+grep -qF 'never an independent PASS' "$ST" || err "$ST: a SELF-CHECK must never count as an independent PASS"
+grep -qF 'spec is always DISPATCH' "$RC" || err "$RC: missing 'spec is always DISPATCH' (explicit review spawns spec)"
+grep -qF 'standards and spec are main' references/workflows/implement.md \
+  || err "implement.md: missing the standards/spec SELF-CHECK pointer"
 grep -qF 'BLOCKED: no-spec' "$RC" || err "$RC: missing literal 'BLOCKED: no-spec' (no spec = missing acceptance, never a spec PASS)"
 grep -qF 'SKIP("no trigger keyword")' "$RC" || err "$RC: missing literal security/domain SKIP reason 'SKIP(\"no trigger keyword\")'"
 grep -qF 'when capacity/dependencies require it; role-play and renamed self-review do not count.' "$RC" || err "$RC: missing independent-worker/serial-capacity constraint"

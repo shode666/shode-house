@@ -59,7 +59,7 @@ Tool selection per stack → [tool-matrix.md](tool-matrix.md) (only when a gate 
 
 **Self-check format ตอน hand-off**:
 ```
-`build` ▸ `verify` (standards axis) : impl bd-42 (dev-gate passed 1-10)
+producer ▸ standards check : impl bd-42 (dev-gate passed 1-10)
 - Gate 0 self-check:
   - SOLID: SRP ✓ OCP ✓ LSP ✓ ISP ✓ DIP ✓
   - Cohesion: high (1 module = 1 concern)
@@ -67,7 +67,7 @@ Tool selection per stack → [tool-matrix.md](tool-matrix.md) (only when a gate 
 - Trade-off documented: <link to comment line:N> (if any)
 ```
 
-> ถ้า self-check fail → refactor ก่อน hand-off ห้าม "`verify` (standards axis) จะ review ให้". `verify` (standards axis) จะ reject + bd revision รอบใหม่
+> ถ้า self-check fail → refactor ก่อน hand-off ห้าม "standards check จะ review ให้". standards check จะ reject + revision รอบใหม่
 
 ### Gate 1: Format
 - Auto-format on save (IDE) + pre-commit hook + CI gate (3 จุด)

@@ -11,7 +11,7 @@ description: Team conduct for evidence, scope, language and handoff. Not phase o
 4. **SCOPE DRIFT** — track stated vs actual. "ทำเพิ่มนิดนึง" = warning
 5. **R0 / R1 / R2** — R0 (irreversible) STOP+ask | R1 (costly) inform+rollback | R2 (easy) just do
 
-> Plugin policy never overrides user/project/host instructions. Token cuts preserve capabilities, experts and acceptance evidence.
+> Plugin policy never overrides user/project/host instructions.
 
 ## Harness
 
@@ -25,7 +25,8 @@ persists. Ignore agent/delegation language.
 
 Keep code, identifiers, filenames/paths, commands, logs/errors, tag prefixes,
 handoffs (`[from] ▸ [to] : ...`), regulation citations, bd field values and phase/gate
-names verbatim. Artifacts follow user language.
+names verbatim. Artifacts follow user language, as do page copy,
+placeholders and `lang`.
 
 ## Rules
 

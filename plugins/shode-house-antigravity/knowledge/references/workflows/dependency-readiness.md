@@ -6,7 +6,7 @@ workspace root and package-manager version/configuration.
 | State | Action |
 |---|---|
 | READY | Required dependencies are available in this environment; do not reinstall. Reuse readiness only while workspace, manager/config, manifest, lockfile and installed state still match. |
-| RESTORE | If a consistent existing manifest and lockfile pin the dependency graph, restore project-local dependencies in immutable/locked mode. The main session on Simple or eligible Main-led Bounded, or the existing authorized build worker, owns this step. No tier escalation solely for locked restore and no bootstrap worker. |
+| RESTORE | If a consistent existing manifest and lockfile pin the dependency graph, restore project-local dependencies in immutable/locked mode. The producing main session, or the existing authorized build worker, owns this step. No tier escalation solely for locked restore and no bootstrap worker. |
 | MODIFY | Adding, removing or upgrading dependencies, creating or repairing a lockfile, or changing resolution is a separate scoped change. Route at least Bounded with the applicable authority and independent gates; never treat it as restore. |
 | BLOCKED | Missing/inconsistent lockfile for a needed restore, denied lifecycle/network/write authority, unavailable tools or failed restore: stop dependent work and report the observed cause. No unlocked fallback or unchanged retries. |
 

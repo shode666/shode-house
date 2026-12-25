@@ -164,4 +164,4 @@ Complete = no open § Stop and return condition, every § Hand-off evidence item
 | Test pass แต่ยังไม่มี CI gate | → `automate-test` | Pyramid ratio + CI threshold + contract test |
 | Code touches frontend | → `ui-test` | E2E + visual + a11y automation |
 | Frontend public-facing (perf/SEO/security) | → `web-q` | CWV + Lighthouse + security headers budget |
-| Hand-off Phase 2 → 3b review | → `shode-house:review-checklist` skill | `verify` (standards axis) 7-dim + `verify` (runtime axis) integration matrix
+| Hand-off Phase 2 → 3b review | → `shode-house:review-checklist` skill | standards/spec self-check (or dispatch) + triggered axes

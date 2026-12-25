@@ -15,8 +15,8 @@ Unverified settings are advisory. Unsupported, unloaded or unobserved is
 unavailable. Files, banners, worker claims and `SHODE_CODEX_HOOKS=ACTIVE`
 are insufficient. Codex per-role tool/scope isolation, shell guards and overrides
 stay advisory or unavailable. Trust only tested write matchers. Keep sandbox
-and approvals active. Read-only shell? Avoid temp files and here-docs.
-Use in-memory probes. Denied checks stay unverified.
+and approvals active. Read-only shell: no temp files or here-docs;
+probe in memory. Denied checks stay unverified.
 
 Start delegation unavailable. Verify via authorized read-only work. Check scope,
 identity and evidence before use. Compare workspace before/after including untracked files. Probe enforcement only in authorized disposable fixtures. No
