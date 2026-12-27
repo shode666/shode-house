@@ -112,7 +112,7 @@ Read code/records first for project facts; ask the relevant expert for technical
 domain analysis. Only the router asks the user for unsettled business policy, preference,
 scope or authority. Experts provide recommendations, not user permission. Bundle
 questions with options, recommendation and the affected work, per
-`shode-house-discipline/main-session.md` § Clarifying. Continue independent work while a decision is
+`shode-house-discipline/main-session.md`. Continue independent work while a decision is
 pending. No silence-as-approval; no repeated file-plan approval within existing scope.
 Amending an acceptance criterion is the requirements owner's call: route it to `plan` (requirements mode)
 for a conformity re-check, or record it as a deviation with rationale and keep the

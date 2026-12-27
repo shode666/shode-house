@@ -1488,6 +1488,15 @@ assert_eq "${res%%$'\t'*}" "2" "a worktree path another agent claimed by its pro
 jq --arg w "$WR/wt" '.agents[0].allowed_roots=[$w+"/**"] | .agents[0].owns=[$w+"/outputs/t/design.md"]' "$WR/main/.shode-house/scope/bd-wt.json" > "$WR/m.json" && mv -f "$WR/m.json" "$WR/main/.shode-house/scope/bd-wt.json"
 res=$(ux_write "$WR/main" Write "$WR/wt/outputs/t/design.md")
 assert_eq "${res%%$'\t'*}" "2" "a worktree path another agent claimed by its absolute spelling"
+for wt_pat in "$WR/main/.wt/in/**" "../wt/**" "./.wt/in/**"; do
+  jq --arg p "$wt_pat" '.agents[0].allowed_roots=[$p] | .agents[0].owns=[]' "$WR/main/.shode-house/scope/bd-wt.json" > "$WR/m.json" && mv -f "$WR/m.json" "$WR/main/.shode-house/scope/bd-wt.json"
+  res=$(ux_write "$WR/main" Write "$WR/main/.wt/in/outputs/t/design.md")
+  assert_eq "${res%%$'\t'*}" "2" "another agent's claim in a spelling that never matches: $wt_pat"
+  assert_contains "${res#*$'\t'}" "not project-relative" "reason for $wt_pat"
+done
+jq '.agents[0].allowed_roots=["src/**"]' "$WR/main/.shode-house/scope/bd-wt.json" > "$WR/m.json" && mv -f "$WR/m.json" "$WR/main/.shode-house/scope/bd-wt.json"
+res=$(ux_write "$WR/main" Write "$WR/wt/outputs/t/design.md")
+assert_eq "${res%%$'\t'*}" "0" "own claimed path, every claim project-relative"
 t_start "ux worktree: a gitdir file that is a FIFO is refused at once, not read -> DENY exit 2"
 rm -f "$WR/main/.git/worktrees/wt/gitdir"; mkfifo "$WR/main/.git/worktrees/wt/gitdir"
 ux_fifo=$(jq -n --arg p "$WR/wt/outputs/t/z.md" --arg a "$UX_TYPE" '{tool_name:"Write",agent_id:"u",agent_type:$a,tool_input:{file_path:$p}}')

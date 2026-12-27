@@ -1127,6 +1127,23 @@ ux_worktree_rel() {
   _ux_rel="${abs#"$root"/}"
 }
 
+# ux_manifest_spelling_check <candidates> -- for a mapped worktree path only. scope-check.sh
+# compares project-relative (or outside-absolute) spellings, so a claim written "../wt/**",
+# "./x", "a//b" or "<project>/x" never matches anything. Such a claim may name this worktree:
+# refuse until the router rewrites it, instead of writing past it.
+ux_manifest_spelling_check() {
+  local bd mf pp
+  pp=$(cd -P "$proj" 2>/dev/null && pwd -P) || pp="$proj"
+  while IFS= read -r bd; do
+    mf="$scope_dir/$(encode_bd "$bd").json"
+    [ -n "$bd" ] && [ -f "$mf" ] || continue
+    jq -e --arg a "$proj/" --arg b "$pp/" '[(.agents[]? | (.owns[]?, .allowed_roots[]?)), (.shared_files // {} | if type == "object" then keys[] else .[]? end)]
+      | any(.[] | strings; test("(^|/)[.][.]?(/|$)|//") or (ascii_downcase | startswith($a | ascii_downcase) or startswith($b | ascii_downcase))) | not' "$mf" >/dev/null 2>&1 && continue
+    printf 'shode-house: DENY -- the scope manifest for bd "%s" claims a path that is not project-relative ("..", ".", "//" or the project folder itself in a pattern), so a write into a linked worktree cannot be checked against it. Ask the router to rewrite that pattern.\n' "$bd" >&2
+    exit 2
+  done <<<"$1"
+}
+
 handle_write_edit() {
   local input="$1" file_path rel agent_type is_ux=0 _ux_rel="" _ux_dir="" ux_orig=""
   # A path holding a line break or another control character is refused before any shell
@@ -1218,6 +1235,7 @@ handle_write_edit() {
   # by (".wt/in/**", or an absolute path): the mapping never bypasses another agent's scope.
   if [ -n "$ux_orig" ]; then
     ( apply_outsider_policy "$ux_orig" "$candidates" "worktree path as spelled from the project" ) || exit 2
+    ux_manifest_spelling_check "$candidates"
   fi
 
   if [ -z "$agent_id" ]; then

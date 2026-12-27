@@ -413,7 +413,7 @@ class ModelPolicyTest(unittest.TestCase):
 
     def test_style_points_gates_at_the_contract_and_announces_accept(self):
         self.assertIn("Model unavailable (gates: contract) → retry once on `sonnet`", self.style)
-        self.assertIn("`accept` (say so once per session)", self.section)
+        self.assertIn("naming the file; same for `model_downgrade: accept`", self.style)
 
     def test_readme_fallback_chain_agrees_with_never_opus(self):
         self.assertNotRegex(self.readme, r"--fallback-model [\w,]*opus")

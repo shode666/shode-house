@@ -37,7 +37,7 @@ is mandatory when Phase 1c applies. `secure` supplies STRIDE, abuse cases and se
 `plan` binds AC and confirms ADR. Keep `--stop` across handoffs.
 
 [Locked restore](./dependency-readiness.md) adds no worker or tier.
-Questions: `shode-house-discipline/main-session.md` § Clarifying; hold only dependent work.
+Questions: `shode-house-discipline/main-session.md` § Clarifying.
 
 ## Review parity
 
