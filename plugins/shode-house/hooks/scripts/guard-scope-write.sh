@@ -1127,19 +1127,18 @@ ux_worktree_rel() {
   _ux_rel="${abs#"$root"/}"
 }
 
-# ux_manifest_spelling_check <candidates> -- for a mapped worktree path only. scope-check.sh
-# compares project-relative (or outside-absolute) spellings, so a claim written "../wt/**",
-# "./x", "a//b" or "<project>/x" never matches anything. Such a claim may name this worktree:
-# refuse until the router rewrites it, instead of writing past it.
+# ux_manifest_spelling_check <candidates> -- for a mapped worktree path only. Such a path has
+# many spellings (absolute, through a symlinked folder, "../wt/**", "./x", "a//b") and
+# scope-check.sh compares text, so a claim in one of them may name this worktree and never
+# match. Refuse until the router writes every claim project-relative, instead of writing past it.
 ux_manifest_spelling_check() {
-  local bd mf pp
-  pp=$(cd -P "$proj" 2>/dev/null && pwd -P) || pp="$proj"
+  local bd mf
   while IFS= read -r bd; do
     mf="$scope_dir/$(encode_bd "$bd").json"
     [ -n "$bd" ] && [ -f "$mf" ] || continue
-    jq -e --arg a "$proj/" --arg b "$pp/" '[(.agents[]? | (.owns[]?, .allowed_roots[]?)), (.shared_files // {} | if type == "object" then keys[] else .[]? end)]
-      | any(.[] | strings; test("(^|/)[.][.]?(/|$)|//") or (ascii_downcase | startswith($a | ascii_downcase) or startswith($b | ascii_downcase))) | not' "$mf" >/dev/null 2>&1 && continue
-    printf 'shode-house: DENY -- the scope manifest for bd "%s" claims a path that is not project-relative ("..", ".", "//" or the project folder itself in a pattern), so a write into a linked worktree cannot be checked against it. Ask the router to rewrite that pattern.\n' "$bd" >&2
+    jq -e '[(.agents[]? | (.owns[]?, .allowed_roots[]?)), (.shared_files // {} | if type == "object" then keys[] else .[]? end)]
+      | any(.[] | strings; test("^[/~]|(^|/)[.][.]?(/|$)|//")) | not' "$mf" >/dev/null 2>&1 && continue
+    printf 'shode-house: DENY -- the scope manifest for bd "%s" claims a path that is not project-relative (absolute, "~", "..", "." or "//"), so a write into a linked worktree cannot be checked against it. Ask the router to rewrite that pattern.\n' "$bd" >&2
     exit 2
   done <<<"$1"
 }

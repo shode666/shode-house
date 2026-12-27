@@ -1497,6 +1497,11 @@ done
 jq '.agents[0].allowed_roots=["src/**"]' "$WR/main/.shode-house/scope/bd-wt.json" > "$WR/m.json" && mv -f "$WR/m.json" "$WR/main/.shode-house/scope/bd-wt.json"
 res=$(ux_write "$WR/main" Write "$WR/wt/outputs/t/design.md")
 assert_eq "${res%%$'\t'*}" "0" "own claimed path, every claim project-relative"
+ln -s "$WR" "$WR.link"
+jq --arg p "$WR.link/wt/**" '.agents[0].allowed_roots=[$p]' "$WR/main/.shode-house/scope/bd-wt.json" > "$WR/m.json" && mv -f "$WR/m.json" "$WR/main/.shode-house/scope/bd-wt.json"
+res=$(ux_write "$WR/main" Write "$WR/wt/outputs/t/design.md")
+assert_eq "${res%%$'\t'*}" "2" "another agent's absolute claim through a symlinked folder"
+rm -f "$WR.link"
 t_start "ux worktree: a gitdir file that is a FIFO is refused at once, not read -> DENY exit 2"
 rm -f "$WR/main/.git/worktrees/wt/gitdir"; mkfifo "$WR/main/.git/worktrees/wt/gitdir"
 ux_fifo=$(jq -n --arg p "$WR/wt/outputs/t/z.md" --arg a "$UX_TYPE" '{tool_name:"Write",agent_id:"u",agent_type:$a,tool_input:{file_path:$p}}')
