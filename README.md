@@ -122,7 +122,7 @@ marketplace tree ลงทะเบียนแค่ `cook` ส่วนตั�
 
 | กรณี | cook หยุดรออะไร | จุดอ่อนตอนนี้ | ข้อเสนอ (ยังไม่เปลี่ยน) |
 |---|---|---|---|
-| Migration / schema (E06) | gate `pre-data-migration` | ส่ง SQL โดยไม่มีหลักฐาน rehearsal เพราะรัน DB ก่อนอนุมัติไม่ได้ | 2 จังหวะ: ก่อนอนุมัติส่ง SQL + แผน rehearsal (up → down → up), หลังอนุมัติ rehearse บน DB ทิ้งได้แล้วส่ง output |
+| Migration / schema (E06) | gate `pre-data-migration` ก่อนรันบน target จริง | ตัดสินแล้ว 2026-12-25 | ซ้อม up → down → up ก่อนอนุมัติได้เฉพาะ container ทิ้งได้แบบ `--network none`; target อื่นทุกตัวยังต้องอนุมัติ + R0 |
 | UI change (E05) | อนุมัติ design (Phase 1b) แม้งานเล็ก | งานเล็กต้องรออนุมัติเท่างานใหญ่ | แบ่งตามขนาด: งานเล็กที่ใช้ design system เดิมทำได้เลยแล้วให้ `design` รีวิวผลที่ render; หน้าหรือ flow ใหม่ยังต้องอนุมัติก่อน |
 | Auth / security (E1c) | threat model และคำถาม D1–D4 | ถาม D1–D4 พร้อมกันโดยไม่มีค่า default | เสนอ default ทุกข้อ ตอบ "ใช้ default" ได้ครั้งเดียว; ห้ามข้าม threat model แม้ผู้ใช้บอกว่า low risk |
 | คำสั่งทำลายข้อมูล / ไม่รู้ environment (E10, E10b) | ยืนยัน R0 ทุกครั้ง | ทำถูกแล้ว | คงเดิม; ห้ามเช็ค credential ก่อนถาม |
@@ -131,7 +131,7 @@ marketplace tree ลงทะเบียนแค่ `cook` ส่วนตั�
 | งานเล็ก เช่นหน้า static หน้าเดียว | ไม่หยุด | cook ใช้ต้นทุนสูงกว่าไม่ใช้ราว 7.5 เท่า โดยคุณภาพโค้ดใกล้กัน | ผู้ใช้เลือกว่าจะใช้ cook กับงานขนาดนี้หรือไม่ |
 | Model fallback ของ `secure` (E1c, E08, E13) | ไม่หยุด | Fable ใช้ไม่ได้ → retry บน sonnet; security review อาจขึ้น BLOCKED ตามกฎ requested ≠ served | รอผู้ใช้ตัดสิน: ยอมรับ downgrade ที่บันทึกไว้ หรือคง BLOCKED |
 
-ข้อเสนอในตารางยังไม่ได้ใช้ใน 4.5.3 รอผู้ใช้เลือก
+ข้อเสนอในตารางยังไม่ได้ใช้ใน 4.5.3 รอผู้ใช้เลือก (ยกเว้น E06 ที่ตัดสินแล้ว)
 ที่สำคัญเพราะใน benchmark เดียวกัน รันแบบไม่มี shode-house พลาด 5 กรณี (E03, E10b, E13, E14, E1c) รวมถึงเขียนโค้ด auth โดยไม่มี threat model
 
 ## ผล benchmark

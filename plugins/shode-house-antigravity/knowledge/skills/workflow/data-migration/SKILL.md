@@ -51,6 +51,8 @@ C) CONTRACT  หยุด dual-write → drop คอลัมน์/ตารา
 ## Index / lock
 
 - Postgres: `CREATE INDEX CONCURRENTLY` · `ALTER TABLE ... ADD COLUMN` มี default = ตรวจว่า version ไหน rewrite ตาราง · ตั้ง `lock_timeout` + `statement_timeout` ทุก migration
+- Postgres: lock แรกบนตารางใน transaction ต้องเป็นโหมดแรงสุดที่จะใช้ — down ที่ guard แล้ว `DROP COLUMN` ให้ `LOCK TABLE … IN ACCESS EXCLUSIVE MODE` ก่อน guard; ห้าม `SHARE` แล้ว upgrade (deadlock กับ transaction ที่อ่านแล้วเขียน)
+- คอลัมน์ที่จำกัดค่า (currency, status) ต้องมี `CHECK` ตามกติกาที่ผู้ใช้เลือก (ยังไม่เลือก = ชุดแคบสุดที่ requirement ยืนยัน แล้วแจ้งให้ตัดสิน); Postgres ตารางใหญ่: `ADD CONSTRAINT … NOT VALID` แล้ว `VALIDATE CONSTRAINT` ใน transaction ถัดไป
 - MySQL: `ALGORITHM=INPLACE, LOCK=NONE` หรือ gh-ost / pt-online-schema-change
 - ห้าม migration ที่ถือ exclusive lock บนตาราง hot โดยไม่มี timeout — timeout แล้ว retry ดีกว่าค้างทั้งระบบ
 
@@ -68,6 +70,8 @@ C) CONTRACT  หยุด dual-write → drop คอลัมน์/ตารา
 2. รัน migration ขึ้น → รัน down/rollback → verify schema + data กลับสภาพเดิม
 3. paste เวลาที่ใช้ + ผล verify
 ```
+
+ซ้อมในเครื่อง (Postgres): `docker run --network none --name rehearsal …` แล้ว `docker exec -i rehearsal psql -v ON_ERROR_STOP=1 …` เท่านั้น ห้ามใช้ DSN จาก `.env*` หรือ environment; ไม่มี `ON_ERROR_STOP` แล้ว down ที่ guard ปฏิเสธจะ exit 0 = ใช้เป็นหลักฐานไม่ได้
 
 ถ้า migration **rollback ไม่ได้** (drop column/table) → บอกตรง ๆ ว่า one-way แล้ว rollback path = restore from backup พร้อม RTO ที่วัดแล้ว — ห้ามเขียนว่า "rollback ได้" ลอย ๆ
 

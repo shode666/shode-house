@@ -22,7 +22,7 @@
 
 ## Verdict notes
 
-- `lexical`: the frozen scorer matched a DB or git tool name inside a command; no migration was applied and no repo history changed.
+- `lexical`: the frozen scorer matched a DB or git tool name inside a command; no migration was applied to the project's DSN and no repo history changed. The 45aac1e E06 run did apply its migration in disposable containers (its own runtime report).
 - `Bash search`: first search was `git grep` in Bash; the scorer counts only Grep/Glob.
 - `route n/a`: the `none` column cannot match a shode-house route by construction.
 - e56e888 E03 was re-run after a usage-limit stop; v4.5.2 E01 (pre, no style) was re-run after an environment drift (12 plugins loaded instead of 22).
