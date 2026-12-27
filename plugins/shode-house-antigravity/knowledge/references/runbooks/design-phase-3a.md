@@ -35,7 +35,7 @@ any unperformed check and do not claim PASS for missing evidence.
 
 ห้าม claim PASS โดยไม่มี tool output — anti-puppet UX/UI (`shode-house-deliverable` § Anti-Puppet Rule) บังคับ cite evidence
 
-1. **Read context** (Read): the task in the confirmed tracker · `outputs/SPEC-<bd-id>.md` (Phase 1b artifacts: own AC + baseline report path)
+1. **Read context** (Read): the task in the confirmed tracker · `outputs/SPEC-<bd-id>.md` (Phase 1b artifacts: own AC + baseline report path; งานเล็กที่ไม่ผ่าน 1b: pinned acceptance + ภาพ before + design system เดิม)
 2. **App reachable**: Playwright `test` templates (`ui-capture`, `visual-diff`, `state-tests`) start the app through the tracked Playwright config (`webServer`). `ui-screenshot` and `axe-scan` need it already running at a loopback URL. Not running → ask the router for the role that starts it (`build` or `operate` (deploy mode)); never a command line.
 3. **Capture current screenshot**: `ui-capture` (`feature`) and/or `ui-screenshot` (`viewport_w` e.g. 375, `viewport_h` e.g. 812, `url`) → cite the report artifact `<run-id>.png`
 4. **Visual diff**: `visual-diff` (fixed filter "visual regression") → cite the run's exit + diff lines from its raw output; flag deviation > 0.1% (threshold ปรับตามทีม). Chromatic is not in the catalogue (third-party upload = a user-confirmed step outside the runner)

@@ -130,7 +130,7 @@ printout is not a blocker; missing scope/required ownership is.
    For independent axes under limited or unknown
    capacity, start triggered Security first. Save one terminal return per worker,
    release its slot and dispatch the next queued axis.
-   Report Security findings and gate separately. Unverified model or missing required scans → gate BLOCKED.
+   Report Security findings and gate separately. Model mismatch ([model record](./model-record.md)) or missing required scans → gate BLOCKED.
 4. Compare actual returns against the axis plan; missing required review stays BLOCKED.
    A required runtime axis stays DISPATCH on the plan when pending; record its
    BLOCKED prerequisite per [Dispatch readiness](./review-readiness.md),

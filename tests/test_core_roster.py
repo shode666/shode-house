@@ -6,7 +6,7 @@ router decisions R93, security acceptance SEC-1..SEC-12, requirements AC-1..AC-1
 What this file proves (each is a gate, none is a count that can drift quietly):
   roster      agents/*.md == APPROVED exactly (a diff is printed), file name == frontmatter name, nothing listed in a
               manifest that is not a file, no retired id (tests/test_tombstone.py holds the spawn-form scan)
-  models      frontmatter model: `claude-fable-5` on `secure` and `design` only (SEC-4), sonnet elsewhere
+  models      frontmatter model: `opus` on `secure` only, sonnet elsewhere; no host-pinned fable id
   floor       scripts/floor.py --check --require is green over the 6 bodies + the router style (AC-4)
   registries  tool-profiles / delegation / capabilities / routes name only live types (SEC-9); `operate` carries its
               recorded _widening (SEC-5); permission-check.sh answers UNKNOWN (exit 2) for each retired id (SEC-7)
@@ -33,11 +33,11 @@ import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-RELEASE_VERSION = "4.5.3"
-CANDIDATE_VERSION = "4.5.3"
+RELEASE_VERSION = "4.6.0"
+CANDIDATE_VERSION = "4.6.0"
 REPOSITORY_URL = "https://github.com/shode666/shode-house"
 APPROVED = ("build", "design", "operate", "plan", "secure", "verify")
-FABLE_PINNED = {"secure", "design"}
+FRONTMATTER_MODEL = {"secure": "opus"}   # every other type: sonnet
 DOMAINS = ("fintech", "erp", "sap", "trading", "insurance", "booking", "ecommerce")
 RETIRED_4_0_0 = ("product-manager", "business-analyst", "solution-architect", "staff-engineer", "developer",
                  "ux-ui-designer", "code-reviewer", "qa-engineer", "security-engineer", "devops-engineer", "sre-engineer",
@@ -116,10 +116,10 @@ class RosterTest(unittest.TestCase):
             self.assertLessEqual(len(skills), 3)
             self.assertIn("shode-house:shode-house-discipline", skills)
 
-    def test_models_fable_only_on_secure_and_design(self):
+    def test_models_opus_only_on_secure(self):
         for name, text in agents().items():
             model = fm(text)["model"]
-            self.assertEqual("claude-fable-5" if name in FABLE_PINNED else "sonnet", model, name)
+            self.assertEqual(FRONTMATTER_MODEL.get(name, "sonnet"), model, name)
 
     def test_manifest_and_budget_files_follow_the_roster(self):
         for bf in (".preload-budget", ".agent-core-budget"):
@@ -179,15 +179,14 @@ class RosterTest(unittest.TestCase):
         self.assertNotIn("local candidate", readme)
         self.assertNotIn(f"candidate-{RELEASE_VERSION}-orange.svg", readme_release)
         self.assertRegex(changelog_release,
-                         rf"(?m)^## \[{re.escape(RELEASE_VERSION)}\] — 2026-12-24$")
+                         rf"(?m)^## \[{re.escape(RELEASE_VERSION)}\] — 2026-12-27$")
         self.assertTrue(host_notes.startswith(f"# Shode House {CANDIDATE_VERSION} host notes\n"))
         self.assertNotIn("github.com/shode666/claude-skill-shode-house", readme)
 
-    def test_ci_model_whitelist_is_exactly_the_two_host_pinned_types(self):
-        """SEC-4: CI #5's claude-fable-5 allow-list is secure + design and nothing else."""
+    def test_ci_model_whitelist_has_no_host_pinned_fable_type(self):
+        """SEC-4: CI #5's claude-fable-5 allow-list is empty (user decision 2026-12-24)."""
         ci = (ROOT / "scripts/ci-gate.sh").read_text()  # the gate script, which CI runs as `make validate`
-        self.assertRegex(ci, r'(?m)^F5="secure design"')
-        self.assertEqual(sorted(FABLE_PINNED), sorted(re.search(r'F5="([^"]+)"', ci).group(1).split()))
+        self.assertRegex(ci, r'(?m)^F5=""')
 
     def test_domain_content_is_reference_not_skill_or_agent(self):
         skills = [p for b in ("workflow", "ops", "ui", "style", "discipline") for p in (ROOT / "skills" / b).glob("*/SKILL.md")]
@@ -393,6 +392,77 @@ class DispatchTest(unittest.TestCase):
     def test_override_bodies_record_requested_and_served_model(self):
         for name in ("plan", "build"):
             self.assertRegex(agents()[name], r"model your (own )?system prompt says serves you", name)
+
+
+class ModelPolicyTest(unittest.TestCase):
+    """One model policy for every host: model-record.md owns it, contract/style/README/agents only point at it."""
+    def setUp(self):
+        self.section = " ".join((ROOT / "references/workflows/model-record.md").read_text().split())
+        self.style = " ".join(STYLE.read_text().split())
+        self.readme = " ".join((ROOT / "README.md").read_text().split())
+
+    def test_contract_owns_the_gate_rule_and_blocks_by_default(self):
+        for rule in ("Required: `opus` for security", "haiku < sonnet < opus < fable", "versions may differ",
+                     "`block` (default): no retry, `BLOCKED: model-downgraded`", "`PASS (model_downgraded)`, never a plain PASS",
+                     "`PASS (model unverified)`", "never pass a Claude alias"):
+            self.assertIn(rule, self.section)
+
+    def test_security_frontmatter_meets_the_required_tier(self):
+        self.assertEqual("opus", fm(agents()["secure"])["model"])
+        self.assertNotIn("fable tier", agents()["secure"] + agents()["design"])
+
+    def test_style_points_gates_at_the_contract_and_announces_accept(self):
+        self.assertIn("Model unavailable (gates: contract) → retry once on `sonnet`", self.style)
+        self.assertIn("naming the file; same for `model_downgrade: accept`", self.style)
+
+    def test_readme_fallback_chain_agrees_with_never_opus(self):
+        self.assertNotRegex(self.readme, r"--fallback-model [\w,]*opus")
+        self.assertIn("claude --fallback-model sonnet", self.readme)
+
+
+class AskingTest(unittest.TestCase):
+    """Fewer human stops (user decision 2026-12-27): main-session.md owns when and how to ask, for every host."""
+    def setUp(self):
+        flat = lambda rel: " ".join((ROOT / rel).read_text().split())
+        self.contract, self.style = flat("references/workflows/cook-contract.md"), flat("output-styles/shode-house.md")
+        self.asking = flat("skills/discipline/shode-house-discipline/main-session.md")
+        self.workflow, self.implement = flat("skills/discipline/shode-house-workflow/SKILL.md"), flat("references/workflows/implement.md")
+        self.discipline = flat("skills/discipline/shode-house-discipline/SKILL.md")
+
+    def test_reversible_choices_take_a_default_and_independent_work_goes_on(self):
+        for rule in ("ไม่ถาม: engagement mode (Hybrid เว้นแต่ user เลือกไว้), file plan",
+                     "Reversible and inside scope: take the recommended default and report it",
+                     "hold only the dependent work, finish the independent part, then ask once with the question last",
+                     '"use defaults" in the user\'s own message answers them all'):
+            self.assertIn(rule, self.asking)
+        self.assertNotIn("Show the Phase 2 plan to the user first", self.style)
+        self.assertNotIn("Q: Engagement mode?", (ROOT / "references/runbooks/router-engagement.md").read_text())
+
+    def test_the_stops_that_stay(self):
+        self.assertIn("Always ask before the edit: unclear expected behaviour, business policy, wider scope", self.asking)   # E03
+        self.assertIn("A default never stands in for R0, a deploy, a migration on a real database, the Phase 1c threat model, a triggered review or a `BLOCKED` verdict", self.asking)
+        self.assertIn("unclear expected behaviour = material", self.discipline)
+        self.assertIn("expected behaviour unclear, or no evidenced cause", self.style)
+        self.assertIn('"use defaults" settles the questions, never the threat model', self.workflow)
+        self.assertIn("**No waiver**", self.workflow)
+
+    def test_codex_asks_in_plain_text_without_a_popup_tool(self):
+        self.assertIn("only when the host lists that tool for this turn; otherwise ask one short plain-text question", self.asking)
+        self.assertIn("`shode-house-discipline/main-session.md` § Clarifying", self.contract)      # every host reaches it from the contract
+        self.assertIn("On Codex an approval is always plain text", self.asking)
+
+    def test_small_ui_change_builds_first_and_a_new_flow_does_not(self):
+        self.assertIn("a small change is built first, then `design` reviews the render", self.contract)
+        self.assertIn("หน้า/flow ใหม่ หรือเปลี่ยน design system → ต้องมี approved spec", self.implement)
+        self.assertIn("New page/flow → approved design artifact first", self.style)
+
+    def test_approval_survives_a_typo_but_not_a_change_of_substance(self):
+        self.assertIn("scope หรือสาระเปลี่ยน (code, SQL, คำสั่ง, acceptance) หรือไม่แน่ใจ → **approval เป็นโมฆะ ต้องขอใหม่**", self.workflow)
+        self.assertIn("`pre-implement` (Phase 1c) และ R0: sha เปลี่ยน = ขอใหม่เสมอ", self.workflow)
+
+    def test_bounded_work_pins_acceptance_from_the_request(self):
+        self.assertIn("main pins it from the user's own request. "
+                      "Missing spec gives `BLOCKED: no-spec`", self.contract)
 
 
 class DomainTierTest(unittest.TestCase):

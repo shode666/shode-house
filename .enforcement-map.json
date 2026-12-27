@@ -401,7 +401,7 @@
     },
     {
       "id": "approval-void-on-change",
-      "rule": "Approval is void when the artifact changes after approval (sha mismatch)",
+      "rule": "Approval is void when the artifact changes after approval (sha mismatch where scope or substance changed; always for merge, deploy, data migration, Phase 1c and R0)",
       "owner": "router",
       "trigger": "every approval gate",
       "preload": false,
@@ -1006,14 +1006,14 @@
     },
     {
       "id": "completion-stop-when",
-      "rule": "Completion contract stop-when list (Stop-and-return · unauthorized R0/R1 · approval gate/sha mismatch · third review iteration · UNKNOWN external result …)",
+      "rule": "Completion contract stop-when list (Stop-and-return · unauthorized R0/R1 · approval gate/sha mismatch that voids it · third review iteration · UNKNOWN external result …)",
       "owner": "ทุก producer",
       "trigger": "ทุกงาน",
       "preload": true,
       "root_only": true,
       "source_of_truth": "skills/discipline/shode-house-deliverable/SKILL.md",
       "verification": "ci:21 + test_root_safety_anchors",
-      "anchor": "Stop when: any Stop-and-return condition · unauthorized R0/R1 · approval gate or sha mismatch · third review iteration failed · external result UNKNOWN"
+      "anchor": "Stop when: any Stop-and-return condition · unauthorized R0/R1 · approval gate or sha mismatch that voids it · third review iteration failed · external result UNKNOWN"
     },
     {
       "id": "completion-no-widen",

@@ -207,7 +207,7 @@ class TeamCandidateTest(unittest.TestCase):
         workflows = sorted((ROOT / "references/workflows").glob("*.md"))
         self.assertEqual(
             {"consult", "cook-capabilities", "cook-contract", "dependency-readiness", "implement", "init",
-             "review", "review-readiness", "routing-evidence", "spec"},
+             "model-record", "review", "review-readiness", "routing-evidence", "spec"},
             {p.stem for p in workflows},
         )
         for path in workflows:

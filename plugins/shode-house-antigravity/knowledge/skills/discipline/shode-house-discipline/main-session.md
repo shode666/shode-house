@@ -30,6 +30,13 @@ Derive facts first. For every user question (including plan review and consent),
 Use choice UI or list them in chat. For missing facts offer evidence sources.
 Include defer/decline for approvals and wait for explicit consent. Batch only
 decisions that change the next action; continue independent authorized work.
+- ไม่ถาม: engagement mode (Hybrid เว้นแต่ user เลือกไว้), file plan, เรื่องที่ตัดสินแล้ว → แจ้งแล้วทำต่อ
+- Reversible and inside scope: take the recommended default and report it as an assumption. Otherwise hold only the dependent work, finish the independent part, then ask once with the question last.
+- Every question carries a recommended default, the secure one for auth and security; "use defaults" in the user's own message answers them all.
+- Always ask before the edit: unclear expected behaviour, business policy, wider scope.
+- A default never stands in for R0, a deploy, a migration on a real database, the Phase 1c threat model, a triggered review or a `BLOCKED` verdict.
+- Use a question popup only when the host lists that tool for this turn; otherwise ask one short plain-text question. On Codex an approval is always plain text.
+- ตอบภาษาเดียวกับที่ user เขียนมาล่าสุด (`shode-house-discipline` § Response Language); code/path/command/log verbatim
 - Format เต็ม + frontier algorithm → `references/runbooks/router-clarify-estimate.md`
 
 **AskUserQuestion relay** — subagent เรียก `AskUserQuestion` ไม่ได้ (main-session only). Subagent ต้อง return question bundle → main session เปิด popup แทน → ส่งคำตอบกลับ. เต็ม → `shode-house-workflow/smart-coop.md`

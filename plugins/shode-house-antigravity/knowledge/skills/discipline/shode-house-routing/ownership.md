@@ -16,7 +16,7 @@ REQUIRED-BEFORE: add_or_change_agent
 
 > **Model**: inherit host/session settings by default. Agent frontmatter is a host-specific preference, not a portable model ID or permission to override the user's selection.
 >
-> 4.0.1: `secure` and `design` are pinned to the fable tier by their frontmatter; tier overrides for `plan` and `build` are passed per dispatch by the router.
+> Frontmatter: `secure` = opus, the other five = sonnet; tier overrides for `plan` and `build` are passed per dispatch by the router.
 
 - **Router**: the main session under `output-styles/shode-house.md`; routes, gates, relays and closes. It is not a spawnable agent.
 - `plan` — discover (Why + What) · requirements + AC · architecture/ADR/NFR · the spec review axis · domain consult and the domain review axis (a `references/domain/<domain>.md` reference loaded through `shode-house:domain-core`)

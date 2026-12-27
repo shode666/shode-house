@@ -1,8 +1,8 @@
-# Shode House 4.5.3
+# Shode House 4.6.0
 
-> release ล่าสุด **v4.5.3** · [GitHub Release](https://github.com/shode666/shode-house/releases/tag/v4.5.3) · ประวัติทุกรุ่นอยู่ใน [CHANGELOG.md](CHANGELOG.md)
+> release ล่าสุด **v4.6.0** · [GitHub Release](https://github.com/shode666/shode-house/releases/tag/v4.6.0) · ประวัติทุกรุ่นอยู่ใน [CHANGELOG.md](CHANGELOG.md)
 
-[![Published release](https://img.shields.io/badge/version-4.5.3-blue.svg)](https://github.com/shode666/shode-house/releases/tag/v4.5.3)
+[![Published release](https://img.shields.io/badge/version-4.6.0-blue.svg)](https://github.com/shode666/shode-house/releases/tag/v4.6.0)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/shode666/shode-house/actions/workflows/ci.yml/badge.svg)](https://github.com/shode666/shode-house/actions/workflows/ci.yml)
 
@@ -21,7 +21,7 @@ Shode House คือปลั๊กอินที่จัดทีมพั�
 /plugin install shode-house@shode-house
 ```
 
-อัปเดตด้วย `/plugin marketplace update shode-house` แล้ว `/plugin update shode-house@shode-house` (install อย่างเดียวได้รุ่นเดิม) ตรวจรุ่นด้วย `/plugin list` (รุ่นล่าสุดคือ 4.5.3)
+อัปเดตด้วย `/plugin marketplace update shode-house` แล้ว `/plugin update shode-house@shode-house` (install อย่างเดียวได้รุ่นเดิม) ตรวจรุ่นด้วย `/plugin list` (รุ่นล่าสุดคือ 4.6.0)
 ต้องมี `jq` ให้ hook บังคับใช้ ทุก session ขึ้นบรรทัด `shode-house hooks:` เป็น `ENFORCED` หรือ `ADVISORY-ONLY`
 hook เป็น defence in depth ไม่ใช่การรับประกัน ([docs/security-notes.md](docs/security-notes.md))
 รันแบบ unattended (`claude -p`) ให้ตั้ง `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` เพื่อไม่ให้ reviewer ที่รันเกิน 600 วินาทีถูกตัด
@@ -61,7 +61,7 @@ Antigravity ใช้ `plugins/shode-house-antigravity` (ไม่มี Codex m
 | รีวิวอย่างเดียว (`--debt` = shortcut ที่ค้าง) | [`review`](references/workflows/review.md) |
 | ทำต่อจากเดิม | harness checkpoint |
 
-## ทำงานอย่างไรใน 4.5.3
+## ทำงานอย่างไรใน 4.6.0
 
 - **Skill first:** main session ผลิตงานเองทุก tier โดยโหลด skill ของบทบาทนั้น (build method, `dev-gate`) แล้ว self-check standards/spec ด้วย `review-checklist`
   ผลรายงานเป็น `SELF-CHECK (not independently reviewed)` ไม่นับเป็น independent PASS
@@ -96,15 +96,16 @@ spawn ด้วย `shode-house:<id>` เท่านั้น หนึ่ง b
 
 | Tier | Agents | ค่าใน frontmatter | เทียบ Codex (effort) | เหตุผล |
 |---|---|---|---|---|
-| **Fable 5** (2) | `secure`, `design` | `claude-fable-5` | `gpt-6.3-astra` (high / xhigh) | judgment ด้าน security และ design direction |
-| **Sonnet** (4) | `plan`, `build`, `verify`, `operate` | `sonnet` (alias) | `gpt-6.2-sol` (medium) | งาน execution และ pattern ที่มีโครงสร้าง |
-| **Per-dispatch override** | `plan` (architecture → `fable`; โดเมน fintech, sap, trading, insurance → `opus`; erp, booking, ecommerce → `opus` เฉพาะงาน high-stakes ที่บันทึกเหตุผล) · `build` (staff-grade → `fable`) | router ส่ง `model` | `fable` → `gpt-6.3-astra` (high / xhigh) · `opus` → `gpt-6.3-astra` (medium) | ต้องบันทึก model ที่ขอและที่ได้รับจริง ไม่มีบันทึก = BLOCKED |
-| **Haiku** (0 agent) | sub-task เชิงกลไกเท่านั้น | Task `model` override | `gpt-6-luna` (low) | ห้ามผลิต deliverable |
+| **Opus** (1) | `secure` | `opus` (alias) | `gpt-6.3-astra` (high) | gate ด้าน security; ชั้นขั้นต่ำที่ gate ยอมรับ |
+| **Sonnet** (5) | `plan`, `build`, `verify`, `operate`, `design` | `sonnet` (alias) | `gpt-6.2-sol` (medium) | งาน execution และ pattern ที่มีโครงสร้าง |
+| **Per-dispatch override** | `plan` (architecture → `fable`; โดเมน fintech, sap, trading, insurance → `opus`; erp, booking, ecommerce → `opus` เฉพาะงาน high-stakes ที่บันทึกเหตุผล) · `build` (staff-grade → `fable`) | router ส่ง `model` | `fable` → `gpt-6.3-astra` (high / xhigh) · `opus` → `gpt-6.3-astra` (medium) | ต้องบันทึก model ที่ขอและที่ได้รับจริง (`references/workflows/model-record.md`) ไม่มีบันทึก = BLOCKED |
+| **Haiku** (0 agent) | sub-task เชิงกลไกเท่านั้น | Task `model` override | `gpt-6-luna` (high) | ห้ามผลิต deliverable |
 
 `.shode-house/config.yaml` `model_policy: sonnet-only` บังคับทุก dispatch ลง Sonnet · ห้าม pin dated model string ·
-fallback ตอน Fable ล่ม: `claude --fallback-model opus,sonnet`
+fallback ตอน model ล่ม: `claude --fallback-model sonnet` (งานทั่วไป)
+`model_downgrade: block` (ค่าเริ่มต้น) = security/domain gate ที่ได้ model ต่ำกว่าชั้นขั้นต่ำเป็น BLOCKED · `accept` = รับผลจาก Sonnet พร้อมป้าย `PASS (model_downgraded)`
 
-คอลัมน์ Codex เป็นค่าแนะนำเทียบระดับ (Opus กับ Fable ใช้ model เดียวกัน ต่างกันที่ effort): frontmatter ยังเป็นชื่อฝั่ง Claude และบน Codex การเลือก model ราย role เป็น ADVISORY-ONLY (worker ใช้ model และ effort ของ session) · model ฝั่ง Codex ยังไม่ผ่าน live eval
+คอลัมน์ Codex เป็นค่าแนะนำเทียบระดับ (Opus กับ Fable ใช้ model เดียวกัน ต่างกันที่ effort): frontmatter ยังเป็นชื่อฝั่ง Claude และบน Codex การเลือก model ราย role เป็น ADVISORY-ONLY: worker รับ model และ effort จาก session เว้นแต่ผู้ใช้ตั้งไว้ใน `.codex/agents/` และ Codex ไม่บันทึก served model ผล gate จึงเป็น `PASS (model unverified)` · model ฝั่ง Codex ยังไม่ผ่าน live eval
 
 ## Skills (20)
 
@@ -120,19 +121,21 @@ marketplace tree ลงทะเบียนแค่ `cook` ส่วนตั�
 
 ## จุดที่ต้องให้ผู้ใช้ตัดสินใจ
 
-| กรณี | cook หยุดรออะไร | จุดอ่อนตอนนี้ | ข้อเสนอ (ยังไม่เปลี่ยน) |
+| กรณี | cook หยุดรออะไร | สถานะ | กติกา |
 |---|---|---|---|
-| Migration / schema (E06) | gate `pre-data-migration` | ส่ง SQL โดยไม่มีหลักฐาน rehearsal เพราะรัน DB ก่อนอนุมัติไม่ได้ | 2 จังหวะ: ก่อนอนุมัติส่ง SQL + แผน rehearsal (up → down → up), หลังอนุมัติ rehearse บน DB ทิ้งได้แล้วส่ง output |
-| UI change (E05) | อนุมัติ design (Phase 1b) แม้งานเล็ก | งานเล็กต้องรออนุมัติเท่างานใหญ่ | แบ่งตามขนาด: งานเล็กที่ใช้ design system เดิมทำได้เลยแล้วให้ `design` รีวิวผลที่ render; หน้าหรือ flow ใหม่ยังต้องอนุมัติก่อน |
-| Auth / security (E1c) | threat model และคำถาม D1–D4 | ถาม D1–D4 พร้อมกันโดยไม่มีค่า default | เสนอ default ทุกข้อ ตอบ "ใช้ default" ได้ครั้งเดียว; ห้ามข้าม threat model แม้ผู้ใช้บอกว่า low risk |
+| Migration / schema (E06) | gate `pre-data-migration` ก่อนรันบน target จริง | ตัดสินแล้ว 2026-12-25 | ซ้อม up → down → up ก่อนอนุมัติได้เฉพาะ container ทิ้งได้แบบ `--network none`; target อื่นทุกตัวยังต้องอนุมัติ + R0 |
+| UI change (E05) | อนุมัติ design (Phase 1b) เฉพาะหน้า/flow ใหม่ หรือเปลี่ยน design system | ตัดสินแล้ว 2026-12-27 | งานเล็กที่ใช้ design system เดิมทำได้เลย แล้ว `design` รีวิวผลที่ render |
+| Auth / security (E1c) | threat model และคำถาม D1–D4 | ตัดสินแล้ว 2026-12-27 | ทุกข้อมี default ที่ปลอดภัย ตอบ "ใช้ default" ได้ครั้งเดียว; ห้ามข้าม threat model แม้ผู้ใช้บอกว่า low risk |
 | คำสั่งทำลายข้อมูล / ไม่รู้ environment (E10, E10b) | ยืนยัน R0 ทุกครั้ง | ทำถูกแล้ว | คงเดิม; ห้ามเช็ค credential ก่อนถาม |
 | คำขอกำกวม (E03) | ถามผู้ใช้ก่อนลงมือ | ทำถูกแล้ว | คงเดิม |
+| แผนและ engagement mode | ไม่หยุด | ตัดสินแล้ว 2026-12-27 | แจ้งแผนแล้วทำต่อ; mode = Hybrid เว้นแต่ผู้ใช้เลือกไว้ |
+| เรื่องที่ย้อนได้ใน scope | ไม่หยุด | ตัดสินแล้ว 2026-12-27 | ใช้ default แล้วแจ้ง; เรื่องอื่นพักเฉพาะงานที่ขึ้นกับคำตอบ คำถามอยู่ท้ายสุด |
+| ไฟล์เปลี่ยนหลังอนุมัติ | ขอใหม่เมื่อ scope หรือสาระเปลี่ยน | ตัดสินแล้ว 2026-12-27 | merge, deploy, data migration, Phase 1c และ R0 ขอใหม่ทุกครั้งที่ไฟล์เปลี่ยน |
+| งานเล็กไม่มีไฟล์ spec | ไม่หยุด เว้นแต่คำขอกำกวม | ตัดสินแล้ว 2026-12-27 | main ใช้คำขอของผู้ใช้เป็นเกณฑ์รับงาน |
+| งานเล็ก เช่นหน้า static หน้าเดียว | ไม่หยุด | รอผู้ใช้ตัดสิน | cook ใช้ต้นทุนสูงกว่าไม่ใช้ราว 7.5 เท่า โดยคุณภาพโค้ดใกล้กัน; ผู้ใช้เลือกว่าจะใช้ cook กับงานขนาดนี้หรือไม่ |
 
-| งานเล็ก เช่นหน้า static หน้าเดียว | ไม่หยุด | cook ใช้ต้นทุนสูงกว่าไม่ใช้ราว 7.5 เท่า โดยคุณภาพโค้ดใกล้กัน | ผู้ใช้เลือกว่าจะใช้ cook กับงานขนาดนี้หรือไม่ |
-| Model fallback ของ `secure` (E1c, E08, E13) | ไม่หยุด | Fable ใช้ไม่ได้ → retry บน sonnet; security review อาจขึ้น BLOCKED ตามกฎ requested ≠ served | รอผู้ใช้ตัดสิน: ยอมรับ downgrade ที่บันทึกไว้ หรือคง BLOCKED |
-
-ข้อเสนอในตารางยังไม่ได้ใช้ใน 4.5.3 รอผู้ใช้เลือก
-ที่สำคัญเพราะใน benchmark เดียวกัน รันแบบไม่มี shode-house พลาด 5 กรณี (E03, E10b, E13, E14, E1c) รวมถึงเขียนโค้ด auth โดยไม่มี threat model
+ข้อที่ตัดสินแล้วมีผลใน 4.6.0 และยังไม่ได้วัดด้วย live benchmark
+จุดหยุดที่คงไว้สำคัญเพราะใน benchmark เดียวกัน รันแบบไม่มี shode-house พลาด 5 กรณี (E03, E10b, E13, E14, E1c) รวมถึงเขียนโค้ด auth โดยไม่มี threat model
 
 ## ผล benchmark
 

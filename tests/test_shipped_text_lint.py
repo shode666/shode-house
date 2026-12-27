@@ -362,8 +362,8 @@ PINS = {
      "7d2296063874352337532354234df406bef62474fa0b817bc75726c18c397b9c"):
         "FP: Sentinel W10a fix-2 table #46; re-pinned after the edit he named (Oliver -> router / W7-S3 rename) -- Sentinel confirms the new sha",
     ("skills/discipline/shode-house-deliverable/SKILL.md",
-     "536be6ba1bc643d0cab50dec6e2347fb72eb1d4cf8840cad912b4b8dd9a54c62"):
-        "FP: Sentinel W10a fix-2 final table #17 (security-axis read; unchanged text)",
+     "e380623873807559f200b5d681faa3ccc69299a2c6dc30a013ffa2035528c5ad"):
+        "FP: security-axis review 2026-12-27 of the fewer-stops change (fresh reviewer, opus): 'sha mismatch' -> 'sha mismatch that voids it' (was 536be6ba1bc6, Sentinel W10a fix-2 final table #17)",
     ("skills/discipline/shode-house-deliverable/adr.md",
      "a051437f0db68bc94682a4c382d9a00e4e3bf9be2a7d1dfff3e6bcea3bb83611"):
         "FP: Sentinel W10a fix-2 final table #18 (security-axis read; unchanged text)",
@@ -380,8 +380,8 @@ PINS = {
      "4a33fd2db0109225fc72eb57eb793e8752a6b3c220071113c0521ef059e94fb1"):
         "FP: Sentinel W10a fix-2 table #23; re-pinned after the edit he named (Oliver -> router / W7-S3 rename) -- Sentinel confirms the new sha",
     ("skills/discipline/shode-house-discipline/SKILL.md",
-     "a1605a9bff4c2be1fd58076cfd6ff0eb5bdacf6d64b07352ed066175071c79aa"):
-        "FP: Sentinel W10a fix-2 table #22; re-pinned after a mechanical change only (persona -> agent id, Oliver -> router, the S3 force-for-plugin flip or '\u00a7 Safety' -> 'the Safety floor') -- Sentinel confirms the new sha",
+     "c009af73f68200e113bc33b3c2b23bf82bc27ff925d60c1303969d4c8ad0a965"):
+        "FP: security-axis review 2026-12-27 of the fewer-stops change (fresh reviewer, opus): the unsure/material tie-breaker in the reviewer's own wording (was a1605a9bff4c)",
     ("skills/discipline/shode-house-routing/SKILL.md",
      "747943edaa0b9615e5fdcc61ed7aa76d99619e9ecbeec78f4760ee9e208a5bec"):
         "FP: Sentinel W10a fix-2 final table #48 (security-axis read; unchanged text)",
@@ -464,8 +464,8 @@ PINS = {
      "ff6b299e8df7e1fb5c344d6f37b34279726661d39da98cf08e2a8d5ddcd9df5c"):
         "4.0.1 consolidation (shode-house-jni): unit moved from the retired devops-engineer / sre-engineer body into the merged operate body (same lexical hit as the W10b pin it replaces; the old pin was pruned); security-axis confirmation of the new sha required",
     ("agents/secure.md",
-     "a1ae8359e3f0a7c5fe6462ef81d4f44ecd3b5f8c99110e2f4342d9a9629203f7"):
-        "4.0.1 consolidation (shode-house-jni): frontmatter description of the renamed type (was security-engineer, same wording class as the lexical hit already pinned); security-axis confirmation required",
+     "db5b8f384c2b24fddf54ad7e7a98145b078dd5150df720028ce6e24d0f941329"):
+        "FP: security-axis review 2026-12-27 of the fewer-stops change (fresh reviewer, opus): only the model line changed (was a1ae8359e3f0); 4.0.1 consolidation (shode-house-jni): frontmatter description of the renamed type (was security-engineer, same wording class as the lexical hit already pinned); security-axis confirmation required",
     ("agents/verify.md",
      "4de3f48fc2ed1d1ca042c0cc9b22ac79ffaf08341aab667ebc7ca4572ee2af06"):
         "4.0.1 consolidation (shode-house-jni): Prohibitions pointer of the merged verify body (code-reviewer + qa-engineer prohibitions moved to references/runbooks/verify-standards.md); security-axis confirmation required",

@@ -9,8 +9,8 @@
     {
       "name": "shode-house",
       "source": "./plugins/shode-house",
-      "description": "Shode House 4.5.3: shared Cook routing and independent review.",
-      "version": "4.5.3",
+      "description": "Shode House 4.6.0: shared Cook routing and independent review.",
+      "version": "4.6.0",
       "category": "agents",
       "tags": [
         "agents",

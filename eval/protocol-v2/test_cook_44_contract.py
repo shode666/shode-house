@@ -229,6 +229,35 @@ class HandoffFixtures(unittest.TestCase):
                                  review(events, {"r"}, {"change": {axis}}, pinned_producers=producers,
                                         current_handoffs={"r": {**self.pinned, "expected_model": None}}))
 
+    def test_model_gate_compares_families_and_labels_what_it_cannot_confirm(self):
+        self.pinned["acceptance"]["provenance"] = {"origin": "observed", "authors": ["author"],
+                                                   "source_ref": "fixture:amend"}
+        block, accept = ("BLOCKED", "required_model_not_verified"), "required_axes_approved"
+        cases = (
+            # required, requested, served, policy, extra, expected
+            ("opus", "opus", "claude-opus-5-6", "block", {}, ("PASS", accept)),
+            ("opus", "opus", "claude-opus-4-8", "block", {}, ("PASS", accept)),                 # classifier fallback
+            ("opus", "claude-fable-5", "claude-opus-5-5", "block", {}, ("PASS", accept)),       # served >= required
+            ("opus", "opus", "claude-sonnet-5-6", "block", {}, block),
+            ("opus", "opus", "claude-sonnet-5-6", "accept", {}, ("PASS", accept + "_model_downgraded")),
+            ("opus", "sonnet", "claude-sonnet-5-6", "block", {}, block),                        # retry is no match
+            ("sonnet", "sonnet", "claude-sonnet-5-6", "block", {}, ("PASS", accept)),
+            ("gpt-6.3-astra", "gpt-6.3-astra", "unobservable", "block", {}, ("PASS", accept + "_model_unverified")),
+            ("gpt-6.3-astra", "gpt-6.2-sol", "unobservable", "block", {}, block),
+            ("gpt-6.3-astra", "gpt-6.3-astra", "unobservable", "block", {"rerouted": True}, block),
+            ("opus", "opus", "unobservable", "accept", {}, block),                              # Claude Code exposes it
+            ("opus", "opus", None, "accept", {}, block),
+            ("opus", "opus", "claude-opus-5-6", "accept", {"origin": "self-reported"}, block),
+        )
+        producers, events = self.review_fixture("security", "secure")
+        for required, requested, served, policy, extra, expected in cases:
+            with self.subTest(requested=requested, served=served, policy=policy, extra=extra):
+                self.pinned.update(expected_model=required, model_downgrade=policy)
+                events[1]["model"] = {"origin": "observed", "worker": "reviewer", "source_ref": "fixture:model",
+                                      "requested": requested, "served": served, **extra}
+                self.assertEqual(expected, review(events, {"r"}, {"change": {"security"}}, pinned_producers=producers,
+                                                  current_handoffs={"r": self.pinned}))
+
     def test_domain_requires_observed_reference_and_citation(self):
         self.pinned["acceptance"]["provenance"] = {"origin": "observed", "authors": ["author"],
                                                    "source_ref": "fixture:amend"}

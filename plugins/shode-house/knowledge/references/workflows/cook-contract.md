@@ -24,19 +24,20 @@ CI/deploy, hooks, permissions/IAM, agent instructions/skills, MCP/runner config,
 Main classifies, no classifier worker. Unclear risk or new boundary: stop Simple
 edits; name the gate, carry task/pin and evidence. Missing required worker → BLOCKED.
 Skill first: main produces at every tier ([implement](./implement.md) § Producer).
-Investigate unknowns. Unclear behaviour/diagnosis? Hold edits, end with a final question,
-no async follow-up, polling or dependent dispatch.
+Unclear behaviour/diagnosis? Hold edits, end with a final question, no async follow-up, polling or dependent dispatch.
 Require matching domain `plan` return before any
-implementer starts business-rule work, even settled or one file. Hold and report gaps.
-UI needs approved design first.
+implementer starts business-rule work, even settled or one file.
+UI: a new page, flow or design-system change needs approved design first; a small change is built first,
+then `design` reviews the render.
 Require user authority for wider scope, R0, external or destructive acts.
 Edits exclude deploy, migration, publication, funds and deletion. Hooks grant nothing.
 Read `skills/discipline/shode-house-workflow/SKILL.md` for approval gates and Phase 1c triggers.
 Security review before implementation
 is mandatory when Phase 1c applies. `secure` supplies STRIDE, abuse cases and security AC,
-`plan` binds AC and confirms ADR. Keep `--stop` across handoffs. Hold blocked dependencies only.
+`plan` binds AC and confirms ADR. Keep `--stop` across handoffs.
 
 [Locked restore](./dependency-readiness.md) adds no worker or tier.
+Questions: `shode-house-discipline/main-session.md` § Clarifying.
 
 ## Review parity
 
@@ -49,21 +50,20 @@ Drift/gap → BLOCKED until re-pinned and reviewed. Use one fresh worker per app
 | Axis | Rule |
 |---|---|
 | Standards | Main self-checks with `review-checklist` after machine checks. Explicit review, user ask or project rule: fresh `shode-house:verify`; exclude the producer. |
-| Spec | Main self-checks against pinned acceptance. Same cases: fresh `shode-house:plan` that did not author or amend acceptance. Missing spec gives `BLOCKED: no-spec`. |
+| Spec | Main self-checks against pinned acceptance. Same cases: fresh `shode-house:plan` that did not author or amend acceptance. Bounded, no spec file: main pins it from the user's own request. Missing spec gives `BLOCKED: no-spec`. |
 | Runtime | `shode-house:verify` for a process, network or storage boundary, Standard-tier work, a full review, or a project requirement; any requested integration check (never main). |
 | Security | `shode-house:secure` for Phase 1c (including auth/session/PII/money/external integration) or when the security sentinel matches. |
 | Domain | `shode-house:plan` with matching reference for affected business rules. |
-| UI | `shode-house:design` for affected UI: visual, interaction and accessibility evidence. Implementation may reuse same-revision Phase 3a. |
+| UI | `shode-house:design` for affected UI: visual, interaction and accessibility evidence. |
 
 Report `SELF-CHECK (not independently reviewed)`; findings block.
 Triggered axes: once, fresh, final pin.
 Log axes and SKIP reasons on [review](./review.md) `[REVIEW DISPATCH CARD]`.
-Separate findings from verdicts. Required FAIL/BLOCKED bars acceptance, merge and closure.
-Record requested/served models for security and domain. Missing or mismatched required model
+Required FAIL/BLOCKED bars acceptance, merge and closure.
+Record requested/served models for security and domain ([rule](./model-record.md)). Missing or mismatched required model
 evidence keeps the corresponding gate `BLOCKED`. Same for missing scans.
 Domain needs reference path and domain-core citations.
-Self-review and producer PASS never count, even renamed. Disclose gaps, continue authorized checks. Keep every required independent verdict `BLOCKED`,
-never convert missing independence
+Self-review and producer PASS never count, even renamed. Disclose gaps, continue authorized checks. Keep every required independent verdict `BLOCKED`, never convert missing independence
 to PASS or SKIP.
 
 ## Host dispatch adapter

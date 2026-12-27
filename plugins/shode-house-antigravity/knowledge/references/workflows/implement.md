@@ -25,23 +25,21 @@ Before any dispatch or repair, apply [dispatch readiness](./review-readiness.md)
 `skills/discipline/shode-house-workflow/engineering-loop.md`, the `build` method and
 `dev-gate`, and follows Context/Plan/Implement/Smoke including build method, dependency
 and scope rules. Require pinned acceptance and explicit scope. PRE gates stay before
-any edit: Phase 1c `secure`, domain `plan`, approved UI design. Spawn `shode-house:build` only for
+any edit: Phase 1c `secure`, domain `plan`, approved design (new page/flow or design-system change). Spawn `shode-house:build` only for
 parallel independently testable slices (Scope Contract) or on user request. Then main self-checks Standards and Spec and dispatches triggered axes per
 [the cook contract](./cook-contract.md) § Review parity; never self-approve.
 
 
 **🔴 Auto-trigger Phase 3a detection (บังคับ Bash check)**:
 ```bash
-# Detect frontend trigger จาก spec scope (`build`'s planned Files):
 echo "$DEV_PLANNED_FILES" | grep -qE "\.(vue|tsx|jsx|svelte|html|css|scss|sass|less)$|/(frontend|components|pages|views|app)/" \
   && export FRONTEND_TRIGGER=1 \
   || export FRONTEND_TRIGGER=0
 ```
 
 - ถ้า `FRONTEND_TRIGGER=1`:
-  - task มี approved spec ที่ Phase 1b ส่งมาไหม?
-  - มี `design` artifact (Figma + tokens + a11y + baseline + `design`'s AC) ครบไหม?
-  - ไม่มี = **STOP**, route to `cook spec` Phase 1b
+  - งานเล็กบน design system เดิม (ไม่มีหน้า/flow ใหม่ ไม่เปลี่ยน token หรือ component กลาง) → ไม่รอ Phase 1b: จับภาพ before เป็น baseline แล้ว build; Phase 3a ตรวจผลที่ render
+  - หน้า/flow ใหม่ หรือเปลี่ยน design system → ต้องมี approved spec + `design` artifact (tokens + a11y + baseline + `design`'s AC; Figma optional); ไม่มี = **STOP**, route to `cook spec` Phase 1b
   - **🔴 บังคับ ส่ง design POST (Phase 3a) ก่อน Phase 3b reviewers** — ห้าม router "decide skip เพราะ minor change"; auto-detected = auto-required
 - ถ้า `FRONTEND_TRIGGER=0` (pure backend/API/data/CLI): proceed without `design`; Phase 3a skip ผ่าน gate อัตโนมัติ
 
@@ -56,7 +54,7 @@ failed diff is unresolved detection, never evidence that frontend was unchanged.
 Also inspect task-owned untracked files. In a dirty checkout, attribute changes to
 this task using its recorded scope; do not count unrelated user edits as `build`'s work.
 
-ถ้า frontend detected แต่ Phase 1b ไม่มี `design` artifact = `build` touch UI โดยไม่ผ่าน design = scope drift = STOP + escalate
+ถ้า diff มีหน้า/flow ใหม่ หรือเปลี่ยน design system โดยไม่มี `design` artifact = scope drift = STOP + escalate
 
 ### 1. Context (`build`)
 
@@ -92,7 +90,7 @@ not replace final gates or independent acceptance.
 
 - Start server + curl happy path → paste 200
 - Lint + type + unit pass → paste output
-- **🔴 ถ้า frontend changed (touch *.vue/*.tsx/*.jsx/*.svelte/*.html/css/scss/components/pages/views/frontend/)**:
+- **🔴 ถ้า frontend changed (Step 0)**:
   ```bash
   # MUST capture screenshot:
   pnpm exec playwright screenshot --viewport-size=1440,900 http://localhost:3000/<route> tests/visual/<feature>-after.png
@@ -106,7 +104,7 @@ not replace final gates or independent acceptance.
 
 ### 5. UI Check (`design` — Phase 3a, sequential gate 🔴 auto-trigger)
 
-**🔴 Auto-trigger** (จาก Step 0 detection): ถ้า frontend changed (git diff match `.vue/.tsx/.jsx/.svelte/.html/.css/.scss` หรือ `frontend/components/pages/views/`) = **MANDATORY**. ห้าม router/`design` "skip เพราะ minor"
+**🔴 Auto-trigger** จาก Step 0 = **MANDATORY**; ห้าม skip เพราะ minor
 
 `design` เข้า Phase 3a ทำตาม `references/runbooks/design-phase-3a.md` § Process (11 steps, the app at a loopback URL). `design` has no Bash: each tool step is a design-run request (catalogue template + typed params) that the router runs per the design-run order in `output-styles/shode-house.md` § Delegation:
 
@@ -178,15 +176,13 @@ if iter > 3:
 
 ## ⚠️ Rules
 
-0. 🔴 frontend involved → `design` artifact ต้องมีก่อน `build` start (pre-implement-ui)
-1. ต้องมี spec ที่ยืนยันแหล่งและ revision แล้ว → ถ้าไม่มีรัน `cook spec <id>` ก่อน
+0. 🔴 pre-implement-ui → Step 0
+1. ต้องมี spec ที่ยืนยันแหล่งและ revision แล้ว → ถ้าไม่มี: Bounded → pin acceptance จากคำขอ user, ใหญ่กว่านั้นรัน `cook spec <id>` ก่อน
 3. **Phase 3b reviewers คนละ reviewer context** (fresh spawn per axis) — parallel เมื่อทำได้; sequential ได้แต่ห้ามใช้ self-review แทน independent verdict
 4. 🔴 **Phase 4 Triage routing precise** (code→2, UI→1b, spec→1a) — ห้าม "ผ่านครึ่ง ๆ" ข้าม deploy
-5. 🔴 Loop iter ≤ 3 ต่อ task; > 3 → escalate user
 6. Producer เขียน unit test + mutation; standards check ตรวจ quality
 7. `verify` (runtime axis) integration/E2E + contract + load + a11y axe สำหรับ critical path
 8. domain type validation บังคับสำหรับ sensitive (parallel ใน Phase 3b)
 9. ห้าม merge จน Phase 3a + 3b ผ่าน + Phase 4 clean (pre-loop-exit gate)
 10. 🔴 **Close-on-Done (M8)**: เมื่อ closure อยู่ใน authority ให้บันทึก verdict + source revision/diff evidence + test result แล้ว read back สถานะจริง. Commit/merge เป็นเงื่อนไขเฉพาะเมื่อ acceptance ต้องการและได้รับ authorization; ห้ามสร้าง commit เพื่อให้ template ครบ
 11. Batch หลาย task อิสระในรอบเดียว → ใช้ `shode-house:drain` skill (worktree fan-out + serial cherry-pick + close-on-done) ไม่ใช่ cook implement ซ้ำ ๆ
-12. ตอบภาษาเดียวกับที่ user เขียนมาล่าสุด (`shode-house-discipline` § Response Language); code/path/command/log verbatim

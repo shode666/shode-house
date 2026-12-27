@@ -61,6 +61,7 @@ class CodexPackageTest(unittest.TestCase):
             "knowledge/agents/plan.md",  # measured Cook-inclusive budget reduction
             *(f"knowledge/references/workflows/{name}.md" for name in ("consult", "implement", "review", "spec")),
             "knowledge/skills/discipline/shode-house-discipline/handoff.md",
+            "knowledge/skills/discipline/shode-house-discipline/main-session.md",  # 2026-12-27 fewer stops: owner of the asking rules
             "knowledge/skills/discipline/review-checklist/report-format.md",
             *(f"knowledge/references/scope/{name}" for name in ("README.md", "example.manifest.json", "manifest.schema.json")),
             "agents/verify.md", "knowledge/agents/verify.md",  # remove inherited trailing whitespace

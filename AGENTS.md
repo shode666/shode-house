@@ -33,7 +33,7 @@ Use non-interactive shell operations in automated workflows; `cp`, `mv`, and `rm
 - `apt-get`: `-y`; `brew`: `HOMEBREW_NO_AUTO_UPDATE=1`
 - `bd`: never `bd edit` (opens an editor); use `bd update` flags
 
-## Repo Invariants (v4.5.3)
+## Repo Invariants (v4.6.0)
 
 > ทุก rule = invariant ที่ script ตรวจ. จะแหก → แก้ script ก่อน
 
@@ -73,7 +73,7 @@ The rules are stated in this file and nowhere else. The linked files add detail,
 - 🔴 **`Skill` in `tools:` of every agent**, in addition to `skills:` — an explicit `tools:` list without it leaves the subagent unable to load any skill at all (CI #14).
 - 🔴 **A rule every agent must follow lives in `shode-house-discipline`** (the only skill preloaded by all 6). A rule for some roles must not go there — it goes in that role's skill or agent file.
 - 🔴 **`skills:` frontmatter on every agent** — a reference in the prompt body is not enough. Minimum `shode-house-discipline`, ≤ 3 skills, never pointing at `in-progress/` or `deprecated/` (silently skipped) (CI #13).
-- **Model frontmatter**: `claude-fable-5` (`secure`, `design` only) | `opus` | `sonnet`; never a dated model string (CI #5). The model table exists only in README § Model Strategy (CI #6).
+- **Model frontmatter**: `opus` (`secure` only) | `sonnet`; never a dated model string (CI #5). The model table exists only in README § Model Strategy (CI #6).
 - **Bias Discipline**: all 6 agents carry `## Bias Discipline`; no separate eval agent (`skills/in-progress/eval-harness/` is maintainer reference, not shipped). Source of truth = agent prompt + the discipline card in the router style `output-styles/shode-house.md`.
 - **PEV Loop**: Plan → Execute → Verify → Triage per task (no sprint loop, no `/sprint`); phases 0 → 1a/1b/1c → 2 → 3a/3b → 4. Owner = `shode-house-workflow`
 

@@ -5,6 +5,21 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) + [Semver](http
 
 ## [Unreleased]
 
+## [4.6.0] — 2026-12-27
+
+### Changed
+
+- `data-migration`: strongest lock first in a transaction, `CHECK` on constrained columns (`NOT VALID` then `VALIDATE` in the next transaction), and one isolated form for local rehearsal, allowed before `pre-data-migration` approval (user decision 2026-12-25; every other target still needs the gate and R0). `eval/check-e06.py` scores commands, down lock and CHECK separately; the frozen core-4.0.1 E06 verdict is unchanged.
+- Model policy, one owner for every host (`references/workflows/model-record.md`): `secure` runs on `opus`, `design` on `sonnet` (user decision 2026-12-24). A security or domain gate compares model families, not version ids. A lower or unavailable model keeps the gate BLOCKED (default, user decision 2026-12-25) unless `.shode-house/config.yaml` sets `model_downgrade: accept`; a host that exposes no served model (Codex) reports `PASS (model unverified)`. The 7,600 B Codex entry is unchanged. Not live-tested.
+- Fewer human stops (user decision 2026-12-27), one owner for every host (`shode-house-discipline/main-session.md` § Clarifying, linked from the cook contract): reversible choices take the recommended default and are reported; other questions hold only dependent work, carry a default each ("use defaults" answers them all) and come last; Hybrid is the mode without a question and the Phase 2 plan is stated, not submitted. A popup is used only when the host lists the tool; Codex approvals are plain text.
+- A small UI change on the existing design system is built first and `design` reviews the rendered result; a new page, flow or design-system change still needs approved design. Bounded work without a spec file pins acceptance from the user's request. A changed sha voids an approval only where scope or substance changed, always for merge, deploy, data migration, Phase 1c and R0.
+- Unchanged stops: R0, prod deploy, migration on a real database, unclear behaviour, business policy, the Phase 1c threat model.
+- No live model benchmark was run for this version; the 4.5.3 numbers in the README are not 4.6.0 results.
+
+### Fixed
+
+- Scope guard: the design agent may write `outputs/` and `design-system/` in a linked worktree of the project's own repository (it was denied with `ux-path-outside`). The worktree must be registered in the project's git directory and point back to it; every other rule of the design path set applies there too, and a scope claim on the worktree path still counts; a manifest pattern that is not project-relative denies the write. Claude Code only: Codex does not load the plugin's hooks.
+
 ## [4.5.3] — 2026-12-24
 
 ### Changed
