@@ -1758,7 +1758,7 @@
       "old_fragment": "- **Phase 2 Plan บังคับ** — user เห็น plan ก่อนเสมอ",
       "replacement": "output-styles/shode-house.md",
       "requires": [
-        "State the Phase 2 plan and mode (default Hybrid), then continue without asking"
+        "State the Phase 2 plan and continue (default Hybrid)"
       ],
       "reason": "v4 switch: orchestrator.md/oliver.md retire; the rule lives in the router style (ADR iter5 §5.4) 4.5.3 fewer stops (user decision 2026-12-27): anchor follows the reworded rule."
     },
@@ -1785,7 +1785,7 @@
       "old_fragment": "- 🔴 v2.6.1 — ห้าม design ข้าม Uma สำหรับ feature ที่มี frontend/UI; ห้าม delegate Dave implement FE โดยไม่มี Uma artifact (pre-implement-ui gate)",
       "replacement": "output-styles/shode-house.md",
       "requires": [
-        "New page/flow or design-system change → approved design artifact first"
+        "New page/flow → approved design artifact first"
       ],
       "reason": "v4 switch: orchestrator.md/oliver.md retire; the rule lives in the router style (ADR iter5 §5.4); pre-implement-ui row stays in the workflow root gate table 4.5.3 owner approved skill first: main produces and self-checks Standards and Spec (never an independent PASS); triggered axes, explicit-review dispatch and PRE gates remain. 4.5.3 fewer stops (user decision 2026-12-27): anchor follows the reworded rule."
     },
@@ -4233,7 +4233,7 @@
     {
       "source": "agents/design.md",
       "old_fragment": "This type is pinned to the fable tier by its frontmatter (host-applied).",
-      "replacement": "references/workflows/cook-contract.md",
+      "replacement": "references/workflows/model-record.md",
       "requires": [
         "Other roles: retry once on the next lower tier, record `model_downgraded`; never blocks."
       ],

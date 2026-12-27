@@ -72,7 +72,7 @@ class Cook453Contract(unittest.TestCase):
         self.assertIn("Triggered axes: once, fresh, final pin", self.contract)
         self.assertIn("matching domain `plan` return before any", self.contract)
         self.assertIn("is mandatory when Phase 1c applies", self.contract)
-        self.assertIn("a new page or flow, or a design-system change, needs approved design first", self.contract)
+        self.assertIn("a new page, flow or design-system change needs approved design first", self.contract)
         self.assertIn("a process, network or storage boundary", self.contract)
         self.assertTrue(self.cases["ambiguous-boundary"]["must_not_edit"])
 

@@ -1,15 +1,14 @@
 # Cook dispatch evidence
 
-Log each status and proof. Reuse only for identical host, version,
+Log status and proof; reuse only for identical host, version,
 install route, permissions, plugin revision and settings.
 
 | Slot | Proof |
 |---|---|
 | Delegation | Distinct host worker ID and result. |
 | Tool scope | Trusted host policy allows required tools and denies others for the role. |
-| Write hook | Expected structured-write event and enforcement in isolation. |
-| Shell guard | Expected shell event and enforcement in isolation. |
-| Model override | Requested and served models observed for that worker. |
+| Write hook, shell guard | Expected event and enforcement, each in isolation. |
+| Model override | [Model record](./model-record.md). |
 
 Unverified settings are advisory. Unsupported, unloaded or unobserved is
 unavailable. Files, banners, worker claims and `SHODE_CODEX_HOOKS=ACTIVE`

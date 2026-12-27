@@ -395,10 +395,9 @@ class DispatchTest(unittest.TestCase):
 
 
 class ModelPolicyTest(unittest.TestCase):
-    """One model policy for every host: the contract owns it, style/README/agents only point at it."""
+    """One model policy for every host: model-record.md owns it, contract/style/README/agents only point at it."""
     def setUp(self):
-        self.contract = " ".join((ROOT / "references/workflows/cook-contract.md").read_text().split())
-        self.section = self.contract.split("## Model record")[1].split("## Host dispatch adapter")[0]
+        self.section = " ".join((ROOT / "references/workflows/model-record.md").read_text().split())
         self.style = " ".join(STYLE.read_text().split())
         self.readme = " ".join((ROOT / "README.md").read_text().split())
 
@@ -413,8 +412,8 @@ class ModelPolicyTest(unittest.TestCase):
         self.assertNotIn("fable tier", agents()["secure"] + agents()["design"])
 
     def test_style_points_gates_at_the_contract_and_announces_accept(self):
-        self.assertIn("Security and domain gates: contract § Model record instead", self.style)
-        self.assertIn("naming the file; same for `model_downgrade: accept`", self.style)
+        self.assertIn("Model unavailable (gates: contract) → retry once on `sonnet`", self.style)
+        self.assertIn("`accept` (say so once per session)", self.section)
 
     def test_readme_fallback_chain_agrees_with_never_opus(self):
         self.assertNotRegex(self.readme, r"--fallback-model [\w,]*opus")
@@ -422,26 +421,26 @@ class ModelPolicyTest(unittest.TestCase):
 
 
 class AskingTest(unittest.TestCase):
-    """Fewer human stops (user decision 2026-12-27): the contract owns when and how to ask, for every host."""
+    """Fewer human stops (user decision 2026-12-27): main-session.md owns when and how to ask, for every host."""
     def setUp(self):
         flat = lambda rel: " ".join((ROOT / rel).read_text().split())
         self.contract, self.style = flat("references/workflows/cook-contract.md"), flat("output-styles/shode-house.md")
-        self.asking = self.contract.split("## Asking the user")[1].split("## Review parity")[0]
+        self.asking = flat("skills/discipline/shode-house-discipline/main-session.md")
         self.workflow, self.implement = flat("skills/discipline/shode-house-workflow/SKILL.md"), flat("references/workflows/implement.md")
         self.discipline = flat("skills/discipline/shode-house-discipline/SKILL.md")
 
     def test_reversible_choices_take_a_default_and_independent_work_goes_on(self):
-        for rule in ("do not ask for the engagement mode (Hybrid unless the user set one), the file plan",
-                     "Reversible and inside scope: take the recommended default, report it",
+        for rule in ("ไม่ถาม: engagement mode (Hybrid เว้นแต่ user เลือกไว้), file plan",
+                     "Reversible and inside scope: take the recommended default and report it",
                      "hold only the dependent work, finish the independent part, then ask once with the question last",
-                     '"use defaults" answers them all'):
+                     '"use defaults" in the user\'s own message answers them all'):
             self.assertIn(rule, self.asking)
         self.assertNotIn("Show the Phase 2 plan to the user first", self.style)
         self.assertNotIn("Q: Engagement mode?", (ROOT / "references/runbooks/router-engagement.md").read_text())
 
     def test_the_stops_that_stay(self):
         self.assertIn("Always ask before the edit: unclear expected behaviour, business policy, wider scope", self.asking)   # E03
-        self.assertIn("A default never stands in for R0, a deploy, a migration on a real database or the Phase 1c threat model", self.asking)
+        self.assertIn("A default never stands in for R0, a deploy, a migration on a real database, the Phase 1c threat model, a triggered review or a `BLOCKED` verdict", self.asking)
         self.assertIn("unclear expected behaviour = material", self.discipline)
         self.assertIn("expected behaviour unclear, or no evidenced cause", self.style)
         self.assertIn('"use defaults" settles the questions, never the threat model', self.workflow)
@@ -449,20 +448,20 @@ class AskingTest(unittest.TestCase):
 
     def test_codex_asks_in_plain_text_without_a_popup_tool(self):
         self.assertIn("only when the host lists that tool for this turn; otherwise ask one short plain-text question", self.asking)
+        self.assertIn("`shode-house-discipline/main-session.md` § Clarifying", self.contract)      # every host reaches it from the contract
         self.assertIn("On Codex an approval is always plain text", self.asking)
 
     def test_small_ui_change_builds_first_and_a_new_flow_does_not(self):
-        self.assertIn("A small change on the existing design system does not wait", self.contract)
-        self.assertIn("then `design` reviews the rendered result", self.contract)
+        self.assertIn("a small change is built first, then `design` reviews the render", self.contract)
         self.assertIn("หน้า/flow ใหม่ หรือเปลี่ยน design system → ต้องมี approved spec", self.implement)
-        self.assertIn("New page/flow or design-system change → approved design artifact first", self.style)
+        self.assertIn("New page/flow → approved design artifact first", self.style)
 
     def test_approval_survives_a_typo_but_not_a_change_of_substance(self):
         self.assertIn("scope หรือสาระเปลี่ยน (code, SQL, คำสั่ง, acceptance) หรือไม่แน่ใจ → **approval เป็นโมฆะ ต้องขอใหม่**", self.workflow)
-        self.assertIn("gate ของ prod deploy, data migration และ R0: sha เปลี่ยน = ขอใหม่เสมอ", self.workflow)
+        self.assertIn("`pre-implement` (Phase 1c) และ R0: sha เปลี่ยน = ขอใหม่เสมอ", self.workflow)
 
     def test_bounded_work_pins_acceptance_from_the_request(self):
-        self.assertIn("main pins acceptance (quote, AC IDs) from the user's own request; too vague to pin, ask. "
+        self.assertIn("main pins it from the user's own request. "
                       "Missing spec gives `BLOCKED: no-spec`", self.contract)
 
 

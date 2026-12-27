@@ -401,7 +401,7 @@
     },
     {
       "id": "approval-void-on-change",
-      "rule": "Approval is void when the artifact changes after approval (sha mismatch where scope or substance changed; always for prod deploy, data migration and R0)",
+      "rule": "Approval is void when the artifact changes after approval (sha mismatch where scope or substance changed; always for merge, deploy, data migration, Phase 1c and R0)",
       "owner": "router",
       "trigger": "every approval gate",
       "preload": false,

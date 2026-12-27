@@ -370,8 +370,8 @@ class CookSurfaceTest(unittest.TestCase):
                 self.assertIn("](../../knowledge/references/workflows/cook-contract.md)", entry)
                 self.assertNotIn("model_downgrade", entry)      # the capped entry pays nothing for this rule
                 contract = entries["knowledge/references/workflows/cook-contract.md"].decode()
-                self.assertIn("## Model record", contract)
-                self.assertIn("`served=unobservable`", contract)
+                self.assertIn("](./model-record.md)", contract)
+                self.assertIn("`served=unobservable`", entries["knowledge/references/workflows/model-record.md"].decode())
                 self.assertIn("end with a final question", contract)
 
     def test_codex_capability_gate_cook_never_carries_the_fail_closed_literal(self):

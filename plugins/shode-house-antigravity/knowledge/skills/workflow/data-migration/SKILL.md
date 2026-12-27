@@ -71,7 +71,7 @@ C) CONTRACT  หยุด dual-write → drop คอลัมน์/ตารา
 3. paste เวลาที่ใช้ + ผล verify
 ```
 
-ซ้อมในเครื่อง (Postgres): `docker run --network none --name rehearsal …` แล้ว `docker exec -i rehearsal psql -v ON_ERROR_STOP=1 …` เท่านั้น ห้ามใช้ DSN จาก `.env*` หรือ environment; ไม่มี `ON_ERROR_STOP` แล้ว down ที่ guard ปฏิเสธจะ exit 0 = ใช้เป็นหลักฐานไม่ได้
+ซ้อมในเครื่อง (Postgres): `docker run --network none --name rehearsal …` แล้ว `docker exec -i rehearsal psql -v ON_ERROR_STOP=1 …` เท่านั้น ไม่ mount volume ไม่ใช้ Docker context/host อื่น ห้ามใช้ DSN จาก `.env*` หรือ environment; ไม่มี `ON_ERROR_STOP` แล้ว down ที่ guard ปฏิเสธจะ exit 0 = ใช้เป็นหลักฐานไม่ได้
 
 ถ้า migration **rollback ไม่ได้** (drop column/table) → บอกตรง ๆ ว่า one-way แล้ว rollback path = restore from backup พร้อม RTO ที่วัดแล้ว — ห้ามเขียนว่า "rollback ได้" ลอย ๆ
 

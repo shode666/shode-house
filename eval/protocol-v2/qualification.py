@@ -67,7 +67,7 @@ def tier(model):
 
 
 def model_gate(record, worker, required, downgrade="block"):
-    """cook-contract § Model record: ok | downgraded | unverified; None keeps the gate BLOCKED. Qualification
+    """model-record.md: ok | downgraded | unverified; None keeps the gate BLOCKED. Qualification
     accepts host-observed records only, so a worker's own word (`source=self`) never qualifies."""
     if not workers.present(required) or not observed_by(record, worker):
         return None

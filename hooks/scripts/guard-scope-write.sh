@@ -1083,7 +1083,7 @@ ux_path_check() {
 # <file> names after <prefix> (a relative value is relative to <base>). Returns 1 on anything
 # else. Charged to the budget that git_dir_check started for this call.
 _ux_pointer() {
-  _git_pointer_read && _git_read_line "$1" || return 1
+  [ -f "$1" ] && _git_pointer_read && _git_read_line "$1" || return 1   # -f: a FIFO would hang the read
   _ux_dir="${_git_line%$'\r'}"
   case "$_ux_dir" in "$2"?*) _ux_dir="${_ux_dir#"$2"}" ;; *) return 1 ;; esac
   case "$_ux_dir" in /*) : ;; *) _ux_dir="$3/$_ux_dir" ;; esac
@@ -1128,7 +1128,7 @@ ux_worktree_rel() {
 }
 
 handle_write_edit() {
-  local input="$1" file_path rel agent_type is_ux=0 _ux_rel="" _ux_dir=""
+  local input="$1" file_path rel agent_type is_ux=0 _ux_rel="" _ux_dir="" ux_orig=""
   # A path holding a line break or another control character is refused before any shell
   # reading of it (Sentinel pre-release r5 S5-2): $(...) drops every trailing newline, so the
   # jobs below would judge "x" while the host opens "x<LF>" (for example a symlink named so,
@@ -1167,7 +1167,7 @@ handle_write_edit() {
   if [ "$is_ux" -eq 1 ]; then
     case "$rel" in
       outputs/?*|design-system/?*) : ;;
-      *) if ux_worktree_rel "$rel"; then rel="$_ux_rel"; fi ;;
+      *) if ux_worktree_rel "$rel"; then ux_orig="$rel"; rel="$_ux_rel"; fi ;;
     esac
     ux_path_check "$rel"
   fi
@@ -1214,6 +1214,11 @@ handle_write_edit() {
   local candidates
   candidates=$(resolve_in_progress_bds) || scope_budget_deny
   [ -n "$candidates" ] || exit 0   # nothing active anywhere -- nothing to enforce
+  # A worktree path mapped by job 3 must also be free under the spelling a manifest may claim it
+  # by (".wt/in/**", or an absolute path): the mapping never bypasses another agent's scope.
+  if [ -n "$ux_orig" ]; then
+    ( apply_outsider_policy "$ux_orig" "$candidates" "worktree path as spelled from the project" ) || exit 2
+  fi
 
   if [ -z "$agent_id" ]; then
     handle_main_session "$rel" "$candidates"

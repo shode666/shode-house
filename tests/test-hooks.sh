@@ -1474,7 +1474,7 @@ t_start "ux worktree: control, shode-house:build is not judged by the ux path se
 res=$(ux_write "$WR/main" Write "$WR/wt/src/a.ts" "shode-house:build")
 assert_eq "${res%%$'\t'*}" "0" "build unaffected"
 init_scope_state "$WR/main" "bd-wt" <<'EOF'
-{"schema_version":1,"bd_id":"bd-wt","agents":[{"agent":"Dave#1","allowed_roots":["outputs/taken/**"],"owns":[]},
+{"schema_version":1,"bd_id":"bd-wt","agents":[{"agent":"Dave#1","allowed_roots":["outputs/taken/**",".wt/in/**"],"owns":[".wt/in/outputs/t/design.md"]},
  {"agent":"Uma#1","allowed_roots":["outputs/t/**"],"owns":["outputs/t/design.md"]}],
  "bindings":{"agentid-UX":{"platform":"claude","role":"shode-house:design","label":"Uma#1"}}}
 EOF
@@ -1483,6 +1483,15 @@ res=$(ux_write "$WR/main" Write "$WR/wt/outputs/t/design.md")
 assert_eq "${res%%$'\t'*}" "0" "own claimed path in the worktree"
 res=$(ux_write "$WR/main" Write "$WR/wt/outputs/taken/design.md")
 assert_eq "${res%%$'\t'*}" "2" "another agent's root in the worktree"
+res=$(ux_write "$WR/main" Write "$WR/main/.wt/in/outputs/t/design.md")
+assert_eq "${res%%$'\t'*}" "2" "a worktree path another agent claimed by its project-relative spelling"
+jq --arg w "$WR/wt" '.agents[0].allowed_roots=[$w+"/**"] | .agents[0].owns=[$w+"/outputs/t/design.md"]' "$WR/main/.shode-house/scope/bd-wt.json" > "$WR/m.json" && mv -f "$WR/m.json" "$WR/main/.shode-house/scope/bd-wt.json"
+res=$(ux_write "$WR/main" Write "$WR/wt/outputs/t/design.md")
+assert_eq "${res%%$'\t'*}" "2" "a worktree path another agent claimed by its absolute spelling"
+t_start "ux worktree: a gitdir file that is a FIFO is refused at once, not read -> DENY exit 2"
+rm -f "$WR/main/.git/worktrees/wt/gitdir"; mkfifo "$WR/main/.git/worktrees/wt/gitdir"
+ux_fifo=$(jq -n --arg p "$WR/wt/outputs/t/z.md" --arg a "$UX_TYPE" '{tool_name:"Write",agent_id:"u",agent_type:$a,tool_input:{file_path:$p}}')
+CLAUDE_PROJECT_DIR="$WR/main" wd 4 "$SCOPE_GUARD" >/dev/null 2>&1 <<<"$ux_fifo"; assert_rc "$?" 2 "FIFO gitdir"
 rm -rf "$WR"
 
 echo

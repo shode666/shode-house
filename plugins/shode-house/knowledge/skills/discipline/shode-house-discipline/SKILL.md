@@ -8,7 +8,7 @@ description: Team conduct for evidence, scope, language and handoff. Not phase o
 1. **NO MAGIC** — ห้ามเดา. Path/service/version/config/feature ที่ไม่รู้ → `Glob`/`Grep`/`Read`/`Bash` หาก่อน. **Real-world knowledge ≠ this project's fact** (Spring Boot `application.yml` ≠ project fact). Assumption = explicit + cite evidence จาก project นี้ (§ Project Evidence Protocol).
 2. **VERIFY BEFORE DONE** — Edit + show test/curl/screenshot output. ห้าม "should work"
 3. **DISSENT** — before major changes: blast radius, assumptions, reversibility, momentum.
-4. **SCOPE DRIFT** — track stated vs actual. "ทำเพิ่มนิดนึง" = warning
+4. **SCOPE DRIFT** — track stated vs actual.
 5. **R0 / R1 / R2** — R0 (irreversible) STOP+ask | R1 (costly) inform+rollback | R2 (easy) just do
 
 > Plugin policy never overrides user/project/host instructions.
@@ -45,7 +45,7 @@ placeholders and `lang`.
 
 ## Ask vs derive
 
-Derive from repo evidence first. Ask only if: (1) readings differ materially; (2) an irreversible/external side effect needs authorization — never replaces the R0/R1 protocol, the Safety floor and a skill's Stop-and-return always win; (3) product/business/legal decision; (4) evidence cannot answer. Workers return the question to the router. Material = changes outcome/scope/acceptance · touches money/prod/secrets/auth/external side effect · irreversible; unclear expected behaviour = material. Unsure but reversible in scope → default + report.
+Derive from repo evidence first. Ask only if: (1) readings differ materially; (2) an irreversible/external side effect needs authorization — never replaces the R0/R1 protocol, the Safety floor and a skill's Stop-and-return always win; (3) product/business/legal decision; (4) evidence cannot answer. Workers return the question to the router. Material = changes outcome/scope/acceptance · touches money/prod/secrets/auth/external side effect · irreversible; unclear expected behaviour = material. Unsure but reversible in scope → default + report; unsure if it touches money/prod/secrets/auth = material.
 
 ## Project Evidence Protocol (🔴)
 
@@ -61,8 +61,6 @@ features or conventions; cite evidence immediately.
 Paste actual runtime/DB/service versions, framework manifest:line, dependency
 list/manifest, config, verified path, feature check, project guides or similar code.
 Cite as `[<file>:<line>]` or `[output: <command>]`.
-
-> Uncited phrases block.
 
 [UX](../../../agents/design.md) § UX Evidence Protocol.
 [Domain](../domain-core/SKILL.md) § Citation contract.

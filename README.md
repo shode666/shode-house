@@ -98,7 +98,7 @@ spawn ด้วย `shode-house:<id>` เท่านั้น หนึ่ง b
 |---|---|---|---|---|
 | **Opus** (1) | `secure` | `opus` (alias) | `gpt-6.3-astra` (high) | gate ด้าน security; ชั้นขั้นต่ำที่ gate ยอมรับ |
 | **Sonnet** (5) | `plan`, `build`, `verify`, `operate`, `design` | `sonnet` (alias) | `gpt-6.2-sol` (medium) | งาน execution และ pattern ที่มีโครงสร้าง |
-| **Per-dispatch override** | `plan` (architecture → `fable`; โดเมน fintech, sap, trading, insurance → `opus`; erp, booking, ecommerce → `opus` เฉพาะงาน high-stakes ที่บันทึกเหตุผล) · `build` (staff-grade → `fable`) | router ส่ง `model` | `fable` → `gpt-6.3-astra` (high / xhigh) · `opus` → `gpt-6.3-astra` (medium) | ต้องบันทึก model ที่ขอและที่ได้รับจริง (contract § Model record) ไม่มีบันทึก = BLOCKED |
+| **Per-dispatch override** | `plan` (architecture → `fable`; โดเมน fintech, sap, trading, insurance → `opus`; erp, booking, ecommerce → `opus` เฉพาะงาน high-stakes ที่บันทึกเหตุผล) · `build` (staff-grade → `fable`) | router ส่ง `model` | `fable` → `gpt-6.3-astra` (high / xhigh) · `opus` → `gpt-6.3-astra` (medium) | ต้องบันทึก model ที่ขอและที่ได้รับจริง (`references/workflows/model-record.md`) ไม่มีบันทึก = BLOCKED |
 | **Haiku** (0 agent) | sub-task เชิงกลไกเท่านั้น | Task `model` override | `gpt-6-luna` (high) | ห้ามผลิต deliverable |
 
 `.shode-house/config.yaml` `model_policy: sonnet-only` บังคับทุก dispatch ลง Sonnet · ห้าม pin dated model string ·
@@ -130,7 +130,7 @@ marketplace tree ลงทะเบียนแค่ `cook` ส่วนตั�
 | คำขอกำกวม (E03) | ถามผู้ใช้ก่อนลงมือ | ทำถูกแล้ว | คงเดิม |
 | แผนและ engagement mode | ไม่หยุด | ตัดสินแล้ว 2026-12-27 | แจ้งแผนแล้วทำต่อ; mode = Hybrid เว้นแต่ผู้ใช้เลือกไว้ |
 | เรื่องที่ย้อนได้ใน scope | ไม่หยุด | ตัดสินแล้ว 2026-12-27 | ใช้ default แล้วแจ้ง; เรื่องอื่นพักเฉพาะงานที่ขึ้นกับคำตอบ คำถามอยู่ท้ายสุด |
-| ไฟล์เปลี่ยนหลังอนุมัติ | ขอใหม่เมื่อ scope หรือสาระเปลี่ยน | ตัดสินแล้ว 2026-12-27 | prod deploy, data migration และ R0 ขอใหม่ทุกครั้งที่ไฟล์เปลี่ยน |
+| ไฟล์เปลี่ยนหลังอนุมัติ | ขอใหม่เมื่อ scope หรือสาระเปลี่ยน | ตัดสินแล้ว 2026-12-27 | merge, deploy, data migration, Phase 1c และ R0 ขอใหม่ทุกครั้งที่ไฟล์เปลี่ยน |
 | งานเล็กไม่มีไฟล์ spec | ไม่หยุด เว้นแต่คำขอกำกวม | ตัดสินแล้ว 2026-12-27 | main ใช้คำขอของผู้ใช้เป็นเกณฑ์รับงาน |
 | งานเล็ก เช่นหน้า static หน้าเดียว | ไม่หยุด | รอผู้ใช้ตัดสิน | cook ใช้ต้นทุนสูงกว่าไม่ใช้ราว 7.5 เท่า โดยคุณภาพโค้ดใกล้กัน; ผู้ใช้เลือกว่าจะใช้ cook กับงานขนาดนี้หรือไม่ |
 

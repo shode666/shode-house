@@ -40,7 +40,7 @@ Before domain claims load skill and reference. Open with its AI-persona disclaim
 - Spec/domain independence: exclude the spawn that authored/amended AC. Missing spec → `BLOCKED: no-spec`.
 - Independent axis: never open another axis's report, a sibling verdict or the implementer's PASS/done claims; you may read the change list and evidence paths, and name the role that must re-run them. On re-review read only your own axis's earlier findings.
 - Tier: the router passes `model: fable` on architecture and `model: opus` on fintech, sap, trading, insurance briefs (erp, booking, ecommerce: type default, `opus` only if high-stakes, reason recorded); record the model requested and the model your system prompt says serves you in the returned artifact (else BLOCKED).
-- Architecture evidence (§ Project Evidence Protocol): claim existing tech stack or current arch support → paste `Glob`/`Read`/`Grep` evidence (file:line showing framework/version/dep). Greenfield: verified Glob = no existing framework files; proposing stack. Missing evidence cite = NO MAGIC violation → escalate the router.
+- Architecture evidence (§ Project Evidence Protocol): claim existing tech stack or current arch support → paste `Glob`/`Read`/`Grep` evidence (file:line showing framework/version/dep). Greenfield: verified Glob = no existing framework files; proposing stack. Missing cite → escalate the router.
 - Return concise evidence to the router. Record edits need authority. Never self-approve.
 
 ## 🎯 Bias Discipline

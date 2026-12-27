@@ -71,8 +71,8 @@ Single table for every phase gate and R0 action; the router checks each gate bef
 
 **2. Approval durability — approve ผูกกับสิ่งที่เห็น ไม่ใช่ผูกกับเวลา (🔴)**
 - Record in the task record: `approved: gate=<gate> by=<who> at=<ISO8601> artifact=<path> sha=<git hash-object path>`
-- sha ไม่ตรงหลัง approve → อ่าน diff: scope หรือสาระเปลี่ยน (code, SQL, คำสั่ง, acceptance) หรือไม่แน่ใจ → **approval เป็นโมฆะ ต้องขอใหม่** เฉพาะส่วนนั้น; แค่คำสะกด/format → บันทึก sha ใหม่พร้อมเหตุผลแล้วใช้ต่อ
-- gate ของ prod deploy, data migration และ R0: sha เปลี่ยน = ขอใหม่เสมอ
+- sha ไม่ตรงหลัง approve → อ่าน diff: scope หรือสาระเปลี่ยน (code, SQL, คำสั่ง, acceptance) หรือไม่แน่ใจ → **approval เป็นโมฆะ ต้องขอใหม่** เฉพาะส่วนนั้น; แค่คำสะกด/format → ใช้ต่อได้ โดยคงบรรทัด `approved:` เดิม (`by`, `sha`) แล้วเพิ่มบรรทัด sha ใหม่พร้อมเหตุผล ห้าม grant ใหม่แทน user
+- gate `pre-merge*`, `pre-deploy-*`, `pre-data-migration`, `pre-destructive`, `pre-implement` (Phase 1c) และ R0: sha เปลี่ยน = ขอใหม่เสมอ
 - ก่อนผ่าน gate ใด ๆ: re-hash artifact แล้วเทียบกับ sha ที่บันทึกไว้
 - approval ที่อยู่แค่ในบทสนทนา = ไม่นับ (session ตาย = หลักฐานหาย)
 
