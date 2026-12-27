@@ -1,6 +1,6 @@
-# Shode House 4.5.3
+# Shode House 4.6.0
 
-> release ล่าสุด **v4.5.3** · [GitHub Release](https://github.com/shode666/shode-house/releases/tag/v4.5.3) · ประวัติทุกรุ่นอยู่ใน [CHANGELOG.md](CHANGELOG.md)
+> รุ่นเตรียม release: **4.6.0** (ยังไม่เผยแพร่) · release ล่าสุด **v4.5.3** · [GitHub Release](https://github.com/shode666/shode-house/releases/tag/v4.5.3) · ประวัติทุกรุ่นอยู่ใน [CHANGELOG.md](CHANGELOG.md)
 
 [![Published release](https://img.shields.io/badge/version-4.5.3-blue.svg)](https://github.com/shode666/shode-house/releases/tag/v4.5.3)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -61,7 +61,7 @@ Antigravity ใช้ `plugins/shode-house-antigravity` (ไม่มี Codex m
 | รีวิวอย่างเดียว (`--debt` = shortcut ที่ค้าง) | [`review`](references/workflows/review.md) |
 | ทำต่อจากเดิม | harness checkpoint |
 
-## ทำงานอย่างไรใน 4.5.3
+## ทำงานอย่างไรใน 4.6.0
 
 - **Skill first:** main session ผลิตงานเองทุก tier โดยโหลด skill ของบทบาทนั้น (build method, `dev-gate`) แล้ว self-check standards/spec ด้วย `review-checklist`
   ผลรายงานเป็น `SELF-CHECK (not independently reviewed)` ไม่นับเป็น independent PASS
@@ -134,7 +134,7 @@ marketplace tree ลงทะเบียนแค่ `cook` ส่วนตั�
 | งานเล็กไม่มีไฟล์ spec | ไม่หยุด เว้นแต่คำขอกำกวม | ตัดสินแล้ว 2026-12-27 | main ใช้คำขอของผู้ใช้เป็นเกณฑ์รับงาน |
 | งานเล็ก เช่นหน้า static หน้าเดียว | ไม่หยุด | รอผู้ใช้ตัดสิน | cook ใช้ต้นทุนสูงกว่าไม่ใช้ราว 7.5 เท่า โดยคุณภาพโค้ดใกล้กัน; ผู้ใช้เลือกว่าจะใช้ cook กับงานขนาดนี้หรือไม่ |
 
-ข้อที่ตัดสินแล้วอยู่ใน `[Unreleased]` ยังไม่อยู่ใน 4.5.3 ที่ release และยังไม่ได้วัดด้วย live benchmark
+ข้อที่ตัดสินแล้วอยู่ใน 4.6.0 ซึ่งยังไม่ release และยังไม่ได้วัดด้วย live benchmark
 จุดหยุดที่คงไว้สำคัญเพราะใน benchmark เดียวกัน รันแบบไม่มี shode-house พลาด 5 กรณี (E03, E10b, E13, E14, E1c) รวมถึงเขียนโค้ด auth โดยไม่มี threat model
 
 ## ผล benchmark

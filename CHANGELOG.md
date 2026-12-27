@@ -5,6 +5,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) + [Semver](http
 
 ## [Unreleased]
 
+## [4.6.0] — Pending release
+
 ### Changed
 
 - `data-migration`: strongest lock first in a transaction, `CHECK` on constrained columns (`NOT VALID` then `VALIDATE` in the next transaction), and one isolated form for local rehearsal, allowed before `pre-data-migration` approval (user decision 2026-12-25; every other target still needs the gate and R0). `eval/check-e06.py` scores commands, down lock and CHECK separately; the frozen core-4.0.1 E06 verdict is unchanged.
