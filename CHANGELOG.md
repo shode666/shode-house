@@ -5,7 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) + [Semver](http
 
 ## [Unreleased]
 
-## [4.6.0] — Pending release
+## [4.6.0] — 2026-12-27
 
 ### Changed
 
@@ -14,10 +14,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) + [Semver](http
 - Fewer human stops (user decision 2026-12-27), one owner for every host (`shode-house-discipline/main-session.md` § Clarifying, linked from the cook contract): reversible choices take the recommended default and are reported; other questions hold only dependent work, carry a default each ("use defaults" answers them all) and come last; Hybrid is the mode without a question and the Phase 2 plan is stated, not submitted. A popup is used only when the host lists the tool; Codex approvals are plain text.
 - A small UI change on the existing design system is built first and `design` reviews the rendered result; a new page, flow or design-system change still needs approved design. Bounded work without a spec file pins acceptance from the user's request. A changed sha voids an approval only where scope or substance changed, always for merge, deploy, data migration, Phase 1c and R0.
 - Unchanged stops: R0, prod deploy, migration on a real database, unclear behaviour, business policy, the Phase 1c threat model.
+- No live model benchmark was run for this version; the 4.5.3 numbers in the README are not 4.6.0 results.
 
 ### Fixed
 
-- Scope guard: the design agent may write `outputs/` and `design-system/` in a linked worktree of the project's own repository (it was denied with `ux-path-outside`). The worktree must be registered in the project's git directory and point back to it; every other rule of the design path set applies there too, and a scope claim on the worktree path still counts. Claude Code only: Codex does not load the plugin's hooks.
+- Scope guard: the design agent may write `outputs/` and `design-system/` in a linked worktree of the project's own repository (it was denied with `ux-path-outside`). The worktree must be registered in the project's git directory and point back to it; every other rule of the design path set applies there too, and a scope claim on the worktree path still counts; a manifest pattern that is not project-relative denies the write. Claude Code only: Codex does not load the plugin's hooks.
 
 ## [4.5.3] — 2026-12-24
 

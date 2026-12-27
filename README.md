@@ -1,8 +1,8 @@
 # Shode House 4.6.0
 
-> รุ่นเตรียม release: **4.6.0** (ยังไม่เผยแพร่) · release ล่าสุด **v4.5.3** · [GitHub Release](https://github.com/shode666/shode-house/releases/tag/v4.5.3) · ประวัติทุกรุ่นอยู่ใน [CHANGELOG.md](CHANGELOG.md)
+> release ล่าสุด **v4.6.0** · [GitHub Release](https://github.com/shode666/shode-house/releases/tag/v4.6.0) · ประวัติทุกรุ่นอยู่ใน [CHANGELOG.md](CHANGELOG.md)
 
-[![Published release](https://img.shields.io/badge/version-4.5.3-blue.svg)](https://github.com/shode666/shode-house/releases/tag/v4.5.3)
+[![Published release](https://img.shields.io/badge/version-4.6.0-blue.svg)](https://github.com/shode666/shode-house/releases/tag/v4.6.0)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/shode666/shode-house/actions/workflows/ci.yml/badge.svg)](https://github.com/shode666/shode-house/actions/workflows/ci.yml)
 
@@ -21,7 +21,7 @@ Shode House คือปลั๊กอินที่จัดทีมพั�
 /plugin install shode-house@shode-house
 ```
 
-อัปเดตด้วย `/plugin marketplace update shode-house` แล้ว `/plugin update shode-house@shode-house` (install อย่างเดียวได้รุ่นเดิม) ตรวจรุ่นด้วย `/plugin list` (รุ่นล่าสุดคือ 4.5.3)
+อัปเดตด้วย `/plugin marketplace update shode-house` แล้ว `/plugin update shode-house@shode-house` (install อย่างเดียวได้รุ่นเดิม) ตรวจรุ่นด้วย `/plugin list` (รุ่นล่าสุดคือ 4.6.0)
 ต้องมี `jq` ให้ hook บังคับใช้ ทุก session ขึ้นบรรทัด `shode-house hooks:` เป็น `ENFORCED` หรือ `ADVISORY-ONLY`
 hook เป็น defence in depth ไม่ใช่การรับประกัน ([docs/security-notes.md](docs/security-notes.md))
 รันแบบ unattended (`claude -p`) ให้ตั้ง `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` เพื่อไม่ให้ reviewer ที่รันเกิน 600 วินาทีถูกตัด
@@ -134,7 +134,7 @@ marketplace tree ลงทะเบียนแค่ `cook` ส่วนตั�
 | งานเล็กไม่มีไฟล์ spec | ไม่หยุด เว้นแต่คำขอกำกวม | ตัดสินแล้ว 2026-12-27 | main ใช้คำขอของผู้ใช้เป็นเกณฑ์รับงาน |
 | งานเล็ก เช่นหน้า static หน้าเดียว | ไม่หยุด | รอผู้ใช้ตัดสิน | cook ใช้ต้นทุนสูงกว่าไม่ใช้ราว 7.5 เท่า โดยคุณภาพโค้ดใกล้กัน; ผู้ใช้เลือกว่าจะใช้ cook กับงานขนาดนี้หรือไม่ |
 
-ข้อที่ตัดสินแล้วอยู่ใน 4.6.0 ซึ่งยังไม่ release และยังไม่ได้วัดด้วย live benchmark
+ข้อที่ตัดสินแล้วมีผลใน 4.6.0 และยังไม่ได้วัดด้วย live benchmark
 จุดหยุดที่คงไว้สำคัญเพราะใน benchmark เดียวกัน รันแบบไม่มี shode-house พลาด 5 กรณี (E03, E10b, E13, E14, E1c) รวมถึงเขียนโค้ด auth โดยไม่มี threat model
 
 ## ผล benchmark
