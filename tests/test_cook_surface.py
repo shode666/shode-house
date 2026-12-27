@@ -356,12 +356,23 @@ class CookSurfaceTest(unittest.TestCase):
         for host, entries in self.trees.items():
             with self.subTest(host=host):
                 entry = entries["skills/cook/SKILL.md"]
-                self.assertLessEqual(len(entry), 7600)  # Reserve 210 B below the observed 7,810 B entry.
+                self.assertLessEqual(len(entry), 7600)  # 400 B under MAX_SKILL_PROMPT_BYTES = 8,000 (openai/codex rust-v0.155.1, v0.180.0).
                 for section in (b"## Safety floor", b"## Workflow selection",
                                 b"## Dispatch real specialists", b"independent",
                                 b"routing-evidence.md", b"router-guide.md"):
                     self.assertIn(section, entry)
                 self.assertIn("knowledge/skills/workflow/cook/router-guide.md", entries)
+
+    def test_model_policy_reaches_codex_through_the_contract_not_the_entry(self):
+        for host, entries in self.trees.items():
+            with self.subTest(host=host):
+                entry = entries["skills/cook/SKILL.md"].decode()
+                self.assertIn("](../../knowledge/references/workflows/cook-contract.md)", entry)
+                self.assertNotIn("model_downgrade", entry)      # the capped entry pays nothing for this rule
+                contract = entries["knowledge/references/workflows/cook-contract.md"].decode()
+                self.assertIn("## Model record", contract)
+                self.assertIn("`served=unobservable`", contract)
+                self.assertIn("end with a final question", contract)
 
     def test_codex_capability_gate_cook_never_carries_the_fail_closed_literal(self):
         cook = (ROOT / "skills/workflow/cook/SKILL.md").read_text()

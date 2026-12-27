@@ -60,11 +60,24 @@ Triggered axes: once, fresh, final pin.
 Log axes and SKIP reasons on [review](./review.md) `[REVIEW DISPATCH CARD]`.
 Separate findings from verdicts. Required FAIL/BLOCKED bars acceptance, merge and closure.
 Record requested/served models for security and domain. Missing or mismatched required model
-evidence keeps the corresponding gate `BLOCKED`. Same for missing scans.
+evidence keeps the corresponding gate `BLOCKED` (§ Model record). Same for missing scans.
 Domain needs reference path and domain-core citations.
 Self-review and producer PASS never count, even renamed. Disclose gaps, continue authorized checks. Keep every required independent verdict `BLOCKED`,
 never convert missing independence
 to PASS or SKIP.
+
+## Model record
+
+Per security or domain return: `model: required= requested= served= source=host/self result=`.
+- Required: `opus` for security, the routed tier for domain. `model_policy: sonnet-only` sets `sonnet`, result `downgraded`.
+  Codex: the model the user set for the session or agent; never pass a Claude alias.
+- Match = requested and served in the required family or higher (haiku < sonnet < opus < fable); versions may differ.
+- Mismatch = lower, unavailable, or a host reroute notice. `.shode-house/config.yaml` `model_downgrade`:
+  `block` (default): no retry, `BLOCKED: model-downgraded`, ask the user.
+  `accept` (say so once per session): one `sonnet` retry, `PASS (model_downgraded)`, never a plain PASS.
+- `source=host` = worker transcript or host result. Only the worker's word, or no served model exposed (Codex):
+  `served=unobservable` or `source=self`, `PASS (model unverified)`.
+- Other roles: retry once on the next lower tier, record `model_downgraded`; never blocks.
 
 ## Host dispatch adapter
 

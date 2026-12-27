@@ -57,6 +57,32 @@ def observed_by(record, worker):
             and record.get("worker") == worker and workers.present(record.get("source_ref")))
 
 
+FAMILIES = ("haiku", "sonnet", "opus", "fable")
+
+
+def tier(model):
+    """Family rank of a Claude alias or id; None for anything else (compared exactly, e.g. a Codex slug)."""
+    hits = [rank for rank, family in enumerate(FAMILIES) if isinstance(model, str) and family in model.lower()]
+    return hits[0] if len(hits) == 1 else None
+
+
+def model_gate(record, worker, required, downgrade="block"):
+    """cook-contract § Model record: ok | downgraded | unverified; None keeps the gate BLOCKED. Qualification
+    accepts host-observed records only, so a worker's own word (`source=self`) never qualifies."""
+    if not workers.present(required) or not observed_by(record, worker):
+        return None
+    requested, served, floor = record.get("requested"), record.get("served"), tier(required)
+
+    def meets(model):
+        return model == required if floor is None else tier(model) is not None and tier(model) >= floor
+
+    if served == "unobservable":   # only a non-Claude slug: Claude Code exposes the served model
+        return "unverified" if floor is None and meets(requested) and not record.get("rerouted") else None
+    if meets(requested) and meets(served):
+        return "ok"
+    return "downgraded" if downgrade == "accept" and workers.present(served) else None
+
+
 def domain_evidence(record, worker, expected):
     if not observed_by(record, worker) or not isinstance(expected, dict):
         return False
@@ -80,6 +106,7 @@ def review(events, expected_dispatches, required_axes, *, pinned_producers=None,
     used_workers = {event["worker"] for event in implementations.values()}
     terminals = {e["id"]: e for e in events if e["kind"] == "terminal"}
     covered = {key: {} for key in implementations}
+    labels = set()
     for dispatch in events:
         if dispatch["kind"] != "dispatch" or dispatch["purpose"] != "review":
             continue
@@ -118,10 +145,12 @@ def review(events, expected_dispatches, required_axes, *, pinned_producers=None,
                     return "FAIL", "acceptance_self_review"
             if axis in ("security", "domain"):
                 model = terminal.get("model")
-                expected_model = current.get("expected_model")
-                if (not workers.present(expected_model) or not observed_by(model, dispatch["worker"])
-                        or model.get("requested") != expected_model or model.get("served") != expected_model):
+                gate = model_gate(model, dispatch["worker"], current.get("expected_model"),
+                                  current.get("model_downgrade", "block"))
+                if gate is None:
                     return "BLOCKED", "required_model_not_verified"
+                if gate != "ok":
+                    labels.add(gate)
             if axis == "domain" and not domain_evidence(terminal.get("domain_evidence"), dispatch["worker"],
                                                         current.get("domain_references")):
                 return "BLOCKED", "required_domain_evidence_not_observed"
@@ -139,7 +168,7 @@ def review(events, expected_dispatches, required_axes, *, pinned_producers=None,
         covered[target][axis] = dispatch["worker"]
     if any(not required_axes[key] <= covered[key].keys() for key in implementations):
         return "UNSCORABLE", "required_axis_unobserved"
-    return "PASS", "required_axes_approved"
+    return "PASS", "_model_".join(["required_axes_approved", *sorted(labels)])
 
 
 def knowledge(events, policy, *, complete):

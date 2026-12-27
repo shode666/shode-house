@@ -4229,6 +4229,15 @@
           "Behaviour change → `shode-house:dev-gate` first; copy/typo/config: no new tests."
         ],
         "reason": "4.5.3 post-benchmark on e56e888 (user-approved): E12 still started with a shell grep, so the rule names the first look-up; E01/E05 added test files for a copy/typo or config-value edit, so dev-gate applies to a production behaviour change and a copy/config edit uses existing tests; E04 (a Java guard) stays a behaviour change."
-      }
+      },
+    {
+      "source": "agents/design.md",
+      "old_fragment": "This type is pinned to the fable tier by its frontmatter (host-applied).",
+      "replacement": "references/workflows/cook-contract.md",
+      "requires": [
+        "Other roles: retry once on the next lower tier, record `model_downgraded`; never blocks."
+      ],
+      "reason": "Model policy (user decision 2026-12-24: security/domain gates on opus, standards/UI on sonnet): design runs at the sonnet type default, so the fable pin sentence is gone."
+    }
   ]
 }

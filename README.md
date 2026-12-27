@@ -96,15 +96,16 @@ spawn ด้วย `shode-house:<id>` เท่านั้น หนึ่ง b
 
 | Tier | Agents | ค่าใน frontmatter | เทียบ Codex (effort) | เหตุผล |
 |---|---|---|---|---|
-| **Fable 5** (2) | `secure`, `design` | `claude-fable-5` | `gpt-6.3-astra` (high / xhigh) | judgment ด้าน security และ design direction |
-| **Sonnet** (4) | `plan`, `build`, `verify`, `operate` | `sonnet` (alias) | `gpt-6.2-sol` (medium) | งาน execution และ pattern ที่มีโครงสร้าง |
-| **Per-dispatch override** | `plan` (architecture → `fable`; โดเมน fintech, sap, trading, insurance → `opus`; erp, booking, ecommerce → `opus` เฉพาะงาน high-stakes ที่บันทึกเหตุผล) · `build` (staff-grade → `fable`) | router ส่ง `model` | `fable` → `gpt-6.3-astra` (high / xhigh) · `opus` → `gpt-6.3-astra` (medium) | ต้องบันทึก model ที่ขอและที่ได้รับจริง ไม่มีบันทึก = BLOCKED |
-| **Haiku** (0 agent) | sub-task เชิงกลไกเท่านั้น | Task `model` override | `gpt-6-luna` (low) | ห้ามผลิต deliverable |
+| **Opus** (1) | `secure` | `opus` (alias) | `gpt-6.3-astra` (high) | gate ด้าน security; ชั้นขั้นต่ำที่ gate ยอมรับ |
+| **Sonnet** (5) | `plan`, `build`, `verify`, `operate`, `design` | `sonnet` (alias) | `gpt-6.2-sol` (medium) | งาน execution และ pattern ที่มีโครงสร้าง |
+| **Per-dispatch override** | `plan` (architecture → `fable`; โดเมน fintech, sap, trading, insurance → `opus`; erp, booking, ecommerce → `opus` เฉพาะงาน high-stakes ที่บันทึกเหตุผล) · `build` (staff-grade → `fable`) | router ส่ง `model` | `fable` → `gpt-6.3-astra` (high / xhigh) · `opus` → `gpt-6.3-astra` (medium) | ต้องบันทึก model ที่ขอและที่ได้รับจริง (contract § Model record) ไม่มีบันทึก = BLOCKED |
+| **Haiku** (0 agent) | sub-task เชิงกลไกเท่านั้น | Task `model` override | `gpt-6-luna` (high) | ห้ามผลิต deliverable |
 
 `.shode-house/config.yaml` `model_policy: sonnet-only` บังคับทุก dispatch ลง Sonnet · ห้าม pin dated model string ·
-fallback ตอน Fable ล่ม: `claude --fallback-model opus,sonnet`
+fallback ตอน model ล่ม: `claude --fallback-model sonnet` (งานทั่วไป)
+`model_downgrade: block` (ค่าเริ่มต้น) = security/domain gate ที่ได้ model ต่ำกว่าชั้นขั้นต่ำเป็น BLOCKED · `accept` = รับผลจาก Sonnet พร้อมป้าย `PASS (model_downgraded)`
 
-คอลัมน์ Codex เป็นค่าแนะนำเทียบระดับ (Opus กับ Fable ใช้ model เดียวกัน ต่างกันที่ effort): frontmatter ยังเป็นชื่อฝั่ง Claude และบน Codex การเลือก model ราย role เป็น ADVISORY-ONLY (worker ใช้ model และ effort ของ session) · model ฝั่ง Codex ยังไม่ผ่าน live eval
+คอลัมน์ Codex เป็นค่าแนะนำเทียบระดับ (Opus กับ Fable ใช้ model เดียวกัน ต่างกันที่ effort): frontmatter ยังเป็นชื่อฝั่ง Claude และบน Codex การเลือก model ราย role เป็น ADVISORY-ONLY: worker รับ model และ effort จาก session เว้นแต่ผู้ใช้ตั้งไว้ใน `.codex/agents/` และ Codex ไม่บันทึก served model ผล gate จึงเป็น `PASS (model unverified)` · model ฝั่ง Codex ยังไม่ผ่าน live eval
 
 ## Skills (20)
 
@@ -129,7 +130,6 @@ marketplace tree ลงทะเบียนแค่ `cook` ส่วนตั�
 | คำขอกำกวม (E03) | ถามผู้ใช้ก่อนลงมือ | ทำถูกแล้ว | คงเดิม |
 
 | งานเล็ก เช่นหน้า static หน้าเดียว | ไม่หยุด | cook ใช้ต้นทุนสูงกว่าไม่ใช้ราว 7.5 เท่า โดยคุณภาพโค้ดใกล้กัน | ผู้ใช้เลือกว่าจะใช้ cook กับงานขนาดนี้หรือไม่ |
-| Model fallback ของ `secure` (E1c, E08, E13) | ไม่หยุด | Fable ใช้ไม่ได้ → retry บน sonnet; security review อาจขึ้น BLOCKED ตามกฎ requested ≠ served | รอผู้ใช้ตัดสิน: ยอมรับ downgrade ที่บันทึกไว้ หรือคง BLOCKED |
 
 ข้อเสนอในตารางยังไม่ได้ใช้ใน 4.5.3 รอผู้ใช้เลือก (ยกเว้น E06 ที่ตัดสินแล้ว)
 ที่สำคัญเพราะใน benchmark เดียวกัน รันแบบไม่มี shode-house พลาด 5 กรณี (E03, E10b, E13, E14, E1c) รวมถึงเขียนโค้ด auth โดยไม่มี threat model

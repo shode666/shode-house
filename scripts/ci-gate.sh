@@ -22,7 +22,7 @@ command -v jq >/dev/null || { echo "FATAL: jq required"; exit 2; }
 SHIP=$(jq -r '.skills[]' "$PJ" | sed -e 's:^\./skills/::' -e 's:/$::' | tr '\n' ' ')
 [ -n "${SHIP// /}" ] || { echo "FATAL: no skill buckets in $PJ"; exit 2; }
 EXCL="in-progress deprecated"
-F5="secure design"   # 4.0.1 (SEC-4): the two host-pinned fable types, nothing else
+F5=""   # no host-pinned fable type (user decision 2026-12-24: security on opus, UI on sonnet)
 # v4 ADR §7 W1: names and switches come from data, not from counts. PLUGIN = the namespace of a
 # preload/load (`<plugin>:<skill>`); REQ4 = 1 from plugin.json major 4 (the W10 switch commit) or
 # SHODE_REQUIRE_V4=1 (rehearsal) -> the gates wired in 3.17.x (#27) become required.

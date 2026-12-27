@@ -5,7 +5,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) + [Semver](http
 
 ## [Unreleased]
 
+### Changed
+
 - `data-migration`: strongest lock first in a transaction, `CHECK` on constrained columns (`NOT VALID` then `VALIDATE` in the next transaction), and one isolated form for local rehearsal, allowed before `pre-data-migration` approval (user decision 2026-12-25; every other target still needs the gate and R0). `eval/check-e06.py` scores commands, down lock and CHECK separately; the frozen core-4.0.1 E06 verdict is unchanged.
+- Model policy, one owner for every host (`references/workflows/cook-contract.md` § Model record): `secure` runs on `opus`, `design` on `sonnet` (user decision 2026-12-24). A security or domain gate compares model families, not version ids. A lower or unavailable model keeps the gate BLOCKED (default, user decision 2026-12-25) unless `.shode-house/config.yaml` sets `model_downgrade: accept`; a host that exposes no served model (Codex) reports `PASS (model unverified)`. The 7,600 B Codex entry is unchanged. Not live-tested.
 
 ## [4.5.3] — 2026-12-24
 

@@ -6,7 +6,7 @@ router decisions R93, security acceptance SEC-1..SEC-12, requirements AC-1..AC-1
 What this file proves (each is a gate, none is a count that can drift quietly):
   roster      agents/*.md == APPROVED exactly (a diff is printed), file name == frontmatter name, nothing listed in a
               manifest that is not a file, no retired id (tests/test_tombstone.py holds the spawn-form scan)
-  models      frontmatter model: `claude-fable-5` on `secure` and `design` only (SEC-4), sonnet elsewhere
+  models      frontmatter model: `opus` on `secure` only, sonnet elsewhere; no host-pinned fable id
   floor       scripts/floor.py --check --require is green over the 6 bodies + the router style (AC-4)
   registries  tool-profiles / delegation / capabilities / routes name only live types (SEC-9); `operate` carries its
               recorded _widening (SEC-5); permission-check.sh answers UNKNOWN (exit 2) for each retired id (SEC-7)
@@ -37,7 +37,7 @@ RELEASE_VERSION = "4.5.3"
 CANDIDATE_VERSION = "4.5.3"
 REPOSITORY_URL = "https://github.com/shode666/shode-house"
 APPROVED = ("build", "design", "operate", "plan", "secure", "verify")
-FABLE_PINNED = {"secure", "design"}
+FRONTMATTER_MODEL = {"secure": "opus"}   # every other type: sonnet
 DOMAINS = ("fintech", "erp", "sap", "trading", "insurance", "booking", "ecommerce")
 RETIRED_4_0_0 = ("product-manager", "business-analyst", "solution-architect", "staff-engineer", "developer",
                  "ux-ui-designer", "code-reviewer", "qa-engineer", "security-engineer", "devops-engineer", "sre-engineer",
@@ -116,10 +116,10 @@ class RosterTest(unittest.TestCase):
             self.assertLessEqual(len(skills), 3)
             self.assertIn("shode-house:shode-house-discipline", skills)
 
-    def test_models_fable_only_on_secure_and_design(self):
+    def test_models_opus_only_on_secure(self):
         for name, text in agents().items():
             model = fm(text)["model"]
-            self.assertEqual("claude-fable-5" if name in FABLE_PINNED else "sonnet", model, name)
+            self.assertEqual(FRONTMATTER_MODEL.get(name, "sonnet"), model, name)
 
     def test_manifest_and_budget_files_follow_the_roster(self):
         for bf in (".preload-budget", ".agent-core-budget"):
@@ -183,11 +183,10 @@ class RosterTest(unittest.TestCase):
         self.assertTrue(host_notes.startswith(f"# Shode House {CANDIDATE_VERSION} host notes\n"))
         self.assertNotIn("github.com/shode666/claude-skill-shode-house", readme)
 
-    def test_ci_model_whitelist_is_exactly_the_two_host_pinned_types(self):
-        """SEC-4: CI #5's claude-fable-5 allow-list is secure + design and nothing else."""
+    def test_ci_model_whitelist_has_no_host_pinned_fable_type(self):
+        """SEC-4: CI #5's claude-fable-5 allow-list is empty (user decision 2026-12-24)."""
         ci = (ROOT / "scripts/ci-gate.sh").read_text()  # the gate script, which CI runs as `make validate`
-        self.assertRegex(ci, r'(?m)^F5="secure design"')
-        self.assertEqual(sorted(FABLE_PINNED), sorted(re.search(r'F5="([^"]+)"', ci).group(1).split()))
+        self.assertRegex(ci, r'(?m)^F5=""')
 
     def test_domain_content_is_reference_not_skill_or_agent(self):
         skills = [p for b in ("workflow", "ops", "ui", "style", "discipline") for p in (ROOT / "skills" / b).glob("*/SKILL.md")]
@@ -393,6 +392,33 @@ class DispatchTest(unittest.TestCase):
     def test_override_bodies_record_requested_and_served_model(self):
         for name in ("plan", "build"):
             self.assertRegex(agents()[name], r"model your (own )?system prompt says serves you", name)
+
+
+class ModelPolicyTest(unittest.TestCase):
+    """One model policy for every host: the contract owns it, style/README/agents only point at it."""
+    def setUp(self):
+        self.contract = " ".join((ROOT / "references/workflows/cook-contract.md").read_text().split())
+        self.section = self.contract.split("## Model record")[1].split("## Host dispatch adapter")[0]
+        self.style = " ".join(STYLE.read_text().split())
+        self.readme = " ".join((ROOT / "README.md").read_text().split())
+
+    def test_contract_owns_the_gate_rule_and_blocks_by_default(self):
+        for rule in ("Required: `opus` for security", "haiku < sonnet < opus < fable", "versions may differ",
+                     "`block` (default): no retry, `BLOCKED: model-downgraded`", "`PASS (model_downgraded)`, never a plain PASS",
+                     "`PASS (model unverified)`", "never pass a Claude alias"):
+            self.assertIn(rule, self.section)
+
+    def test_security_frontmatter_meets_the_required_tier(self):
+        self.assertEqual("opus", fm(agents()["secure"])["model"])
+        self.assertNotIn("fable tier", agents()["secure"] + agents()["design"])
+
+    def test_style_points_gates_at_the_contract_and_announces_accept(self):
+        self.assertIn("Security and domain gates: contract § Model record instead", self.style)
+        self.assertIn("naming the file; same for `model_downgrade: accept`", self.style)
+
+    def test_readme_fallback_chain_agrees_with_never_opus(self):
+        self.assertNotRegex(self.readme, r"--fallback-model [\w,]*opus")
+        self.assertIn("claude --fallback-model sonnet", self.readme)
 
 
 class DomainTierTest(unittest.TestCase):
