@@ -174,7 +174,7 @@ class RootSafetyAnchorTest(unittest.TestCase):
         body[DISCIPLINE_ROOT] += (
             "(1) readings differ materially", "never replaces the R0/R1 protocol, the Safety floor and a skill's Stop-and-return always win",
             "(3) product/business/legal decision", "(4) evidence cannot answer",
-            "Workers return the question to the router", "unsure whether material = material")
+            "Workers return the question to the router", "unclear expected behaviour = material")
         body["skills/workflow/dev-gate/SKILL.md"] += (
             "tracked quarantine does not satisfy a missing required test",
             "**Evidence paste**: command + output ใน hand-off", "**Test runs locally** (red phase)",
@@ -300,7 +300,7 @@ class RootSafetyAnchorTest(unittest.TestCase):
         for needle in ("(ไม่มี = BLOCKED ไม่ใช่ PASS)", "only on localhost/ephemeral", "return to router",  # v4 W7 S3: agent ids (UD R9)
                        "ไม่ start/ไม่รัน test ที่เขียนข้อมูลจนกว่าจะได้ authorization"):
             self.assertIn(needle, line)
-        rule = "ห้าม proceed เมื่อกำกวมแบบ material (→ § Ask vs derive; ไม่แน่ใจว่า material ไหม = material) → grill option-style"
+        rule = "ห้าม proceed เมื่อกำกวมแบบ material (→ § Ask vs derive) → grill option-style"
         self.assertIn(rule, (ROOT / DISCIPLINE_ROOT).read_text())
         ds = (ROOT / "references/workflows/spec.md").read_text()
         self.assertIn("— do not ask", ds)

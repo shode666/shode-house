@@ -25,7 +25,7 @@ Before any dispatch or repair, apply [dispatch readiness](./review-readiness.md)
 `skills/discipline/shode-house-workflow/engineering-loop.md`, the `build` method and
 `dev-gate`, and follows Context/Plan/Implement/Smoke including build method, dependency
 and scope rules. Require pinned acceptance and explicit scope. PRE gates stay before
-any edit: Phase 1c `secure`, domain `plan`, approved UI design. Spawn `shode-house:build` only for
+any edit: Phase 1c `secure`, domain `plan`, approved design for a new page/flow. Spawn `shode-house:build` only for
 parallel independently testable slices (Scope Contract) or on user request. Then main self-checks Standards and Spec and dispatches triggered axes per
 [the cook contract](./cook-contract.md) § Review parity; never self-approve.
 
@@ -39,9 +39,8 @@ echo "$DEV_PLANNED_FILES" | grep -qE "\.(vue|tsx|jsx|svelte|html|css|scss|sass|l
 ```
 
 - ถ้า `FRONTEND_TRIGGER=1`:
-  - task มี approved spec ที่ Phase 1b ส่งมาไหม?
-  - มี `design` artifact (Figma + tokens + a11y + baseline + `design`'s AC) ครบไหม?
-  - ไม่มี = **STOP**, route to `cook spec` Phase 1b
+  - งานเล็กบน design system เดิม (ไม่มีหน้า/flow ใหม่ ไม่เปลี่ยน token หรือ component กลาง) → ไม่รอ Phase 1b: จับภาพ before เป็น baseline แล้ว build; Phase 3a ตรวจผลที่ render
+  - หน้า/flow ใหม่ หรือเปลี่ยน design system → ต้องมี approved spec + `design` artifact (tokens + a11y + baseline + `design`'s AC; Figma optional); ไม่มี = **STOP**, route to `cook spec` Phase 1b
   - **🔴 บังคับ ส่ง design POST (Phase 3a) ก่อน Phase 3b reviewers** — ห้าม router "decide skip เพราะ minor change"; auto-detected = auto-required
 - ถ้า `FRONTEND_TRIGGER=0` (pure backend/API/data/CLI): proceed without `design`; Phase 3a skip ผ่าน gate อัตโนมัติ
 
@@ -56,7 +55,7 @@ failed diff is unresolved detection, never evidence that frontend was unchanged.
 Also inspect task-owned untracked files. In a dirty checkout, attribute changes to
 this task using its recorded scope; do not count unrelated user edits as `build`'s work.
 
-ถ้า frontend detected แต่ Phase 1b ไม่มี `design` artifact = `build` touch UI โดยไม่ผ่าน design = scope drift = STOP + escalate
+ถ้า diff มีหน้า/flow ใหม่ หรือเปลี่ยน design system โดยไม่มี `design` artifact = scope drift = STOP + escalate
 
 ### 1. Context (`build`)
 
@@ -136,7 +135,7 @@ risk tier, process/network/storage boundary or project requirements; ui reuses t
 current revision and is dispatched again only if UI files changed after 3a.
 Spec axis (`shode-house:plan` when dispatched, แยกจาก standards; otherwise main's self-check): (a) requirement ที่ขาด/ทำครึ่ง (b) scope creep (c) implement ผิด
 — `skills/discipline/review-checklist/spec-axis.md`; input = diff range ที่ pin ไว้ + pinned spec URL/path, revision and AC IDs (ส่ง path ไม่ส่งเนื้อหา);
-ไม่มี spec → `BLOCKED: no-spec` ("no spec available") พร้อม sources ที่ตรวจแล้ว = missing acceptance ที่ router relay ให้ user ห้าม pass เงียบ
+งาน Bounded ใช้ acceptance ที่ main pin จากคำขอ user; ไม่มี spec → `BLOCKED: no-spec` ("no spec available") พร้อม sources ที่ตรวจแล้ว = missing acceptance ที่ router relay ให้ user ห้าม pass เงียบ
 
 🔴 **aggregate ห้าม merge/rerank ข้ามแกน** — รายงานแยกหัวข้อ `## Standards` / `## Spec` + ปิดท้าย 1 บรรทัดบอกจำนวน finding และตัวแย่สุด **ในแต่ละแกน**
 
@@ -178,8 +177,8 @@ if iter > 3:
 
 ## ⚠️ Rules
 
-0. 🔴 frontend involved → `design` artifact ต้องมีก่อน `build` start (pre-implement-ui)
-1. ต้องมี spec ที่ยืนยันแหล่งและ revision แล้ว → ถ้าไม่มีรัน `cook spec <id>` ก่อน
+0. 🔴 หน้า/flow ใหม่ หรือเปลี่ยน design system → `design` artifact ต้องมีก่อน `build` start (pre-implement-ui); งานเล็กบน design system เดิม → Step 0
+1. ต้องมี spec ที่ยืนยันแหล่งและ revision แล้ว → ถ้าไม่มี: Bounded → pin acceptance จากคำขอ user, ใหญ่กว่านั้นรัน `cook spec <id>` ก่อน
 3. **Phase 3b reviewers คนละ reviewer context** (fresh spawn per axis) — parallel เมื่อทำได้; sequential ได้แต่ห้ามใช้ self-review แทน independent verdict
 4. 🔴 **Phase 4 Triage routing precise** (code→2, UI→1b, spec→1a) — ห้าม "ผ่านครึ่ง ๆ" ข้าม deploy
 5. 🔴 Loop iter ≤ 3 ต่อ task; > 3 → escalate user

@@ -421,6 +421,51 @@ class ModelPolicyTest(unittest.TestCase):
         self.assertIn("claude --fallback-model sonnet", self.readme)
 
 
+class AskingTest(unittest.TestCase):
+    """Fewer human stops (user decision 2026-12-27): the contract owns when and how to ask, for every host."""
+    def setUp(self):
+        flat = lambda rel: " ".join((ROOT / rel).read_text().split())
+        self.contract, self.style = flat("references/workflows/cook-contract.md"), flat("output-styles/shode-house.md")
+        self.asking = self.contract.split("## Asking the user")[1].split("## Review parity")[0]
+        self.workflow, self.implement = flat("skills/discipline/shode-house-workflow/SKILL.md"), flat("references/workflows/implement.md")
+        self.discipline = flat("skills/discipline/shode-house-discipline/SKILL.md")
+
+    def test_reversible_choices_take_a_default_and_independent_work_goes_on(self):
+        for rule in ("do not ask for the engagement mode (Hybrid unless the user set one), the file plan",
+                     "Reversible and inside scope: take the recommended default, report it",
+                     "hold only the dependent work, finish the independent part, then ask once with the question last",
+                     '"use defaults" answers them all'):
+            self.assertIn(rule, self.asking)
+        self.assertNotIn("Show the Phase 2 plan to the user first", self.style)
+        self.assertNotIn("Q: Engagement mode?", (ROOT / "references/runbooks/router-engagement.md").read_text())
+
+    def test_the_stops_that_stay(self):
+        self.assertIn("Always ask before the edit: unclear expected behaviour, business policy, wider scope", self.asking)   # E03
+        self.assertIn("A default never stands in for R0, a deploy, a migration on a real database or the Phase 1c threat model", self.asking)
+        self.assertIn("unclear expected behaviour = material", self.discipline)
+        self.assertIn("expected behaviour unclear, or no evidenced cause", self.style)
+        self.assertIn('"use defaults" settles the questions, never the threat model', self.workflow)
+        self.assertIn("**No waiver**", self.workflow)
+
+    def test_codex_asks_in_plain_text_without_a_popup_tool(self):
+        self.assertIn("only when the host lists that tool for this turn; otherwise ask one short plain-text question", self.asking)
+        self.assertIn("On Codex an approval is always plain text", self.asking)
+
+    def test_small_ui_change_builds_first_and_a_new_flow_does_not(self):
+        self.assertIn("A small change on the existing design system does not wait", self.contract)
+        self.assertIn("then `design` reviews the rendered result", self.contract)
+        self.assertIn("หน้า/flow ใหม่ หรือเปลี่ยน design system → ต้องมี approved spec", self.implement)
+        self.assertIn("New page/flow or design-system change → approved design artifact first", self.style)
+
+    def test_approval_survives_a_typo_but_not_a_change_of_substance(self):
+        self.assertIn("scope หรือสาระเปลี่ยน (code, SQL, คำสั่ง, acceptance) หรือไม่แน่ใจ → **approval เป็นโมฆะ ต้องขอใหม่**", self.workflow)
+        self.assertIn("gate ของ prod deploy, data migration และ R0: sha เปลี่ยน = ขอใหม่เสมอ", self.workflow)
+
+    def test_bounded_work_pins_acceptance_from_the_request(self):
+        self.assertIn("main pins acceptance (quote, AC IDs) from the user's own request; too vague to pin, ask. "
+                      "Missing spec gives `BLOCKED: no-spec`", self.contract)
+
+
 class DomainTierTest(unittest.TestCase):
     """U30: opus for fintech, sap, trading, insurance (the 4.0.0 mapping); erp, booking, ecommerce default to the type (sonnet)
     and get an opus override only for high-stakes work, the reason recorded in the dispatch. Not one tier for all seven."""

@@ -20,7 +20,7 @@ Use the source of truth the user confirmed (`harness.md`); with none, Markdown c
 
 - **AFK** — proceed through applicable phases within recorded scope/authority; unattended mode does not waive deployment, external-write or business-policy approval. Missing authority becomes a checkpointed blocker.
 - **Interactive** — the human approves every hand-off and phase exit; R2/R1 inform. For new, sensitive or audited work.
-- **Hybrid** (recommended default) — AFK up to pre-deploy, Interactive from deploy on.
+- **Hybrid** (default, no question) — AFK up to pre-deploy, Interactive from deploy on.
 
 Every mode: **R0 (irreversible) always asks first.**
 
@@ -39,6 +39,7 @@ Every mode: **R0 (irreversible) always asks first.**
 - **Gate**: `pre-implement` — may block Phase 2 until it passes
 - **Note**: may run parallel with 1b when scopes are independent
 - Fast path vs full-workflow trigger → `cook` § Fast path or full workflow (single owner); fast path never skips this trigger.
+- Its questions go out once, each with a secure default; "use defaults" settles the questions, never the threat model
 - 🔴 **No waiver**: a user's or agent's "low risk" claim does not waive Phase 1c when a trigger fired. ห้าม dispatch Phase 2 ก่อน Phase 1c gate ผ่าน
 
 ## ⏸️ Approval Gates
@@ -48,7 +49,7 @@ Single table for every phase gate and R0 action; the router checks each gate bef
 | Gate | Before | Check |
 |---|---|---|
 | Pre-spec-expand | 1a → 1b | `plan` (requirements mode) + `plan` (architecture mode) sign-off (task notes posted); light cross-read complete; no FR-ADR conflict unresolved |
-| Pre-implement-ui | 1b → 2 (frontend) | Applicable approved `design` design + tokens/state/a11y criteria; reuse existing artifacts, Figma optional |
+| Pre-implement-ui | 1b → 2 (frontend) | New page/flow or design-system change: approved `design` design + tokens/state/a11y criteria, Figma optional. Small change: the existing design system is that approval |
 | Pre-ui-check | 2 → 3a | lint clean + unit green + smoke pass + Scope Contract closed |
 | Pre-code-review | 3a → 3b | UI changed: `design` POST PASS (visual/a11y/own AC); backend-only: explicit not-applicable with diff evidence |
 | Pre-merge | merge to main | `verify` (standards axis) approve + required project checks; `verify` (runtime axis) and other axes pass when selected by harness tier/triggers |
@@ -70,7 +71,8 @@ Single table for every phase gate and R0 action; the router checks each gate bef
 
 **2. Approval durability — approve ผูกกับสิ่งที่เห็น ไม่ใช่ผูกกับเวลา (🔴)**
 - Record in the task record: `approved: gate=<gate> by=<who> at=<ISO8601> artifact=<path> sha=<git hash-object path>`
-- artifact เปลี่ยนหลัง approve (sha ไม่ตรง) → **approval เป็นโมฆะ ต้องขอใหม่** ห้ามใช้ของเดิมต่อ
+- sha ไม่ตรงหลัง approve → อ่าน diff: scope หรือสาระเปลี่ยน (code, SQL, คำสั่ง, acceptance) หรือไม่แน่ใจ → **approval เป็นโมฆะ ต้องขอใหม่** เฉพาะส่วนนั้น; แค่คำสะกด/format → บันทึก sha ใหม่พร้อมเหตุผลแล้วใช้ต่อ
+- gate ของ prod deploy, data migration และ R0: sha เปลี่ยน = ขอใหม่เสมอ
 - ก่อนผ่าน gate ใด ๆ: re-hash artifact แล้วเทียบกับ sha ที่บันทึกไว้
 - approval ที่อยู่แค่ในบทสนทนา = ไม่นับ (session ตาย = หลักฐานหาย)
 

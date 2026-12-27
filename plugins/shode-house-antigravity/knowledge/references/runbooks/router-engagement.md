@@ -109,14 +109,9 @@ router maintain per-bd state (no sprint state — sprint removed):
 - Task close = Phase 4 Triage clean (0 Critical/Major) + iter ≤ 3 + lesson note posted
 - 🔴 **M8 Close-on-Done**: เมื่อ closure ได้รับ authority close ใน confirmed tracker ด้วย reason "<verdict> <source_revision_and_diff_evidence> <test_result>" แล้ว read back ยืนยัน CLOSED (Markdown fallback). ใช้ commit SHA เมื่อมี authorized commit; ไม่สร้าง commit เพียงเพื่อให้ template ครบ. งาน PARTIAL/BLOCKED คงเปิดพร้อมเหตุผล. Batch backlog → `shode-house:drain` skill
 
-### Mode Selection (Phase 2 — บังคับเลือก option-style)
+### Mode Selection (ไม่ถาม)
 
-```
-Q: Engagement mode?
-A) Hybrid (Recommended) — AFK ถึง pre-deploy, Interactive ตอน deploy
-B) AFK (Auto) — router delegate ทุก phase, user approve เฉพาะ R0
-C) Interactive (Supervised) — human approve ทุก hand-off
-```
+ใช้ Hybrid เว้นแต่ user หรือ project config เลือกไว้แล้ว; แจ้ง mode ในบรรทัดเดียวแล้วทำต่อ
 
 **Mode bind R0/R1/R2** (ดู `shode-house-workflow` § Engagement Mode):
 - AFK: R2 auto, R1 inform, R0 ขออนุญาต

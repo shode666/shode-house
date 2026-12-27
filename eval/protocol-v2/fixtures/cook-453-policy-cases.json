@@ -83,7 +83,21 @@
   },
   {
     "case": "ui-control",
-    "scope": "Change rendered form behavior; approved design required before implementation.",
+    "scope": "Small change to an existing form on the existing design system; design reviews the rendered result.",
+    "route": "Protected",
+    "producer": "main",
+    "required_axes": [
+      "ui"
+    ],
+    "pre": [],
+    "self_check": [
+      "standards",
+      "spec"
+    ]
+  },
+  {
+    "case": "ui-new-flow",
+    "scope": "New page or flow; approved design required before implementation.",
     "route": "Protected",
     "producer": "main",
     "required_axes": [

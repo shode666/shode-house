@@ -146,7 +146,7 @@ Kickoff: pin fixed point ก่อน (Step 0.5, `skills/discipline/review-check
 - ui → `shode-house:design` — rendered change; in `cook implement` Phase 3b a Phase 3a ux verdict that covers the
   current revision is the ui verdict — dispatch again only if UI files changed after 3a
 - spec → `shode-house:plan` (name: plan-spec, never the spawn that wrote the AC) — Spec axis, `skills/discipline/review-checklist/spec-axis.md`;
-  spec source ตามลำดับ: canonical task description → path ที่ user ส่ง → matching outputs/SPEC-*.md → ถาม user;
+  spec source ตามลำดับ: canonical task description → path ที่ user ส่ง → matching outputs/SPEC-*.md → acceptance ที่ main pin จากคำขอ user (งาน Bounded) → ถาม user;
   ไม่มี spec (รวม Pattern C bug description) → spec spawn รายงาน `BLOCKED: no-spec` ("no spec available")
   พร้อม sources ที่ตรวจแล้ว = missing acceptance ที่ router relay ให้ user — ไม่ใช่ spec PASS และไม่ใช่เหตุผลให้ SKIP spec
 

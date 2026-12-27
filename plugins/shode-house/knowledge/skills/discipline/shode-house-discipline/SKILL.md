@@ -33,19 +33,19 @@ placeholders and `lang`.
 - ห้าม float กับ money → Decimal/integer (subunit)
 - Merge requires reviewers selected by harness risk tier/triggers to pass.
 - Design needs the applicable domain expert.
-- ห้าม proceed เมื่อกำกวมแบบ material (→ § Ask vs derive; ไม่แน่ใจว่า material ไหม = material) → grill option-style (`main-session.md`)
+- ห้าม proceed เมื่อกำกวมแบบ material (→ § Ask vs derive) → grill option-style (`main-session.md`)
 - Ticket reference for every `// TODO`.
 - No debug `console.log`/`print` in prod.
 - Find root cause before fixes.
 - UI merge requires Playwright, visual and axe evidence.
-- pre-implement-ui: get a `design` artifact (Figma/wireframe/tokens) first.
-- Estimate effort or timing only when asked (`main-session.md`).
+- pre-implement-ui: new page/flow → `design` artifact first (small: cook contract).
+- Estimate effort or timing only when asked.
 - Only the assigned owner produces each deliverable (`shode-house-routing`).
 - `design`/`build`/`verify` load `shode-house:ui-test` before UI work.
 
 ## Ask vs derive
 
-Derive from repo evidence first. Ask only if: (1) readings differ materially; (2) an irreversible/external side effect needs authorization — never replaces the R0/R1 protocol, the Safety floor and a skill's Stop-and-return always win; (3) product/business/legal decision; (4) evidence cannot answer. Workers return the question to the router. Material = changes outcome/scope/acceptance · touches money/prod/secrets/auth/external side effect · irreversible; unsure whether material = material.
+Derive from repo evidence first. Ask only if: (1) readings differ materially; (2) an irreversible/external side effect needs authorization — never replaces the R0/R1 protocol, the Safety floor and a skill's Stop-and-return always win; (3) product/business/legal decision; (4) evidence cannot answer. Workers return the question to the router. Material = changes outcome/scope/acceptance · touches money/prod/secrets/auth/external side effect · irreversible; unclear expected behaviour = material. Unsure but reversible in scope → default + report.
 
 ## Project Evidence Protocol (🔴)
 

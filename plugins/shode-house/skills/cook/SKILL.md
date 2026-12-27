@@ -28,8 +28,8 @@ Use the user's language and project context. Before team work, read
 `../../knowledge/skills/discipline/shode-house-workflow/harness.md`. Resolve from this file.
 After the authority and ambiguity screen, the actor doing design, implementation
 or diagnosis loads `../../knowledge/skills/discipline/shode-house-workflow/engineering-loop.md`.
-Use current code and directly related evidence. If a material decision needs
-the user's input, ask in the final response and end the turn.
+Use current code and evidence. If a material decision needs the user,
+finish independent work, ask in the final response and end the turn.
 
 Each agent must follow mandatory skill `shode-house-discipline` § Project Evidence Protocol when claiming facts.
 Cite each claim (ระบบทำ X, regulation, perf p95). Load other skills as needed.

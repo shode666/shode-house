@@ -28,7 +28,8 @@ Investigate unknowns. Unclear behaviour/diagnosis? Hold edits, end with a final 
 no async follow-up, polling or dependent dispatch.
 Require matching domain `plan` return before any
 implementer starts business-rule work, even settled or one file. Hold and report gaps.
-UI needs approved design first.
+UI: a new page or flow, or a design-system change, needs approved design first. A small change on the
+existing design system does not wait: capture a before screenshot, build, then `design` reviews the rendered result.
 Require user authority for wider scope, R0, external or destructive acts.
 Edits exclude deploy, migration, publication, funds and deletion. Hooks grant nothing.
 Read `skills/discipline/shode-house-workflow/SKILL.md` for approval gates and Phase 1c triggers.
@@ -37,6 +38,17 @@ is mandatory when Phase 1c applies. `secure` supplies STRIDE, abuse cases and se
 `plan` binds AC and confirms ADR. Keep `--stop` across handoffs. Hold blocked dependencies only.
 
 [Locked restore](./dependency-readiness.md) adds no worker or tier.
+
+## Asking the user
+
+Inform and continue; do not ask for the engagement mode (Hybrid unless the user set one), the file plan or a settled choice.
+- Reversible and inside scope: take the recommended default, report it as an assumption.
+- Otherwise hold only the dependent work, finish the independent part, then ask once with the question last.
+- Give every question a recommended default, the secure one for auth and security; "use defaults" answers them all.
+- Always ask before the edit: unclear expected behaviour, business policy, wider scope.
+- A default never stands in for R0, a deploy, a migration on a real database or the Phase 1c threat model.
+- Use a question popup only when the host lists that tool for this turn; otherwise ask one short plain-text question.
+  On Codex an approval is always plain text.
 
 ## Review parity
 
@@ -49,7 +61,7 @@ Drift/gap → BLOCKED until re-pinned and reviewed. Use one fresh worker per app
 | Axis | Rule |
 |---|---|
 | Standards | Main self-checks with `review-checklist` after machine checks. Explicit review, user ask or project rule: fresh `shode-house:verify`; exclude the producer. |
-| Spec | Main self-checks against pinned acceptance. Same cases: fresh `shode-house:plan` that did not author or amend acceptance. Missing spec gives `BLOCKED: no-spec`. |
+| Spec | Main self-checks against pinned acceptance. Same cases: fresh `shode-house:plan` that did not author or amend acceptance. Bounded work without a spec file: main pins acceptance (quote, AC IDs) from the user's own request; too vague to pin, ask. Missing spec gives `BLOCKED: no-spec`. |
 | Runtime | `shode-house:verify` for a process, network or storage boundary, Standard-tier work, a full review, or a project requirement; any requested integration check (never main). |
 | Security | `shode-house:secure` for Phase 1c (including auth/session/PII/money/external integration) or when the security sentinel matches. |
 | Domain | `shode-house:plan` with matching reference for affected business rules. |

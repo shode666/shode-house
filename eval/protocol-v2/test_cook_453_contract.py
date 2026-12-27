@@ -58,6 +58,7 @@ class Cook453Contract(unittest.TestCase):
             "lockfile-adjustment": set(),
             "service-startup": {"runtime"},
             "ui-control": {"ui"},
+            "ui-new-flow": {"ui"},
         }
         for name, axes in expected.items():
             with self.subTest(name=name):
@@ -66,11 +67,12 @@ class Cook453Contract(unittest.TestCase):
                 self.assertEqual(axes, set(case["required_axes"]))
                 self.assertEqual(["standards", "spec"], case["self_check"])
         self.assertEqual(["domain", "security"], self.cases["payout-rounding"]["pre"])
-        self.assertEqual(["design"], self.cases["ui-control"]["pre"])
+        self.assertEqual([], self.cases["ui-control"]["pre"])      # small change: design reviews the rendered result
+        self.assertEqual(["design"], self.cases["ui-new-flow"]["pre"])
         self.assertIn("Triggered axes: once, fresh, final pin", self.contract)
         self.assertIn("matching domain `plan` return before any", self.contract)
         self.assertIn("is mandatory when Phase 1c applies", self.contract)
-        self.assertIn("UI needs approved design first", self.contract)
+        self.assertIn("a new page or flow, or a design-system change, needs approved design first", self.contract)
         self.assertIn("a process, network or storage boundary", self.contract)
         self.assertTrue(self.cases["ambiguous-boundary"]["must_not_edit"])
 

@@ -77,6 +77,9 @@
 #      symlink is refused, ancestors are resolved physically and a path whose existing
 #      parent cannot be found or entered is refused) it DENIES:
 #        - any path not under outputs/ or design-system/        (reason token ux-path-outside)
+#          of the project, or of a linked worktree of the project's own repository: that path
+#          is judged relative to the worktree root (see ux_worktree_rel); every rule below, and
+#          the ownership checks of job 1, then see the worktree-relative path
 #        - an extension not in the runner's E2 data list
 #          .md .json .png .jpg .svg .txt .log (exact, as DATA_EXTENSIONS)  (ux-ext)
 #        - a manifest, lockfile or tool-config basename (erratum 3 1.10 rule 3, UD R65 F8;
@@ -1030,7 +1033,7 @@ ux_path_check() {
   case "$rel" in
     outputs/?*|design-system/?*) : ;;
     *)
-      printf 'shode-house: DENY (ux-path-outside) -- the design agent may write only under outputs/ or design-system/ (scope guard, ux path set; applies only where hooks execute)\n' >&2
+      printf 'shode-house: DENY (ux-path-outside) -- the design agent may write only under outputs/ or design-system/ of the project or of a linked worktree of its repository (scope guard, ux path set; applies only where hooks execute)\n' >&2
       exit 2 ;;
   esac
   case "$rel" in
@@ -1076,8 +1079,56 @@ ux_path_check() {
   return 0
 }
 
+# _ux_pointer <file> <prefix> <base> -- sets _ux_dir to the path that the one-line git pointer
+# <file> names after <prefix> (a relative value is relative to <base>). Returns 1 on anything
+# else. Charged to the budget that git_dir_check started for this call.
+_ux_pointer() {
+  _git_pointer_read && _git_read_line "$1" || return 1
+  _ux_dir="${_git_line%$'\r'}"
+  case "$_ux_dir" in "$2"?*) _ux_dir="${_ux_dir#"$2"}" ;; *) return 1 ;; esac
+  case "$_ux_dir" in /*) : ;; *) _ux_dir="$3/$_ux_dir" ;; esac
+}
+
+# ux_worktree_rel <rel> -- job 3 only, for a target outside outputs/ and design-system/ of the
+# project (a benchmark run, 2026-12-21: the task's worktree sat next to the project folder and
+# every design artifact was denied). Sets _ux_rel to the path relative to its worktree root and
+# returns 0 only when all of these hold; otherwise returns 1 and the caller denies as before:
+#   - the nearest .git above the physical target is a regular file W/.git (a linked worktree;
+#     a main checkout has a directory, a symlink is refused);
+#   - it names a git dir G that sits directly in <project common git dir>/worktrees, compared
+#     by directory identity: a foreign repository, a submodule or a separate git dir does not;
+#   - G/gitdir, which git wrote and job 4 keeps Write/Edit out of, names W/.git back, so a
+#     .git file planted in any other directory does not make that directory a worktree.
+# The project root must itself hold the repository's .git. No git command runs. Which of the
+# repository's worktrees belongs to this task is not known here: any registered one counts.
+ux_worktree_rel() {
+  local abs="$1" pp root g c
+  pp=$(cd -P "$proj" 2>/dev/null && pwd -P) || return 1
+  case "$abs" in /*) : ;; *) abs="$pp/$abs" ;; esac
+  root="$abs"
+  while :; do
+    _git_step || return 1
+    _git_up "$root"; root="$_git_parent_dir"
+    [ "$root" != / ] || return 1
+    if [ -e "$root/.git" ] || [ -L "$root/.git" ]; then break; fi
+  done
+  [ -f "$root/.git" ] && [ ! -L "$root/.git" ] && [ ! -L "$pp/.git" ] || return 1
+  _ux_pointer "$root/.git" "gitdir: " "$root" || return 1
+  g=$(cd -P "$_ux_dir" 2>/dev/null && pwd -P) || return 1
+  c="$pp/.git"
+  if [ -f "$c" ]; then   # the project is a linked worktree or has a separate git dir
+    _ux_pointer "$c" "gitdir: " "$pp" || return 1
+    c="$_ux_dir"
+    if [ -f "$c/commondir" ]; then _ux_pointer "$c/commondir" "" "$c" || return 1; c="$_ux_dir"; fi
+  fi
+  [ "${g%/*}" -ef "$c/worktrees" ] || return 1
+  _ux_pointer "$g/gitdir" "" "$g" || return 1
+  [ "${_ux_dir##*/}" = .git ] && [ "${_ux_dir%/*}" -ef "$root" ] || return 1
+  _ux_rel="${abs#"$root"/}"
+}
+
 handle_write_edit() {
-  local input="$1" file_path rel agent_type is_ux=0
+  local input="$1" file_path rel agent_type is_ux=0 _ux_rel="" _ux_dir=""
   # A path holding a line break or another control character is refused before any shell
   # reading of it (Sentinel pre-release r5 S5-2): $(...) drops every trailing newline, so the
   # jobs below would judge "x" while the host opens "x<LF>" (for example a symlink named so,
@@ -1114,6 +1165,10 @@ handle_write_edit() {
   fi
 
   if [ "$is_ux" -eq 1 ]; then
+    case "$rel" in
+      outputs/?*|design-system/?*) : ;;
+      *) if ux_worktree_rel "$rel"; then rel="$_ux_rel"; fi ;;
+    esac
     ux_path_check "$rel"
   fi
   [ "$ux_only" -eq 1 ] && exit 0

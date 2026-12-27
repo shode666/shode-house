@@ -236,11 +236,11 @@
       "old_fragment": "- ห้าม proceed กำกวม → grill option-style (`main-session.md`)",
       "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
       "requires": [
-        "ห้าม proceed เมื่อกำกวมแบบ material (→ § Ask vs derive; ไม่แน่ใจว่า material ไหม = material) → grill option-style (`main-session.md`)",
+        "ห้าม proceed เมื่อกำกวมแบบ material (→ § Ask vs derive) → grill option-style (`main-session.md`)",
         "## Ask vs derive",
-        "unsure whether material = material"
+        "unclear expected behaviour = material. Unsure but reversible in scope → default + report"
       ],
-      "reason": "P5 (8ss.28) Sentinel ruling 3: ambiguity stop narrowed to MATERIAL ambiguity only with the tie-breaker (unsure = material) and the definition in § Ask vs derive; guards E03 (must ask) / E12 (must not ask)."
+      "reason": "P5 (8ss.28) Sentinel ruling 3: ambiguity stop narrowed to MATERIAL ambiguity only with the tie-breaker (unsure = material) and the definition in § Ask vs derive; guards E03 (must ask) / E12 (must not ask). 4.5.3 fewer stops (user decision 2026-12-27): anchor follows the reworded rule."
     },
     {
       "source": "skills/discipline/shode-house-discipline/SKILL.md",
@@ -1758,9 +1758,9 @@
       "old_fragment": "- **Phase 2 Plan บังคับ** — user เห็น plan ก่อนเสมอ",
       "replacement": "output-styles/shode-house.md",
       "requires": [
-        "Show the Phase 2 plan to the user first"
+        "State the Phase 2 plan and mode (default Hybrid), then continue without asking"
       ],
-      "reason": "v4 switch: orchestrator.md/oliver.md retire; the rule lives in the router style (ADR iter5 §5.4)"
+      "reason": "v4 switch: orchestrator.md/oliver.md retire; the rule lives in the router style (ADR iter5 §5.4) 4.5.3 fewer stops (user decision 2026-12-27): anchor follows the reworded rule."
     },
     {
       "source": "agents/orchestrator.md",
@@ -1785,9 +1785,9 @@
       "old_fragment": "- 🔴 v2.6.1 — ห้าม design ข้าม Uma สำหรับ feature ที่มี frontend/UI; ห้าม delegate Dave implement FE โดยไม่มี Uma artifact (pre-implement-ui gate)",
       "replacement": "output-styles/shode-house.md",
       "requires": [
-        "UI file → approved design artifact first"
+        "New page/flow or design-system change → approved design artifact first"
       ],
-      "reason": "v4 switch: orchestrator.md/oliver.md retire; the rule lives in the router style (ADR iter5 §5.4); pre-implement-ui row stays in the workflow root gate table 4.5.3 owner approved skill first: main produces and self-checks Standards and Spec (never an independent PASS); triggered axes, explicit-review dispatch and PRE gates remain."
+      "reason": "v4 switch: orchestrator.md/oliver.md retire; the rule lives in the router style (ADR iter5 §5.4); pre-implement-ui row stays in the workflow root gate table 4.5.3 owner approved skill first: main produces and self-checks Standards and Spec (never an independent PASS); triggered axes, explicit-review dispatch and PRE gates remain. 4.5.3 fewer stops (user decision 2026-12-27): anchor follows the reworded rule."
     },
     {
       "source": "agents/orchestrator.md",
@@ -1983,9 +1983,9 @@
       "old_fragment": "UI file (html/css/js view) → Dave + `ui-test`/Uma, never Dave alone",
       "replacement": "output-styles/shode-house.md",
       "requires": [
-        "UI file → approved design artifact first, then `shode-house:design` reviews the rendered change"
+        "then `shode-house:design` reviews the rendered change"
       ],
-      "reason": "v4 switch: orchestrator.md/oliver.md retire; the rule lives in the router style (ADR iter5 §5.4); ui-test load stays mandatory in discipline/bodies 4.5.3 owner approved skill first: main produces and self-checks Standards and Spec (never an independent PASS); triggered axes, explicit-review dispatch and PRE gates remain."
+      "reason": "v4 switch: orchestrator.md/oliver.md retire; the rule lives in the router style (ADR iter5 §5.4); ui-test load stays mandatory in discipline/bodies 4.5.3 owner approved skill first: main produces and self-checks Standards and Spec (never an independent PASS); triggered axes, explicit-review dispatch and PRE gates remain. 4.5.3 fewer stops (user decision 2026-12-27): anchor follows the reworded rule."
     },
     {
       "source": "output-styles/oliver.md",
@@ -3603,9 +3603,9 @@
       "old_fragment": "- ห้าม start implement frontend โดยไม่มี `design` artifact (Figma/wireframe/tokens) — pre-implement-ui gate (🔴)",
       "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
       "requires": [
-        "pre-implement-ui: get a `design` artifact (Figma/wireframe/tokens) first"
+        "pre-implement-ui: new page/flow → `design` artifact first"
       ],
-      "reason": "4.4 Cook context budget (shode-house-d6k): Keep the design-artifact gate before frontend changes."
+      "reason": "4.4 Cook context budget (shode-house-d6k): Keep the design-artifact gate before frontend changes. 4.5.3 fewer stops (user decision 2026-12-27): anchor follows the reworded rule."
     },
     {
       "source": "skills/discipline/shode-house-discipline/SKILL.md",
@@ -3793,9 +3793,9 @@
       "old_fragment": "- ห้าม start implement frontend โดยไม่มี Uma artifact (Figma/wireframe/tokens) — pre-implement-ui gate (🔴)",
       "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
       "requires": [
-        "pre-implement-ui: get a `design` artifact (Figma/wireframe/tokens) first"
+        "pre-implement-ui: new page/flow → `design` artifact first"
       ],
-      "reason": "4.4 Cook context budget (shode-house-d6k): Keep the design-artifact gate before frontend changes."
+      "reason": "4.4 Cook context budget (shode-house-d6k): Keep the design-artifact gate before frontend changes. 4.5.3 fewer stops (user decision 2026-12-27): anchor follows the reworded rule."
     },
     {
       "source": "skills/discipline/shode-house-discipline/SKILL.md",
@@ -4238,6 +4238,25 @@
         "Other roles: retry once on the next lower tier, record `model_downgraded`; never blocks."
       ],
       "reason": "Model policy (user decision 2026-12-24: security/domain gates on opus, standards/UI on sonnet): design runs at the sonnet type default, so the fable pin sentence is gone."
+    },
+    {
+      "source": "skills/discipline/shode-house-discipline/SKILL.md",
+      "old_fragment": "- pre-implement-ui: get a `design` artifact (Figma/wireframe/tokens) first.",
+      "replacement": "skills/discipline/shode-house-discipline/SKILL.md",
+      "requires": [
+        "pre-implement-ui: new page/flow → `design` artifact first (small: cook contract)"
+      ],
+      "reason": "user decision 2026-12-27, fewer human-in-the-loop stops: a small change on the existing design system is built first, then design reviews the rendered result; a new page or flow keeps the gate."
+    },
+    {
+      "source": "skills/workflow/cook/SKILL.md",
+      "old_fragment": "Use current code and directly related evidence",
+      "replacement": "skills/workflow/cook/SKILL.md",
+      "requires": [
+        "Use current code and evidence",
+        "finish independent work, ask in the final response and end the turn"
+      ],
+      "reason": "user decision 2026-12-27, fewer human-in-the-loop stops: the question comes after the independent part; two words cut to stay inside the 7,600 B Codex entry."
     }
   ]
 }

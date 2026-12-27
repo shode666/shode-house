@@ -1401,6 +1401,91 @@ done
 rm -rf "$SBU2"
 
 echo
+echo "== guard-scope-write.sh: ux path set in a linked worktree of the project's repository (2026-12-27) =="
+WG() { GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 git -c core.hooksPath=/dev/null -c init.defaultBranch=main \
+         -c user.email=t@example.invalid -c user.name=t -c protocol.file.allow=always "$@"; }
+WR=$(cd "$(sandbox)" && pwd -P)
+for r in main other subsrc; do WG init -q "$WR/$r" && WG -C "$WR/$r" commit -q --allow-empty -m init; done
+WG -C "$WR/main" worktree add -q "$WR/wt" -b wtb >/dev/null 2>&1            # next to the project
+WG -C "$WR/main" worktree add -q "$WR/main/.wt/in" -b inb >/dev/null 2>&1   # inside the project
+WG -C "$WR/other" worktree add -q "$WR/otherwt" -b owb >/dev/null 2>&1
+WG -C "$WR/wt" submodule -q add "$WR/subsrc" sub >/dev/null 2>&1
+WG init -q --separate-git-dir="$WR/sep.git" "$WR/sep" && WG -C "$WR/sep" commit -q --allow-empty -m s
+WG -C "$WR/sep" worktree add -q "$WR/sepwt" -b sepb >/dev/null 2>&1
+mkdir -p "$WR/wt/outputs/t" "$WR/wt/src" "$WR/plain" "$WR/forged" "$WR/hard" "$WR/lnkgit" "$WR/evil/worktrees/wt" "$WR/evilwt" "$WR/multi" "$WR/bare-parent"
+cp "$WR/wt/.git" "$WR/forged/.git"                                          # names a registered git dir, not its worktree
+ln "$WR/wt/.git" "$WR/hard/.git" 2>/dev/null || cp "$WR/wt/.git" "$WR/hard/.git"
+ln -s "$WR/wt/.git" "$WR/lnkgit/.git"
+printf 'gitdir: %s\n' "$WR/evil/worktrees/wt" > "$WR/evilwt/.git"           # a git dir outside the project's repository
+printf '%s\n' "$WR/evilwt/.git" > "$WR/evil/worktrees/wt/gitdir"; printf '%s\n' "$WR/main/.git" > "$WR/evil/worktrees/wt/commondir"
+printf 'gitdir: %s/main/.git/worktrees/wt\nx\n' "$WR" > "$WR/multi/.git"
+ln -s "$WR/main/src" "$WR/wt/outputs/lnk"; ln -s "$WR/plain" "$WR/wt/outputs/out"; mkdir -p "$WR/main/src"
+ln -s "$WR/plain/x.md" "$WR/wt/outputs/leaf.md"; ln -s "$WR/wt" "$WR/wtlink"
+for mode in bare engaged; do
+  [ "$mode" = "engaged" ] && init_engagement "$WR/main"
+  while IFS='|' read -r want pj path token; do
+    [ -n "$want" ] || continue
+    t_start "[$mode] ux worktree: project $pj, write $path -> $want${token:+ ($token)}"
+    res=$(ux_write "$WR/$pj" Write "$WR/$path")
+    assert_eq "${res%%$'\t'*}" "$want" "$path"
+    [ -z "$token" ] || assert_contains "${res#*$'\t'}" "$token" "$path reason"
+  done <<'CASES'
+0|main|wt/outputs/t/design.md|
+0|main|wt/outputs/new/dir/a.json|
+0|main|wt/design-system/tokens.json|
+0|main|main/.wt/in/outputs/t/design.md|
+0|main|wtlink/outputs/t/design.md|
+0|main|wt/src/../outputs/t/design.md|
+0|wt|main/.wt/in/outputs/t/design.md|
+0|sep|sepwt/outputs/t/design.md|
+2|main|wt/src/a.md|ux-path-outside
+2|main|wt/outputs/../src/a.md|ux-path-outside
+2|main|wt/outputs/../../plain/outputs/a.md|ux-path-outside
+2|main|wt/outputs/lnk/a.md|ux-path-outside
+2|main|wt/outputs/out/a.md|ux-path-outside
+2|main|wt/outputs/leaf.md|symlink
+2|main|wt/outputs/t/x.sh|ux-ext
+2|main|wt/design-system/package.json|ux-config
+2|main|wt/outputs/t/design-run-order-1.json|ux-order
+2|main|wt/outputs/t/design-run/r.json|ux-design-run-output
+2|main|wt/.git|git-dir
+2|main|main/.git/worktrees/wt/outputs/a.md|git-dir
+2|main|wt/sub/outputs/a.md|ux-path-outside
+2|main|other/outputs/a.md|ux-path-outside
+2|main|otherwt/outputs/a.md|ux-path-outside
+2|main|sepwt/outputs/a.md|ux-path-outside
+2|main|plain/outputs/a.md|ux-path-outside
+2|main|forged/outputs/a.md|ux-path-outside
+2|main|hard/outputs/a.md|ux-path-outside
+2|main|lnkgit/outputs/a.md|
+2|main|evilwt/outputs/a.md|ux-path-outside
+2|main|multi/outputs/a.md|git-dir
+2|wt|main/outputs/a.md|ux-path-outside
+2|plain|wt/outputs/a.md|ux-path-outside
+2|main|wt/.shode-house/state/x.json|ux-path-outside
+CASES
+done
+t_start "ux worktree: a registered worktree whose folder moved away (stale back pointer) -> DENY exit 2"
+mv -f "$WR/wt" "$WR/moved"
+res=$(ux_write "$WR/main" Write "$WR/moved/outputs/t/design.md")
+assert_eq "${res%%$'\t'*}" "2" "moved worktree"
+mv -f "$WR/moved" "$WR/wt"
+t_start "ux worktree: control, shode-house:build is not judged by the ux path set -> ALLOW exit 0"
+res=$(ux_write "$WR/main" Write "$WR/wt/src/a.ts" "shode-house:build")
+assert_eq "${res%%$'\t'*}" "0" "build unaffected"
+init_scope_state "$WR/main" "bd-wt" <<'EOF'
+{"schema_version":1,"bd_id":"bd-wt","agents":[{"agent":"Dave#1","allowed_roots":["outputs/taken/**"],"owns":[]},
+ {"agent":"Uma#1","allowed_roots":["outputs/t/**"],"owns":["outputs/t/design.md"]}],
+ "bindings":{"agentid-UX":{"platform":"claude","role":"shode-house:design","label":"Uma#1"}}}
+EOF
+t_start "ux worktree with a scope manifest: judged on the worktree-relative path (own path -> ALLOW, another agent's root -> DENY)"
+res=$(ux_write "$WR/main" Write "$WR/wt/outputs/t/design.md")
+assert_eq "${res%%$'\t'*}" "0" "own claimed path in the worktree"
+res=$(ux_write "$WR/main" Write "$WR/wt/outputs/taken/design.md")
+assert_eq "${res%%$'\t'*}" "2" "another agent's root in the worktree"
+rm -rf "$WR"
+
+echo
 echo "== guard-scope-write.sh: git directories (UD U6, bd: shode-house-v7u.4.32) -- every caller, with or without an engagement =="
 
 # A real repository with a submodule, a linked worktree and a --separate-git-dir checkout.

@@ -74,7 +74,7 @@ to implement. An authorized 'start' continues without another command.
 Verification depth follows risk, not habit. Bounded change (XS/S per routing, existing
 tests, no UI, no money/auth/PII/external integration, no schema or migration): `build`
 is replaced by main as producer (skill first), which self-checks standards and spec per the cook contract § Review parity; `verify` (runtime axis) joins only when the change crosses a process, network
-or storage boundary; with no spec source the spec check is `BLOCKED: no-spec` (never SKIP); it re-reads acceptance when acceptance changed. Standard feature:
+or storage boundary; without a spec file, acceptance that main pinned from the user's request is the spec source (cook contract § Review parity); with no spec source the spec check is `BLOCKED: no-spec` (never SKIP); it re-reads acceptance when acceptance changed. Standard feature:
 `plan` (requirements mode) and `plan` (architecture mode) light unless applicable gate evidence is valid, main produces and self-checks, `verify` (runtime axis). Multi-phase, cross-team, deployment or
 migration: full runbook through the router. Triggers (UI → `design`, business rule →
 domain expert, auth/session/PII/money/external integration/webhook/file upload/AI agent → `secure`;
@@ -111,8 +111,8 @@ iterations to reach green without the user.
 Read code/records first for project facts; ask the relevant expert for technical or
 domain analysis. Only the router asks the user for unsettled business policy, preference,
 scope or authority. Experts provide recommendations, not user permission. Bundle
-questions with options, recommendation and the affected work; use the host's popup
-when available or Markdown when not. Continue independent work while a decision is
+questions with options, recommendation and the affected work, per the cook contract
+§ Asking the user. Continue independent work while a decision is
 pending. No silence-as-approval; no repeated file-plan approval within existing scope.
 Amending an acceptance criterion is the requirements owner's call: route it to `plan` (requirements mode)
 for a conformity re-check, or record it as a deviation with rationale and keep the
