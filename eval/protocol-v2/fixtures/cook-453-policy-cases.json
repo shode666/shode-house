@@ -96,6 +96,15 @@
     ]
   },
   {
+    "case": "ui-wording",
+    "scope": "Typo in existing visible text of a UI component; no markup, attribute, style or logic change.",
+    "route": "Simple",
+    "producer": "main",
+    "children": 0,
+    "required_axes": [],
+    "pre": []
+  },
+  {
     "case": "ui-new-flow",
     "scope": "New page or flow; approved design required before implementation.",
     "route": "Protected",

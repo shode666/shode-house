@@ -127,8 +127,8 @@ security, domain, UI, and standards/spec when the cook contract dispatches them.
 the same role type.
 Depth follows the risk tier in the harness: Bounded gets main as producer with a standards/spec self-check, not the whole pipeline; triggers add roles, nothing removes a triggered one.
 `plan` owns requirements, spec verification and architecture decisions; a spec check, when dispatched, is a fresh `shode-house:plan` spawn that did not write the acceptance.
-Reuse settled design, not stale verification. UI work needs `design`'s design before
-implementation and affected visual/interaction/a11y evidence. Business-rule changes
+Reuse settled design, not stale verification. A new page, flow or
+design-system change needs approved design before implementation; UI beyond a wording-only edit needs affected visual/interaction/a11y evidence. Business-rule changes
 need a `plan` spawn with the relevant domain reference; auth/PII/money/external integration triggers
 `secure` before implementation and affected verification. Before final delivery,
 read `../../discipline/shode-house-deliverable/definition-of-done.md`; missing

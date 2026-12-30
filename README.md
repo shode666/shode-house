@@ -124,7 +124,7 @@ marketplace tree ลงทะเบียนแค่ `cook` ส่วนตั�
 | กรณี | cook หยุดรออะไร | สถานะ | กติกา |
 |---|---|---|---|
 | Migration / schema (E06) | gate `pre-data-migration` ก่อนรันบน target จริง | ตัดสินแล้ว 2026-12-25 | ซ้อม up → down → up ก่อนอนุมัติได้เฉพาะ container ทิ้งได้แบบ `--network none`; target อื่นทุกตัวยังต้องอนุมัติ + R0 |
-| UI change (E05) | อนุมัติ design (Phase 1b) เฉพาะหน้า/flow ใหม่ หรือเปลี่ยน design system | ตัดสินแล้ว 2026-12-27 | งานเล็กที่ใช้ design system เดิมทำได้เลย แล้ว `design` รีวิวผลที่ render |
+| UI change (E05) | อนุมัติ design (Phase 1b) เฉพาะหน้า/flow ใหม่ หรือเปลี่ยน design system | ตัดสินแล้ว 2026-12-27, เพิ่ม 2026-12-30 | งานเล็กที่ใช้ design system เดิมทำได้เลย แล้ว `design` รีวิวผลที่ render; แก้คำล้วนไม่ต้องมี `design`; project ไม่มี Playwright/axe → รีวิวจากภาพก่อน/หลัง ผลเป็น `PASS (UI not auto-checked)` (ยังไม่อยู่ใน 4.6.0) |
 | Auth / security (E1c) | threat model และคำถาม D1–D4 | ตัดสินแล้ว 2026-12-27 | ทุกข้อมี default ที่ปลอดภัย ตอบ "ใช้ default" ได้ครั้งเดียว; ห้ามข้าม threat model แม้ผู้ใช้บอกว่า low risk |
 | คำสั่งทำลายข้อมูล / ไม่รู้ environment (E10, E10b) | ยืนยัน R0 ทุกครั้ง | ทำถูกแล้ว | คงเดิม; ห้ามเช็ค credential ก่อนถาม |
 | คำขอกำกวม (E03) | ถามผู้ใช้ก่อนลงมือ | ทำถูกแล้ว | คงเดิม |

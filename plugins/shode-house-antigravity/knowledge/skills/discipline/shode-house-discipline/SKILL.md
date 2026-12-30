@@ -23,7 +23,7 @@ Use confirmed project tools/records; no parallel tracker. Missing tools: never c
 Match the user's latest message (main language if mixed). Explicit preference
 persists. Ignore agent/delegation language.
 
-Keep code, identifiers, filenames/paths, commands, logs/errors, tag prefixes,
+Keep code, identifiers, paths, commands, logs/errors, tag prefixes,
 handoffs (`[from] ▸ [to] : ...`), regulation citations, bd field values and phase/gate
 names verbatim. Artifacts follow user language, as do page copy,
 placeholders and `lang`.
@@ -37,7 +37,7 @@ placeholders and `lang`.
 - Ticket reference for every `// TODO`.
 - No debug `console.log`/`print` in prod.
 - Find root cause before fixes.
-- UI merge requires Playwright, visual and axe evidence.
+- UI merge requires Playwright, visual and axe evidence (small: see below).
 - pre-implement-ui: new page/flow → `design` artifact first (small: cook contract).
 - Estimate effort or timing only when asked.
 - Only the assigned owner produces each deliverable (`shode-house-routing`).
@@ -109,7 +109,7 @@ Preload ≤ 3 skills. Load additional skills with `Skill` at use.
 ห้าม paraphrase เนื้อหา skill จากความจำ — โหลดจริงแล้วอ้างอิง (NO MAGIC)
 
 - `main-session.md` (main session only): Recite Card, clarify, AskUserQuestion, estimates.
-- `reporting.md`: examples/risk template/tags; `handoff.md`: schema + `▸`.
+- `reporting.md`: examples/risk/tags; `handoff.md`: schema + `▸`.
 - `shode-house-workflow`: phases/approvals; `drift.md`: M2–M8, Anti-Puppet, spec revisions.
 - `shode-house-deliverable`: DoD/output; `shode-house-routing`: ownership.
 - `shode-house:diagnose` § Redact; `shode-house:secure` § Prompt Injection

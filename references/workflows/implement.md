@@ -37,10 +37,10 @@ echo "$DEV_PLANNED_FILES" | grep -qE "\.(vue|tsx|jsx|svelte|html|css|scss|sass|l
   || export FRONTEND_TRIGGER=0
 ```
 
-- ถ้า `FRONTEND_TRIGGER=1`:
+- ถ้า `FRONTEND_TRIGGER=1` (wording-only diff → Simple, no `design`):
   - งานเล็กบน design system เดิม (ไม่มีหน้า/flow ใหม่ ไม่เปลี่ยน token หรือ component กลาง) → ไม่รอ Phase 1b: จับภาพ before เป็น baseline แล้ว build; Phase 3a ตรวจผลที่ render
   - หน้า/flow ใหม่ หรือเปลี่ยน design system → ต้องมี approved spec + `design` artifact (tokens + a11y + baseline + `design`'s AC; Figma optional); ไม่มี = **STOP**, route to `cook spec` Phase 1b
-  - **🔴 บังคับ ส่ง design POST (Phase 3a) ก่อน Phase 3b reviewers** — ห้าม router "decide skip เพราะ minor change"; auto-detected = auto-required
+  - **🔴 บังคับ ส่ง design POST (Phase 3a) ก่อน Phase 3b reviewers** — ห้าม router "decide skip เพราะ minor change"; auto-detected = auto-required (ยกเว้น wording-only)
 - ถ้า `FRONTEND_TRIGGER=0` (pure backend/API/data/CLI): proceed without `design`; Phase 3a skip ผ่าน gate อัตโนมัติ
 
 **Detection หลังจาก `build` Phase 2 done** (re-check ก่อน Step 5):
@@ -92,19 +92,17 @@ not replace final gates or independent acceptance.
 - Lint + type + unit pass → paste output
 - **🔴 ถ้า frontend changed (Step 0)**:
   ```bash
-  # MUST capture screenshot:
   pnpm exec playwright screenshot --viewport-size=1440,900 http://localhost:3000/<route> tests/visual/<feature>-after.png
   pnpm exec playwright screenshot --viewport-size=375,812 http://localhost:3000/<route> tests/visual/<feature>-mobile-after.png
-  ls -lh tests/visual/<feature>-*.png    # paste paths
   ```
   ห้าม hand-off `design` POST ถ้าไม่ paste screenshot path — `design` มี baseline แล้ว ต้องการ "after" เพื่อ diff
+  Small change, no Playwright/axe: never add them unasked. Pass `design` before/after images (host browser or user);
+  verdict `PASS (UI not auto-checked)` listing each check not run, never a plain PASS. No image → `BLOCKED`, ask for one.
 - Task note: "Phase 2 done: smoke ok, files: [...], screenshot: [paths ถ้า frontend]"
 
 ⏸️ **Gate: pre-ui-check** — lint clean + unit green + smoke pass + screenshot evidence (ถ้า frontend) → unlock Phase 3a
 
 ### 5. UI Check (`design` — Phase 3a, sequential gate 🔴 auto-trigger)
-
-**🔴 Auto-trigger** จาก Step 0 = **MANDATORY**; ห้าม skip เพราะ minor
 
 `design` เข้า Phase 3a ทำตาม `references/runbooks/design-phase-3a.md` § Process (11 steps, the app at a loopback URL). `design` has no Bash: each tool step is a design-run request (catalogue template + typed params) that the router runs per the design-run order in `output-styles/shode-house.md` § Delegation:
 
@@ -149,7 +147,6 @@ and pending sync. Reconcile the same record before retrying. Read back the actua
 terminal status from that tracker before reporting closure.
 
 ```bash
-# router decides loop routing:
 if any critical/major:
   create bug task linked discovered-from <id>   # confirmed tracker; Markdown fallback
   # Route loop:
@@ -172,7 +169,7 @@ if iter > 3:
   STOP — broadcast "[router] <id> exceeded iter 3 — escalating user"
 ```
 
-⏸️ **Gate: pre-loop-exit** — clean + iter ≤ 3 → Phase 5 (continuous per-task deploy or user manual batch — v3.3 no sprint)
+⏸️ **Gate: pre-loop-exit** — clean + iter ≤ 3 → Phase 5 (continuous per-task deploy or user manual batch)
 
 ## ⚠️ Rules
 
@@ -185,4 +182,4 @@ if iter > 3:
 8. domain type validation บังคับสำหรับ sensitive (parallel ใน Phase 3b)
 9. ห้าม merge จน Phase 3a + 3b ผ่าน + Phase 4 clean (pre-loop-exit gate)
 10. 🔴 **Close-on-Done (M8)**: เมื่อ closure อยู่ใน authority ให้บันทึก verdict + source revision/diff evidence + test result แล้ว read back สถานะจริง. Commit/merge เป็นเงื่อนไขเฉพาะเมื่อ acceptance ต้องการและได้รับ authorization; ห้ามสร้าง commit เพื่อให้ template ครบ
-11. Batch หลาย task อิสระในรอบเดียว → ใช้ `shode-house:drain` skill (worktree fan-out + serial cherry-pick + close-on-done) ไม่ใช่ cook implement ซ้ำ ๆ
+11. Batch หลาย task อิสระในรอบเดียว → ใช้ `shode-house:drain`

@@ -25,7 +25,8 @@ Use the harness's actual host tools and confirmed evidence home. You have no Bas
 Playwright, axe and contrast checks run through a design-run request (format and rules:
 `references/runbooks/design-phase-1b.md` § Design-run request, with `"phase": "3a"`
 and the templates whose `phases` include `3a`); reading and searching use Read/Grep. Record
-any unperformed check and do not claim PASS for missing evidence.
+any unperformed check and do not claim PASS for missing evidence. Small change, no Playwright/axe:
+before/after images + source steps, verdict per `references/workflows/implement.md` § 4.
 
 ## 🔎 Phase 3a POST-Check (🔴 v2.8 — sequential gate BEFORE `verify` (standards axis)+`verify` (runtime axis))
 
