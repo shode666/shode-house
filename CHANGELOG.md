@@ -5,7 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) + [Semver](http
 
 ## [Unreleased]
 
-## [4.6.1] — Pending release
+## [4.6.1] — 2026-12-30
 
 ### Changed
 
