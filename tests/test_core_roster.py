@@ -34,7 +34,7 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 RELEASE_VERSION = "4.6.0"
-CANDIDATE_VERSION = "4.6.0"
+CANDIDATE_VERSION = "4.6.1"
 REPOSITORY_URL = "https://github.com/shode666/shode-house"
 APPROVED = ("build", "design", "operate", "plan", "secure", "verify")
 FRONTMATTER_MODEL = {"secure": "opus"}   # every other type: sonnet

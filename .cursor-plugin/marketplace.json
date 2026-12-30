@@ -11,8 +11,8 @@
     {
       "name": "shode-house",
       "source": "plugins/shode-house",
-      "version": "4.6.0",
-      "description": "Shode House 4.6.0: shared Cook routing and independent review."
+      "version": "4.6.1",
+      "description": "Shode House 4.6.1: shared Cook routing and independent review."
     }
   ]
 }

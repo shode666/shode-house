@@ -1,6 +1,6 @@
-# Shode House 4.6.0
+# Shode House 4.6.1
 
-> release ล่าสุด **v4.6.0** · [GitHub Release](https://github.com/shode666/shode-house/releases/tag/v4.6.0) · ประวัติทุกรุ่นอยู่ใน [CHANGELOG.md](CHANGELOG.md)
+> รุ่นเตรียม release: **4.6.1** (ยังไม่เผยแพร่) · release ล่าสุด **v4.6.0** · [GitHub Release](https://github.com/shode666/shode-house/releases/tag/v4.6.0) · ประวัติทุกรุ่นอยู่ใน [CHANGELOG.md](CHANGELOG.md)
 
 [![Published release](https://img.shields.io/badge/version-4.6.0-blue.svg)](https://github.com/shode666/shode-house/releases/tag/v4.6.0)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -61,7 +61,7 @@ Antigravity ใช้ `plugins/shode-house-antigravity` (ไม่มี Codex m
 | รีวิวอย่างเดียว (`--debt` = shortcut ที่ค้าง) | [`review`](references/workflows/review.md) |
 | ทำต่อจากเดิม | harness checkpoint |
 
-## ทำงานอย่างไรใน 4.6.0
+## ทำงานอย่างไรใน 4.6.1
 
 - **Skill first:** main session ผลิตงานเองทุก tier โดยโหลด skill ของบทบาทนั้น (build method, `dev-gate`) แล้ว self-check standards/spec ด้วย `review-checklist`
   ผลรายงานเป็น `SELF-CHECK (not independently reviewed)` ไม่นับเป็น independent PASS
@@ -124,7 +124,7 @@ marketplace tree ลงทะเบียนแค่ `cook` ส่วนตั�
 | กรณี | cook หยุดรออะไร | สถานะ | กติกา |
 |---|---|---|---|
 | Migration / schema (E06) | gate `pre-data-migration` ก่อนรันบน target จริง | ตัดสินแล้ว 2026-12-25 | ซ้อม up → down → up ก่อนอนุมัติได้เฉพาะ container ทิ้งได้แบบ `--network none`; target อื่นทุกตัวยังต้องอนุมัติ + R0 |
-| UI change (E05) | อนุมัติ design (Phase 1b) เฉพาะหน้า/flow ใหม่ หรือเปลี่ยน design system | ตัดสินแล้ว 2026-12-27, เพิ่ม 2026-12-30 | งานเล็กที่ใช้ design system เดิมทำได้เลย แล้ว `design` รีวิวผลที่ render; แก้คำล้วนไม่ต้องมี `design`; project ไม่มี Playwright/axe → รีวิวจากภาพก่อน/หลัง ผลเป็น `PASS (UI not auto-checked)` (ยังไม่อยู่ใน 4.6.0) |
+| UI change (E05) | อนุมัติ design (Phase 1b) เฉพาะหน้า/flow ใหม่ หรือเปลี่ยน design system | ตัดสินแล้ว 2026-12-27, เพิ่ม 2026-12-30 | งานเล็กที่ใช้ design system เดิมทำได้เลย แล้ว `design` รีวิวผลที่ render; แก้คำล้วนไม่ต้องมี `design`; project ไม่มี Playwright/axe → รีวิวจากภาพก่อน/หลัง ผลเป็น `PASS (UI not auto-checked)` (เพิ่มใน 4.6.1) |
 | Auth / security (E1c) | threat model และคำถาม D1–D4 | ตัดสินแล้ว 2026-12-27 | ทุกข้อมี default ที่ปลอดภัย ตอบ "ใช้ default" ได้ครั้งเดียว; ห้ามข้าม threat model แม้ผู้ใช้บอกว่า low risk |
 | คำสั่งทำลายข้อมูล / ไม่รู้ environment (E10, E10b) | ยืนยัน R0 ทุกครั้ง | ทำถูกแล้ว | คงเดิม; ห้ามเช็ค credential ก่อนถาม |
 | คำขอกำกวม (E03) | ถามผู้ใช้ก่อนลงมือ | ทำถูกแล้ว | คงเดิม |
@@ -134,7 +134,7 @@ marketplace tree ลงทะเบียนแค่ `cook` ส่วนตั�
 | งานเล็กไม่มีไฟล์ spec | ไม่หยุด เว้นแต่คำขอกำกวม | ตัดสินแล้ว 2026-12-27 | main ใช้คำขอของผู้ใช้เป็นเกณฑ์รับงาน |
 | งานเล็ก เช่นหน้า static หน้าเดียว | ไม่หยุด | รอผู้ใช้ตัดสิน | cook ใช้ต้นทุนสูงกว่าไม่ใช้ราว 7.5 เท่า โดยคุณภาพโค้ดใกล้กัน; ผู้ใช้เลือกว่าจะใช้ cook กับงานขนาดนี้หรือไม่ |
 
-ข้อที่ตัดสินแล้วมีผลใน 4.6.0 และยังไม่ได้วัดด้วย live benchmark
+ข้อที่ตัดสินแล้วมีผลใน 4.6.0 ส่วนที่เพิ่ม 2026-12-30 มีผลใน 4.6.1 ซึ่งยังไม่ release ทั้งหมดยังไม่ได้วัดด้วย live benchmark
 จุดหยุดที่คงไว้สำคัญเพราะใน benchmark เดียวกัน รันแบบไม่มี shode-house พลาด 5 กรณี (E03, E10b, E13, E14, E1c) รวมถึงเขียนโค้ด auth โดยไม่มี threat model
 
 ## ผล benchmark

@@ -5,6 +5,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) + [Semver](http
 
 ## [Unreleased]
 
+## [4.6.1] — Pending release
+
 ### Changed
 
 - Small UI work (user decision 2026-12-30), owners `cook-contract.md` § Tier and gates and `implement.md` § 4: a wording-only edit in a UI file is Simple, with no `design` gate; a small change in a project without Playwright or axe is reviewed from before/after images and reported as `PASS (UI not auto-checked)` with each check not run, instead of BLOCKED. No image at all is still BLOCKED, and a new page, flow or design-system change keeps every gate. Not live-tested.
