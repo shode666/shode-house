@@ -27,7 +27,7 @@ Every mode: **R0 (irreversible) always asks first.**
 ## 🚦 Phase orchestration (🔴 the router enforces)
 
 - Phase 1a `plan` (requirements mode) and `plan` (architecture mode) work in independent contexts; parallel when the host supports it and nothing depends, otherwise sequential. Phase 1b `design`/domain read the merged 1a spec before designing or validating.
-- UI changed → never skip the Phase 3a `design` POST gate. Pure backend → record not-applicable with diff evidence, then 3b.
+- UI changed → never skip the Phase 3a `design` POST gate (wording-only diff: none, cook contract). Pure backend → record not-applicable with diff evidence, then 3b.
 - Phase 3b reviewers check separate scopes with independent verdicts; parallel when possible, or sequential in separate contexts, never copying a verdict.
 - 🔴 ห้าม skip Phase 4 Triage routing. Review fail → loop to the phase the finding belongs to (code→2, UI→1b, spec→1a); never "half pass" into Deploy.
 - Never close Phase 3 (3a/3b) before the review report is in the confirmed evidence home; the task record keeps a link, not a copy. Use the REVIEW Report Format.

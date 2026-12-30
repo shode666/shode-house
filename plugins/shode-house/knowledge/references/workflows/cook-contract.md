@@ -28,7 +28,8 @@ Unclear behaviour/diagnosis? Hold edits, end with a final question, no async fol
 Require matching domain `plan` return before any
 implementer starts business-rule work, even settled or one file.
 UI: a new page, flow or design-system change needs approved design first; a small change is built first,
-then `design` reviews the render.
+then `design` reviews the render; no Playwright/axe → implement § 4. A wording-only diff (no markup, attribute,
+style or logic) is Simple, no `design`.
 Require user authority for wider scope, R0, external or destructive acts.
 Edits exclude deploy, migration, publication, funds and deletion. Hooks grant nothing.
 Read `skills/discipline/shode-house-workflow/SKILL.md` for approval gates and Phase 1c triggers.
@@ -78,4 +79,3 @@ State sandbox limits; send worker-only manuals by path; load full role and prere
 Tight: reserve a slot for Security, free completed slots (`close_agent`), never close active workers; retry rejected spawns after capacity changes.
 Await completion events or one long interruptible wait within remaining deadline, no status polling. Honor stops; timeout keeps pending gates BLOCKED.
 Main produces and coordinates; check artifacts, pins and results. Repeat only for changes, missing or conflicting evidence or required checks.
-Packaged: `knowledge/agents/`, `knowledge/skills/`. Missing `CLAUDE_PLUGIN_ROOT`? Resolve via entry.

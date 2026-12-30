@@ -76,6 +76,26 @@ class Cook453Contract(unittest.TestCase):
         self.assertIn("a process, network or storage boundary", self.contract)
         self.assertTrue(self.cases["ambiguous-boundary"]["must_not_edit"])
 
+    def test_wording_only_ui_edit_is_simple(self):
+        case = self.cases["ui-wording"]
+        self.assertEqual(("Simple", "main", 0, []), (case["route"], case["producer"], case["children"], case["required_axes"]))
+        self.assertIn("A wording-only diff (no markup, attribute,\nstyle or logic) is Simple, no `design`", self.contract)
+        self.assertIn("UI wording-only is fine", self.style)
+        self.assertIn("wording-only diff → Simple, no `design`", self.implementation)
+
+    def test_small_ui_change_without_tools_is_disclosed_not_blocked(self):
+        self.assertIn("no Playwright/axe → implement § 4", self.contract)
+        self.assertIn("verdict per `references/workflows/implement.md` § 4", read("references/runbooks/design-phase-3a.md"))
+        for clause in ("Small change, no Playwright/axe: never add them unasked",
+                       "`PASS (UI not auto-checked)` listing each check not run, never a plain PASS",
+                       "No image → `BLOCKED`, ask for one"):
+            self.assertIn(clause, self.implementation)
+
+    def test_router_style_and_guide_agree_with_main_as_ui_producer(self):
+        self.assertIn("UI: main builds, never dev-gate alone", self.style)
+        self.assertNotIn("UI work: `shode-house:build`", self.style)
+        self.assertNotIn("UI work needs `design`'s design before", read("skills/workflow/cook/router-guide.md"))
+
     def test_early_readiness_and_review_evidence_are_not_signoff(self):
         for clause in ("first executable slice", "real service startup/readiness",
                        "Repair in the same owner context", "Repeat every affected required check",
